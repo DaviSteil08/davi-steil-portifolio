@@ -6,7 +6,7 @@ Portfólio em português para apresentar meus estudos e projetos de desenvolvime
 
 - Portfólio: https://davisteil08.github.io/davi-steil-portifolio/
 - GitHub: https://github.com/DaviSteil08
-- LinkedIn: https://www.linkedin.com/in/davi-steil-8a3026309
+- LinkedIn: https://www.linkedin.com/in/davi-steil
 
 ## Projetos em destaque
 
