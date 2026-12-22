@@ -1,31 +1,51 @@
-# Davi Steil — Portfólio
+# Davi Steil — Portfólio Interativo (DaviOS)
 
-Portfólio em português para apresentar meus estudos e projetos de desenvolvimento de software. Sou estudante de Ciência da Computação, tenho interesse em back-end e busco uma oportunidade de estágio ou posição júnior.
+Portfólio pessoal em formato de **computador interativo** (`DaviOS`), construído com **HTML semântico, CSS e JavaScript puro** (sem frameworks pesados nem build obrigatório).
+
+Sou estudante de Ciência da Computação na UCB com foco em **Back-end** e busco uma oportunidade de **estágio ou vaga júnior**.
 
 ## Acessar
 
-- Portfólio: https://davisteil08.github.io/davi-steil-portifolio/
-- GitHub: https://github.com/DaviSteil08
-- LinkedIn: https://www.linkedin.com/in/davi-steil
+- **Portfólio:** https://davisteil08.github.io/davi-steil-portifolio/
+- **Estudo de caso RiseUp:** https://davisteil08.github.io/davi-steil-portifolio/riseup.html
+- **Currículo (A4 / PDF público, sem telefone):** https://davisteil08.github.io/davi-steil-portifolio/curriculo/Curriculo_Davi_Steil.html
+- **LinkedIn:** https://www.linkedin.com/in/davi-steil
+- **GitHub:** https://github.com/DaviSteil08
+- **E-mail:** davipsteil@gmail.com
+
+## Recursos do DaviOS
+
+- **Área de trabalho real (desktop):** ícones clicáveis, Menu Iniciar, barra de tarefas fixa, relógio ao vivo de Brasília (`UTC-3`), 4 temas escuros selecionáveis e janelas que **abrem, fecham, minimizam, maximizam, arrastam e alternam foco (`z-index`)**.
+- **Regra dos 5 segundos:** a janela `LEIA-ME.txt` já abre na entrada com foco profissional, destaque de `2º lugar / 10 finalistas` (UCB + Porto Digital) e atalhos em 1 clique para Projetos, RiseUp, Currículo e e-mail.
+- **Terminal interativo + Paleta `Ctrl/Cmd+K`:** comandos `help`, `whoami`, `neofetch`, `projetos`, `riseup`, `sobre`, `cv`, `email`, `tema`, `lixeira` e `sudo contratar`.
+- **Modo Recrutador:** visão em lista limpa em tela cheia para leitura em 30 segundos.
+- **Mobile (`DaviOS Pocket`):** abaixo de `768px`, vira um launcher com apps em tela cheia, dock fixo e navegação confortável no navegador interno do LinkedIn.
 
 ## Projetos em destaque
 
-- **RetroSound** — vitrine conceitual de discos de vinil, feita com HTML, CSS, JavaScript e Bootstrap. [Abrir demonstração](https://davisteil08.github.io/RetroSound/) · [Código](https://github.com/DaviSteil08/RetroSound)
-- **Weather App** — consulta de clima e previsões usando JavaScript e Open-Meteo, com busca, favoritos e efeitos climáticos. [Abrir demonstração](https://davisteil08.github.io/The-Weather-App/) · [Código](https://github.com/DaviSteil08/The-Weather-App)
-- **RiseUp — Padaria Dona Cuca** — projeto em equipe da Residência Tecnológica UCB + Porto Digital. Minha atuação envolveu integração do Google Gemini com backend FastAPI, fluxo com MySQL e frontend React/TypeScript, além de testes e correções de integração. O repositório contém instruções para uma demonstração local com dados fictícios; não há demo hospedada. [Repositório](https://github.com/Guilherme-Roriz/RiseUp)
+- **RiseUp — Padaria Dona Cuca** *(equipe, código privado — Residência Tecnológica UCB + Porto Digital, ago–dez 2026)* — Python, FastAPI, MySQL, Google Gemini, React/TypeScript e Pytest. Minha atuação envolveu integração da IA (Google Gemini) com o back-end, implementação conjunta com Guilherme Rabello e apoio na revisão/segurança do back-end (8 testes aprovados, typecheck e build limpos no ambiente local). Apresentado via estudo de caso com capturas autorizadas e dados fictícios.
+- **The Weather App** *(pessoal, código aberto)* — JavaScript, Open-Meteo API, Geocoding API, Canvas, LocalStorage e debounce. [Demo](https://davisteil08.github.io/The-Weather-App/) · [Código](https://github.com/DaviSteil08/The-Weather-App)
+- **RetroSound** *(pessoal, código aberto)* — HTML5, CSS3, Bootstrap 5, JavaScript e Font Awesome. [Demo](https://davisteil08.github.io/RetroSound/) · [Código](https://github.com/DaviSteil08/RetroSound)
 
-## Tecnologias e estudos
+## Estrutura
 
-Experiência prática nos projetos com Python, FastAPI, MySQL, Google Gemini, React, TypeScript, JavaScript, HTML e CSS. Atualmente estudando Node.js e TypeScript em uma formação Full Stack. Inglês B2.
+```text
+├── index.html                    # Desktop interativo DaviOS
+├── riseup.html                   # Estudo de caso compartilhável (mesma casca visual)
+├── favicon.svg                   # Monograma vetorial DS.
+├── css/                          # tokens, desktop, windows, case-study e mobile
+├── js/                           # data, window-manager, terminal, apps e main
+├── curriculo/
+│   └── Curriculo_Davi_Steil.html # Currículo A4/ATS (sem telefone)
+└── assets/
+    ├── og-preview.png            # Preview 1200x630 para LinkedIn/Open Graph
+    └── riseup/                   # 5 capturas autorizadas da plataforma web
+```
 
 ## Executar localmente
 
-O site é estático. Clone este repositório e sirva os arquivos com qualquer servidor local, por exemplo:
-
 ```bash
-git clone https://github.com/DaviSteil08/davi-steil-portifolio.git
-cd davi-steil-portifolio
-python -m http.server 8000
+python3 -m http.server 8000
 ```
 
-Abra http://localhost:8000.
+Abra `http://localhost:8000`.

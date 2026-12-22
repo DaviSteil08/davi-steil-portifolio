@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Currículo — Davi Pereira Steil</title>
+  <meta name="description" content="Currículo de Davi Pereira Steil — Estudante de Ciência da Computação (UCB) com foco em Back-end (Python, FastAPI, MySQL e IA).">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #eef1f5;
+      --paper: #ffffff;
+      --ink: #131820;
+      --muted: #4a5565;
+      --accent: #0f766e;
+      --line: #d6dde6;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 9.8pt;
+      line-height: 1.42;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      max-width: 210mm;
+      margin: 16px auto 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #141a22;
+      color: #eef2f6;
+      font-size: 13px;
+    }
+
+    .toolbar a,
+    .toolbar button {
+      padding: 7px 13px;
+      border-radius: 6px;
+      border: 1px solid #303c4e;
+      background: #1f2835;
+      color: #eef2f6;
+      font: 600 13px/1 'Inter', sans-serif;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .toolbar button {
+      background: #67d4c4;
+      border-color: transparent;
+      color: #091715;
+    }
+
+    /* Folha A4 (1 página limpa e compatível com ATS / Gupy) */
+    .page {
+      width: min(210mm, calc(100% - 20px));
+      min-height: 297mm;
+      margin: 0 auto 28px;
+      padding: 13mm 15mm;
+      background: var(--paper);
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+    }
+
+    header {
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--accent);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 21pt;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .headline {
+      margin: 2px 0 6px;
+      font-size: 10.2pt;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .contact-line {
+      margin: 0;
+      font-size: 8.9pt;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .contact-line a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid #cfd7e2;
+    }
+
+    section {
+      margin-bottom: 11px;
+    }
+
+    h2 {
+      margin: 0 0 6px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--line);
+      font-size: 9.2pt;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    p {
+      margin: 0 0 4px;
+    }
+
+    .skills-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 3px;
+      font-size: 9.3pt;
+    }
+
+    .item {
+      margin-bottom: 8px;
+    }
+
+    .item:last-child {
+      margin-bottom: 0;
+    }
+
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .item-head strong {
+      font-size: 9.8pt;
+      color: var(--ink);
+    }
+
+    .item-head span {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 8.3pt;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .item-stack {
+      margin: 1px 0 3px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 8.1pt;
+      color: var(--accent);
+    }
+
+    ul.bullets {
+      margin: 0;
+      padding-left: 16px;
+      display: grid;
+      gap: 2px;
+      font-size: 9.2pt;
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      body {
+        background: #fff;
+      }
+
+      .toolbar {
+        display: none !important;
+      }
+
+      .page {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0;
+        padding: 13mm 15mm;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span>Versão pública (sem telefone) — otimizada para 1 página A4 / ATS</span>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a href="../index.html">← Voltar ao Portfólio</a>
+      <button type="button" onclick="window.print()">Salvar como PDF / Imprimir</button>
+    </div>
+  </div>
+
+  <main class="page">
+    <header>
+      <h1>Davi Pereira Steil</h1>
+      <p class="headline">Desenvolvimento de Software · Foco em Back-end (Estágio / Júnior)</p>
+      <p class="contact-line">
+        Brasília – DF ·
+        <a href="mailto:davipsteil@gmail.com">davipsteil@gmail.com</a> ·
+        <a href="https://www.linkedin.com/in/davi-steil">linkedin.com/in/davi-steil</a> ·
+        <a href="https://github.com/DaviSteil08">github.com/DaviSteil08</a> ·
+        <a href="https://davisteil08.github.io/davi-steil-portifolio/">Portfólio</a>
+      </p>
+    </header>
+
+    <section>
+      <h2>Resumo Profissional</h2>
+      <p>
+        Estudante de Ciência da Computação na Universidade Católica de Brasília (UCB), com foco em desenvolvimento de software e interesse principal em <strong>Back-end</strong>. Participou de projetos acadêmicos e colaborativos utilizando <strong>Python, FastAPI, MySQL, JavaScript e APIs REST</strong>, incluindo integração de IA com <strong>Google Gemini</strong>, testes com <strong>Pytest</strong> e apoio em revisão de segurança. Busca oportunidade de estágio ou posição júnior.
+      </p>
+    </section>
+
+    <section>
+      <h2>Competências Técnicas</h2>
+      <ul class="skills-list">
+        <li><strong>Linguagens:</strong> Python, JavaScript, SQL, C; experiência em projeto com TypeScript.</li>
+        <li><strong>Back-end e IA:</strong> FastAPI, APIs REST, integração com Google Gemini, apoio em revisão de segurança.</li>
+        <li><strong>Banco de dados:</strong> MySQL.</li>
+        <li><strong>Desenvolvimento web:</strong> React, HTML5, CSS3, Bootstrap 5, Canvas.</li>
+        <li><strong>Ferramentas e qualidade:</strong> Git, GitHub, Pytest, testes de integração.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Projetos</h2>
+
+      <article class="item">
+        <div class="item-head">
+          <strong>RiseUp — Plataforma web para a Padaria Dona Cuca</strong>
+          <span>ago – dez 2026</span>
+        </div>
+        <div class="item-stack">Python · FastAPI · MySQL · Google Gemini · React · TypeScript · Pytest</div>
+        <ul class="bullets">
+          <li>Integração de recursos de Inteligência Artificial com Google Gemini ao back-end em Python e FastAPI.</li>
+          <li>Implementação conjunta no back-end com Guilherme Rabello, conectando API, banco de dados MySQL e interface React/TypeScript.</li>
+          <li>Apoio na revisão de segurança do back-end, correção de erros e validação local (8 testes aprovados, checagem de tipos e build sem erros).</li>
+        </ul>
+      </article>
+
+      <article class="item">
+        <div class="item-head">
+          <strong>The Weather App</strong>
+          <span>2026</span>
+        </div>
+        <div class="item-stack">JavaScript · HTML5 · CSS3 · Open-Meteo API · Geocoding API · Canvas</div>
+        <ul class="bullets">
+          <li>Aplicação de clima com busca de cidades, autocomplete, geolocalização e consulta meteorológica em tempo real.</li>
+          <li>Favoritos persistidos em LocalStorage, busca otimizada com debounce e animações climáticas contextuais em Canvas.</li>
+        </ul>
+      </article>
+
+      <article class="item">
+        <div class="item-head">
+          <strong>RetroSound — Boutique virtual de vinis e vitrolas</strong>
+          <span>2026</span>
+        </div>
+        <div class="item-stack">HTML5 · CSS3 · Bootstrap 5 · JavaScript · Font Awesome</div>
+        <ul class="bullets">
+          <li>Interface responsiva para vitrine conceitual de discos com páginas de detalhe por álbum e identidade visual clássica.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section>
+      <h2>Formação Acadêmica</h2>
+      <div class="item-head">
+        <strong>Bacharelado em Ciência da Computação — Universidade Católica de Brasília (UCB)</strong>
+        <span>mar/2026 – dez/2029</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Experiência Acadêmica e Voluntariado</h2>
+
+      <article class="item">
+        <div class="item-head">
+          <strong>Residência Tecnológica — UCB e Porto Digital (2º lugar entre 10 finalistas)</strong>
+          <span>2026</span>
+        </div>
+        <p style="font-size:9.2pt;margin:2px 0 0;">
+          Participação em solução educacional inclusiva para ensino de lógica de programação e conteúdos STEM. Colaboração nas jornadas de uso, protótipo navegável e documentação.
+        </p>
+      </article>
+
+      <article class="item">
+        <div class="item-head">
+          <strong>Monitoria de informática para pessoas idosas — UCB</strong>
+          <span>mar – jul 2026</span>
+        </div>
+        <p style="font-size:9.2pt;margin:2px 0 0;">
+          Iniciativa coletiva de inclusão digital, apoiando aulas de tecnologia básica e explicando ferramentas digitais de forma clara e acessível.
+        </p>
+      </article>
+    </section>
+
+    <section>
+      <h2>Cursos e Idiomas</h2>
+      <ul class="bullets">
+        <li><strong>Concluídos:</strong> Introdução ao Pentest (Desec Security); GitHub, Figma e Lean Canvas (TIC em Trilhas/UCB); IA Skills Fest (Microsoft).</li>
+        <li><strong>Em andamento:</strong> Formação Full Stack Web (Udemy, Jamilton); preparação para certificação DP-600 (Microsoft).</li>
+        <li><strong>Idiomas:</strong> Inglês intermediário-avançado — Cambridge English B2.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

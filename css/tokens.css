@@ -1,0 +1,203 @@
+/* Design System — DaviOS
+   Paleta escura minimalista com personalidade (sem roxo, sem bordas neon,
+   contraste WCAG AA >= 4.5:1 em todo texto informativo). */
+
+:root {
+  color-scheme: dark;
+
+  /* Superfícies */
+  --desktop-bg: #0c1016;
+  --desktop-glow-1: rgba(74, 140, 148, 0.16);
+  --desktop-glow-2: rgba(196, 152, 92, 0.08);
+  --desktop-grain-opacity: 0.032;
+
+  --window-bg: #141a22;
+  --window-surface: #1a222d;
+  --window-surface-hover: #212b39;
+  --window-titlebar: #10151c;
+  --window-border: #2a3444;
+  --window-border-active: #3d4d63;
+  --taskbar-bg: rgba(12, 16, 22, 0.88);
+  --taskbar-border: rgba(255, 255, 255, 0.09);
+
+  /* Texto (todos >= 4.5:1 sobre --window-bg / --desktop-bg) */
+  --ink: #eef2f6;
+  --ink-secondary: #c0cad6;
+  --muted: #93a1b4;
+  --dim: #7f8ea3;
+
+  /* Acentos (menta + âmbar quente, zero roxo) */
+  --accent: #67d4c4;
+  --accent-soft: rgba(103, 212, 196, 0.14);
+  --accent-ink: #0a1715;
+  --amber: #e6b86e;
+  --amber-soft: rgba(230, 184, 110, 0.14);
+  --danger: #e27f78;
+  --ok: #6fd3a3;
+  --info: #8bb8e8;
+
+  /* Tipografia */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Dimensões e elevação */
+  --taskbar-h: 46px;
+  --radius-window: 12px;
+  --radius-sm: 8px;
+  --radius-xs: 6px;
+  --shadow-window: 0 18px 46px rgba(0, 0, 0, 0.48), 0 2px 8px rgba(0, 0, 0, 0.32);
+  --shadow-window-active: 0 28px 72px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(103, 212, 196, 0.14);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --z-desktop: 1;
+  --z-taskbar: 900;
+  --z-menu: 950;
+  --z-modal: 1100;
+  --z-toast: 1200;
+}
+
+/* Temas trocáveis pelo usuário dentro do DaviOS */
+[data-theme="crt"] {
+  --desktop-bg: #080f0c;
+  --desktop-glow-1: rgba(88, 196, 134, 0.16);
+  --desktop-glow-2: rgba(112, 178, 120, 0.06);
+  --window-bg: #0d1612;
+  --window-surface: #13201a;
+  --window-surface-hover: #192b23;
+  --window-titlebar: #0a120e;
+  --window-border: #243b30;
+  --window-border-active: #3c6952;
+  --taskbar-bg: rgba(8, 15, 12, 0.9);
+  --accent: #73e2a7;
+  --accent-soft: rgba(115, 226, 167, 0.14);
+  --accent-ink: #07140d;
+  --amber: #d9c96c;
+  --ink: #e8f5ed;
+  --ink-secondary: #b4cec0;
+  --muted: #84a494;
+  --dim: #739483;
+}
+
+[data-theme="midnight"] {
+  --desktop-bg: #0b1019;
+  --desktop-glow-1: rgba(96, 146, 212, 0.18);
+  --desktop-glow-2: rgba(103, 212, 196, 0.09);
+  --window-bg: #111926;
+  --window-surface: #182233;
+  --window-surface-hover: #1f2d42;
+  --window-titlebar: #0d141f;
+  --window-border: #27374f;
+  --window-border-active: #3f587c;
+  --taskbar-bg: rgba(11, 16, 25, 0.9);
+  --accent: #7ec2f4;
+  --accent-soft: rgba(126, 194, 244, 0.14);
+  --accent-ink: #09131d;
+  --amber: #f0c078;
+}
+
+[data-theme="paper-dark"] {
+  --desktop-bg: #141312;
+  --desktop-glow-1: rgba(214, 174, 118, 0.13);
+  --desktop-glow-2: rgba(126, 166, 154, 0.08);
+  --window-bg: #1c1b19;
+  --window-surface: #252320;
+  --window-surface-hover: #2e2c28;
+  --window-titlebar: #161513;
+  --window-border: #38342f;
+  --window-border-active: #564f46;
+  --taskbar-bg: rgba(20, 19, 18, 0.92);
+  --accent: #e6b86e;
+  --accent-soft: rgba(230, 184, 110, 0.14);
+  --accent-ink: #171209;
+  --amber: #7fd4c2;
+  --ink: #f3efe8;
+  --ink-secondary: #cbc3b6;
+  --muted: #a19789;
+  --dim: #8d8476;
+}
+
+/* Reset e acessibilidade base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--desktop-bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 14px;
+  z-index: 2000;
+  padding: 10px 14px;
+  border-radius: var(--radius-xs);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition: top 0.18s var(--ease-out);
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,868 @@
+/* Janelas operáveis e conteúdo de cada aplicativo dentro do DaviOS. */
+
+.os-window {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--window-border);
+  border-radius: var(--radius-window);
+  background: var(--window-bg);
+  box-shadow: var(--shadow-window);
+  overflow: hidden;
+  min-width: 280px;
+  min-height: 220px;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100dvh - var(--taskbar-h) - 16px);
+  animation: windowOpen 0.24s var(--ease-out) both;
+  transition: box-shadow 0.18s var(--ease-out), border-color 0.18s var(--ease-out);
+}
+
+.os-window.is-focused {
+  border-color: var(--window-border-active);
+  box-shadow: var(--shadow-window-active);
+}
+
+.os-window.is-minimized {
+  display: none;
+}
+
+.os-window.is-maximized {
+  left: 8px !important;
+  top: 8px !important;
+  width: calc(100% - 16px) !important;
+  height: calc(100% - 16px) !important;
+  max-width: none;
+  max-height: none;
+}
+
+.os-window.is-dragging {
+  transition: none;
+  user-select: none;
+  opacity: 0.96;
+}
+
+@keyframes windowOpen {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Barra de título */
+.window-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  height: 40px;
+  padding: 0 10px 0 14px;
+  background: var(--window-titlebar);
+  border-bottom: 1px solid var(--window-border);
+  cursor: grab;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.os-window.is-dragging .window-titlebar {
+  cursor: grabbing;
+}
+
+.window-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.window-title-group svg {
+  width: 15px;
+  height: 15px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.window-title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.os-window.is-focused .window-title {
+  color: var(--ink);
+}
+
+.window-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.win-btn {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s;
+}
+
+.win-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ink);
+}
+
+.win-btn--close:hover {
+  background: rgba(226, 127, 120, 0.22);
+  color: #ffb4ae;
+}
+
+.win-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Corpo rolável */
+.window-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 20px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--window-border-active) transparent;
+}
+
+.window-body--flush {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Barra de caminho estilo explorador */
+.explorer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--window-border);
+  background: rgba(255, 255, 255, 0.02);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.explorer-path {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.explorer-path b {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* ============================================================
+   Componentes compartilhados entre apps
+   ============================================================ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 15px;
+  border: 1px solid var(--window-border);
+  border-radius: var(--radius-xs);
+  background: var(--window-surface);
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s, color 0.15s;
+}
+
+.btn:hover {
+  background: var(--window-surface-hover);
+  border-color: var(--window-border-active);
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn-primary:hover {
+  background: #7fe0d1;
+  border-color: transparent;
+}
+
+.btn-sm {
+  min-height: 34px;
+  padding: 0 12px;
+  font-size: 0.8rem;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--ink-secondary);
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border: 1px solid var(--window-border);
+  border-radius: 6px;
+  background: var(--window-surface);
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.tag--accent {
+  border-color: rgba(103, 212, 196, 0.34);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.tag--amber {
+  border-color: rgba(230, 184, 110, 0.34);
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.section-label {
+  display: block;
+  margin: 0 0 8px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+/* ============================================================
+   App: LEIA-ME (Janela principal da Regra dos 5 Segundos)
+   ============================================================ */
+
+.readme-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.readme-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ds-monogram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 14px;
+  background: linear-gradient(155deg, #212c3b, #141b24);
+  border: 1px solid var(--window-border-active);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.45rem;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ds-monogram span {
+  color: var(--accent);
+}
+
+.readme-identity h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 2.5vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+
+.readme-role {
+  margin: 4px 0 0;
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.readme-pitch {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+.readme-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.highlight-cell {
+  padding: 11px 12px;
+  border: 1px solid var(--window-border);
+  border-radius: var(--radius-sm);
+  background: var(--window-surface);
+}
+
+.highlight-cell small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--dim);
+  margin-bottom: 3px;
+}
+
+.highlight-cell strong {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.readme-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.readme-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--window-border);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.readme-footer span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+/* ============================================================
+   App: Terminal interativo
+   ============================================================ */
+
+.terminal-wrap {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #0c1014;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.terminal-output {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 14px 16px 8px;
+  color: var(--ink-secondary);
+}
+
+.term-line {
+  margin: 0 0 6px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.term-line--cmd {
+  color: var(--ink);
+}
+
+.term-prompt {
+  color: var(--accent);
+}
+
+.term-amber {
+  color: var(--amber);
+}
+
+.term-ok {
+  color: var(--ok);
+}
+
+.term-muted {
+  color: var(--dim);
+}
+
+.terminal-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.term-chip {
+  padding: 4px 9px;
+  border: 1px solid var(--window-border);
+  border-radius: 5px;
+  background: var(--window-surface);
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: border-color 0.14s, color 0.14s;
+}
+
+.term-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.terminal-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--window-border);
+  background: #0a0d11;
+}
+
+.terminal-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  outline: none;
+}
+
+/* ============================================================
+   App: Explorador de Projetos
+   ============================================================ */
+
+.projects-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.project-card {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 16px;
+  padding: 14px;
+  border: 1px solid var(--window-border);
+  border-radius: var(--radius-sm);
+  background: var(--window-surface);
+  transition: border-color 0.16s, background 0.16s;
+}
+
+.project-card:hover {
+  border-color: var(--window-border-active);
+  background: var(--window-surface-hover);
+}
+
+.project-thumb {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 138px;
+  padding: 12px;
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  text-decoration: none;
+}
+
+.project-thumb--riseup {
+  background: linear-gradient(155deg, #1b3640, #112029);
+  color: #edf4f7;
+}
+
+.project-thumb--weather {
+  background: linear-gradient(155deg, #274870, #142840);
+  color: #edf6ff;
+}
+
+.project-thumb--retro {
+  background: linear-gradient(155deg, #4b392b, #231b16);
+  color: #f0e4cd;
+}
+
+.thumb-top {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  opacity: 0.82;
+}
+
+.thumb-main {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.thumb-vinyl {
+  position: absolute;
+  right: -22px;
+  bottom: -22px;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, #111 0 3px, #2b2928 4px 6px);
+  border: 1px solid rgba(226, 190, 128, 0.45);
+  transition: transform 0.6s var(--ease-out);
+}
+
+.thumb-vinyl::after {
+  content: "";
+  position: absolute;
+  inset: 28px;
+  border-radius: 50%;
+  background: #b85645;
+}
+
+.project-card:hover .thumb-vinyl {
+  transform: rotate(90deg);
+}
+
+.project-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.project-info-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.project-info h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  letter-spacing: -0.02em;
+}
+
+.project-info p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+/* ============================================================
+   App: Sobre / Experiência / Habilidades
+   ============================================================ */
+
+.about-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.about-stack h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: -0.03em;
+}
+
+.about-stack p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+  line-height: 1.65;
+}
+
+.timeline-list {
+  display: grid;
+  gap: 10px;
+}
+
+.timeline-item {
+  padding: 13px 14px;
+  border: 1px solid var(--window-border);
+  border-radius: var(--radius-sm);
+  background: var(--window-surface);
+}
+
+.timeline-item-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.timeline-item strong {
+  font-size: 0.92rem;
+}
+
+.timeline-item span {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent);
+}
+
+.timeline-item p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+}
+
+.skills-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.skill-group {
+  padding: 12px 14px;
+  border: 1px solid var(--window-border);
+  border-radius: var(--radius-sm);
+  background: var(--window-surface);
+}
+
+.skill-group h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* ============================================================
+   App: Contato
+   ============================================================ */
+
+.contact-box {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contact-email-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  border: 1px solid var(--window-border-active);
+  border-radius: var(--radius-sm);
+  background: var(--window-surface);
+}
+
+.contact-email-card code {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--accent);
+  word-break: break-all;
+}
+
+.contact-links-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.contact-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px;
+  border: 1px solid var(--window-border);
+  border-radius: var(--radius-sm);
+  background: var(--window-surface);
+  text-decoration: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.contact-tile:hover {
+  border-color: var(--accent);
+  background: var(--window-surface-hover);
+}
+
+.contact-tile strong {
+  font-size: 0.92rem;
+}
+
+.contact-tile span {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.privacy-note {
+  padding: 10px 12px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--window-border);
+  background: rgba(255, 255, 255, 0.02);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* ============================================================
+   App: Lixeira (Easter egg)
+   ============================================================ */
+
+.trash-list {
+  display: grid;
+  gap: 8px;
+}
+
+.trash-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--window-border);
+  border-radius: var(--radius-sm);
+  background: var(--window-surface);
+}
+
+.trash-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--amber);
+}
+
+.trash-item p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+}
+
+/* ============================================================
+   Modo Recrutador (Lista plana acessível)
+   ============================================================ */
+
+.recruiter-view {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.recruiter-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--window-border);
+}
+
+.recruiter-header h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: -0.03em;
+}
+
+.recruiter-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.recruiter-section h3 {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+}
+
+.recruiter-row {
+  padding: 13px 14px;
+  border: 1px solid var(--window-border);
+  border-radius: var(--radius-sm);
+  background: var(--window-surface);
+}
+
+/* Fallback sem JS */
+.noscript-fallback {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 36px 20px 64px;
+}
+
+.noscript-fallback h1 {
+  font-family: var(--font-display);
+  margin-bottom: 6px;
+}
