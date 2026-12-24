@@ -2,6 +2,7 @@
    Rodar: npm install && npx playwright install chromium && npm test */
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
+const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 const { ROOT, DESKTOP, PHONE, PHONE_LANDSCAPE, scenario, runScenarios, settled } = require('./helpers.cjs');
@@ -337,6 +338,89 @@ test('links e arquivos locais existem', () => {
     }
   }
   assert.deepEqual(missing, []);
+});
+
+scenario('terminal: Tab completa comandos e temas', DESKTOP, '#terminal', async page => {
+  const input = page.locator('.terminal-input');
+  const afterTab = async text => {
+    await input.fill(text);
+    await page.keyboard.press('Tab');
+    return input.inputValue();
+  };
+  assert.equal(await afterTab('proj'), 'projetos');
+  assert.equal(await afterTab('RISE'), 'riseup');
+  assert.equal(await afterTab('cur'), 'curriculo');
+  assert.equal(await afterTab('sudo'), 'sudo contratar');
+  assert.equal(await afterTab('te'), 'tema ');
+  assert.equal(await afterTab('tema cl'), 'tema claro');
+  await page.keyboard.press('Enter');
+  assert.equal(await page.getAttribute('html', 'data-theme'), 'claro');
+});
+
+scenario('terminal: com mais de uma opção, Tab lista e depois libera o foco', DESKTOP, '#terminal', async page => {
+  await page.keyboard.type('tema c');
+  await page.keyboard.press('Tab');
+  assert.equal(await page.inputValue('.terminal-input'), 'tema c');
+  assert.equal(await page.locator('.term-line').last().innerText(), 'tema claro   tema crt');
+  await page.keyboard.press('Tab');
+  assert.equal(await page.evaluate(() => document.activeElement.matches('.terminal-input')), false);
+});
+
+scenario('terminal: Tab não prende o foco sem texto, sem sugestão ou com comando completo', DESKTOP, '#terminal', async page => {
+  for (const text of ['', 'xyz', 'projetos', 'tema claro']) {
+    await page.fill('.terminal-input', text);
+    await page.focus('.terminal-input');
+    await page.keyboard.press('Tab');
+    assert.equal(await page.evaluate(() => document.activeElement.matches('.terminal-input')), false, text);
+  }
+  await page.fill('.terminal-input', 'proj');
+  await page.keyboard.press('Shift+Tab');
+  assert.equal(await page.inputValue('.terminal-input'), 'proj');
+});
+
+scenario('terminal: todo comando da ajuda é reconhecido', DESKTOP, '#terminal', async page => {
+  const run = async text => {
+    await page.fill('.terminal-input', text);
+    await page.press('.terminal-input', 'Enter');
+  };
+  await run('help');
+  const listed = (await page.locator('.term-line').allTextContents())
+    .filter(line => line.startsWith('  ')).map(line => line.split('—')[0].replace('[nome]', 'crt').trim());
+  assert.ok(listed.length >= 14, String(listed.length));
+  for (const name of listed.filter(item => item !== 'clear')) await run(name);
+  assert.doesNotMatch(await page.innerText('.terminal-output'), /não encontrado/);
+  await run('clear');
+  assert.equal(await page.locator('.term-line').count(), 0);
+  await run('inexistente');
+  assert.match(await page.innerText('.terminal-output'), /não encontrado/);
+});
+
+scenario('terminal: setas percorrem o histórico nos dois sentidos', DESKTOP, '#terminal', async page => {
+  for (const text of ['whoami', 'ls']) {
+    await page.keyboard.type(text);
+    await page.keyboard.press('Enter');
+  }
+  const press = async key => {
+    await page.keyboard.press(key);
+    return page.inputValue('.terminal-input');
+  };
+  assert.deepEqual([await press('ArrowUp'), await press('ArrowUp'), await press('ArrowUp')], ['ls', 'whoami', 'whoami']);
+  assert.deepEqual([await press('ArrowDown'), await press('ArrowDown')], ['ls', '']);
+});
+
+scenario('lixeira: cada item traz tentativa, resultado e aprendizado', DESKTOP, '#lixeira', async page => {
+  const items = page.locator('.trash-item');
+  assert.equal(await items.count(), 5);
+  for (const item of await items.all()) {
+    assert.deepEqual(await item.locator('dt').allTextContents(), ['Tentativa', 'O que aconteceu', 'Aprendizado']);
+    for (const text of await item.locator('dd').allTextContents()) assert.ok(text.length > 20);
+  }
+});
+
+test('lixeira: os commits citados existem no histórico', t => {
+  if (!fs.existsSync(path.join(ROOT, '.git'))) return t.skip('cópia sem histórico do Git');
+  const source = fs.readFileSync(path.join(ROOT, 'js/data/experiments.js'), 'utf8');
+  for (const [, commit] of source.matchAll(/commit: '(\w+)'/g)) execFileSync('git', ['cat-file', '-e', `${commit}^{commit}`], { cwd: ROOT });
 });
 
 runScenarios('DaviOS');

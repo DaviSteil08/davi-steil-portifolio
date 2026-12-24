@@ -22,7 +22,7 @@ export function createPalette({ openApp, onOpen }) {
     { label: 'Contato — E-mail, LinkedIn e GitHub', hint: 'mail', run: () => openApp('contato') },
     { label: 'Modo Recrutador — Lista limpa em 30s', hint: 'lista', run: () => openApp('recrutador') },
     { label: `Copiar e-mail (${profile.email})`, hint: 'ação', run: copyEmail },
-    { label: 'Lixeira — Bugs corrigidos & easter eggs', hint: 'extra', run: () => openApp('lixeira') },
+    { label: 'Lixeira — Experimentos e aprendizados', hint: 'extra', run: () => openApp('lixeira') },
     ...themes.map(({ id, label }, index) => ({
       label: `Tema: ${label}${index === 0 ? ' (padrão)' : ''}`,
       hint: 'tema',

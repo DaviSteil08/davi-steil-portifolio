@@ -22,6 +22,7 @@ export const commands = [
     run({ print }) {
       print('Comandos disponíveis:', 'term-amber');
       for (const { names, usage = names[0], description } of commands) print(`  ${usage.padEnd(15)} — ${description}`);
+      print('Tab completa o comando. As setas ↑ e ↓ repetem os anteriores.', 'term-muted');
     }
   },
   {
@@ -72,7 +73,7 @@ export const commands = [
     names: ['tema'],
     usage: 'tema [nome]',
     description: themeIds.join(' | '),
-    takesArgument: true,
+    argumentOptions: themeIds,
     run({ print, system, argument }) {
       if (themeIds.includes(argument)) {
         system.setTheme(argument);
@@ -82,7 +83,7 @@ export const commands = [
       }
     }
   },
-  opens(['lixeira', 'trash'], 'bugs corrigidos e easter eggs', 'lixeira', 'Abrindo Lixeira...', 'term-amber'),
+  opens(['lixeira', 'trash'], 'experimentos e aprendizados', 'lixeira', 'Abrindo Lixeira...', 'term-amber'),
   {
     names: ['sudo contratar', 'sudo hire', 'sudo hire davi'],
     description: 'teste por sua conta e risco',
@@ -103,8 +104,35 @@ export function findCommand(text) {
   for (const command of commands) {
     for (const name of command.names) {
       if (input === name) return { command, argument: '' };
-      if (command.takesArgument && input.startsWith(`${name} `)) return { command, argument: input.slice(name.length).trim() };
+      if (command.argumentOptions && input.startsWith(`${name} `)) return { command, argument: input.slice(name.length).trim() };
     }
   }
   return null;
+}
+
+function commonPrefix(words) {
+  let prefix = words[0];
+  while (!words.every(word => word.startsWith(prefix))) prefix = prefix.slice(0, -1);
+  return prefix;
+}
+
+/* Autocomplete: devolve { text, options }, ou null se não há o que completar.
+   options traz as alternativas quando ainda há mais de uma. */
+export function completeCommand(text) {
+  const input = text.trimStart().toLowerCase();
+  if (!input) return null;
+
+  let options = commands.flatMap(({ names, argumentOptions = [] }) => {
+    const command = names.find(name => name.startsWith(input));
+    // Um nome por comando basta: "pro" sugere projetos, não projetos e projects.
+    if (command) return argumentOptions.length ? `${command} ` : command;
+    return argumentOptions.map(option => `${names[0]} ${option}`).filter(option => option.startsWith(input));
+  });
+  // Texto igual a um comando inteiro: nada a completar.
+  if (options.includes(input)) options = options.filter(option => option !== input && option.trim() !== input);
+  if (!options.length) return null;
+
+  const completed = commonPrefix(options);
+  if (options.length === 1 && completed === input) return null;
+  return { text: completed, options: options.length > 1 ? options.map(option => option.trim()) : [] };
 }

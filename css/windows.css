@@ -881,10 +881,36 @@
   color: var(--amber);
 }
 
-.trash-item p {
+.trash-item-head h3 {
   margin: 0;
-  font-size: 0.86rem;
+  font: inherit;
+}
+
+.trash-item dl {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0 0;
+  font-size: 0.88rem;
+}
+
+.trash-item dt {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.trash-item dd {
+  margin: 0;
   color: var(--ink-secondary);
+}
+
+.trash-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  margin-top: 6px;
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 600;
 }
 
 /* ============================================================

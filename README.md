@@ -17,7 +17,7 @@ Sou estudante de Ciência da Computação na UCB com foco em **Back-end** e busc
 
 - **Área de trabalho real (desktop):** ícones clicáveis, Menu Iniciar, barra de tarefas fixa, relógio ao vivo de Brasília (`UTC-3`), cinco temas (um claro e quatro escuros) e janelas que **abrem, fecham, minimizam, maximizam, arrastam, redimensionam e alternam foco**. Pelo teclado, use as setas no ícone da barra de título; com Shift, redimensionam. A posição, o tamanho e o tema ficam salvos no navegador.
 - **Regra dos 5 segundos:** a janela `LEIA-ME.txt` já abre na entrada com foco profissional, destaque de `2º lugar / 10 finalistas` (UCB + Porto Digital) e atalhos em 1 clique para Projetos, RiseUp, Currículo e e-mail.
-- **Terminal interativo + Paleta `Ctrl/Cmd+K`:** comandos `help`, `whoami`, `neofetch`, `projetos`, `riseup`, `sobre`, `cv`, `email`, `tema`, `lixeira` e `sudo contratar`.
+- **Terminal interativo + Paleta `Ctrl/Cmd+K`:** comandos `help`, `whoami`, `neofetch`, `projetos`, `riseup`, `sobre`, `cv`, `email`, `tema`, `lixeira` e `sudo contratar`, com histórico (↑ ↓) e autocomplete (Tab).
 - **Modo Recrutador:** visão em lista limpa em tela cheia para leitura em 30 segundos.
 - **Mobile (`DaviOS Pocket`):** abaixo de `768px`, vira um launcher com apps em tela cheia, dock fixo e navegação confortável no navegador interno do LinkedIn.
 

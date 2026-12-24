@@ -1,5 +1,25 @@
 # Registro de validação
 
+## Ciclo 4: terminal e Lixeira (24/12/2026)
+
+### Feito
+
+- Tab completa comandos e temas no terminal. Com mais de uma opção, mostra a lista.
+- Tab só age quando há algo a completar; nos demais casos segue para o próximo controle, e o teclado não fica preso.
+- A Lixeira passou a ter cinco itens do histórico deste repositório, cada um com tentativa, resultado e aprendizado. Quatro têm link para o código da época.
+- Saíram dois itens que o repositório não comprova: `hello_world.c` e `ideia_todo_list_generica.txt`.
+
+### Testes
+
+- Todos os cenários de `npm test` passaram, incluindo os novos de autocomplete, histórico, comandos da ajuda e Lixeira.
+- Um teste confere se os commits citados na Lixeira existem no histórico do Git.
+
+### Limitações
+
+- As mesmas dos ciclos anteriores: só Chromium, com toque e celulares emulados.
+- Teclados de celular não têm Tab; ali, os atalhos do terminal cumprem esse papel.
+- Os links da Lixeira para o GitHub não foram abertos no teste.
+
 ## Ciclo 3: temas e preferências (24/12/2026)
 
 ### Feito

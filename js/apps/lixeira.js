@@ -1,31 +1,38 @@
 import { esc } from '../core/html.js';
-import { trashItems } from '../data/experiments.js';
+import { experiments } from '../data/experiments.js';
+
+const REPO = 'https://github.com/DaviSteil08/davi-steil-portifolio';
 
 export default {
   id: 'lixeira',
   hash: 'lixeira',
   icon: 'lixeira',
-  title: 'Lixeira — Histórico & Easter Eggs',
+  title: 'Lixeira — Experimentos e aprendizados',
   shortTitle: 'Lixeira',
   desktopIcon: { label: 'Lixeira', tone: '' },
   width: 560,
-  height: 440,
+  height: 500,
   flush: true,
   render(container) {
     container.innerHTML = `
       <div class="explorer-bar">
         <div class="explorer-path">~/Sistema/<b>Lixeira</b></div>
-        <span>${trashItems.length} itens</span>
+        <span>${experiments.length} itens</span>
       </div>
       <div class="window-body">
         <div class="trash-list">
-          ${trashItems.map(item => `
+          ${experiments.map(item => `
             <article class="trash-item">
               <div class="trash-item-head">
-                <span>${esc(item.name)}</span>
-                <span class="tag">${esc(item.tag)}</span>
+                <h3>${esc(item.name)}</h3>
+                <span class="tag">${esc(item.period)}</span>
               </div>
-              <p>${esc(item.desc)}</p>
+              <dl>
+                <div><dt>Tentativa</dt><dd>${esc(item.tried)}</dd></div>
+                <div><dt>O que aconteceu</dt><dd>${esc(item.happened)}</dd></div>
+                <div><dt>Aprendizado</dt><dd>${esc(item.learned)}</dd></div>
+              </dl>
+              ${item.commit ? `<a class="trash-link" href="${REPO}/tree/${item.commit}" target="_blank" rel="noreferrer">Ver o código dessa versão ↗</a>` : ''}
             </article>
           `).join('')}
         </div>

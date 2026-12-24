@@ -1,4 +1,4 @@
-import { commands, findCommand } from './commands.js';
+import { completeCommand, findCommand } from './commands.js';
 
 export default {
   id: 'terminal',
@@ -31,7 +31,7 @@ export default {
         </div>
         <form class="terminal-form" autocomplete="off">
           <label class="term-prompt" for="term-input-field">davi@os:~$</label>
-          <input id="term-input-field" class="terminal-input" type="text" placeholder="digite help..." spellcheck="false" aria-label="Comando do terminal">
+          <input id="term-input-field" class="terminal-input" type="text" placeholder="digite help..." spellcheck="false" autocapitalize="none" enterkeyhint="send" aria-label="Comando do terminal">
         </form>
       </div>
     `;
@@ -71,7 +71,25 @@ export default {
       input.value = '';
       run(text);
     });
+    /* Tab completa só quando há o que completar; senão, segue para o próximo
+       controle, e o teclado nunca fica preso no terminal. */
+    let lastSuggestion = '';
+    function complete(event) {
+      const completion = completeCommand(input.value);
+      // Pedir de novo a mesma lista de opções libera o Tab.
+      if (!completion || (completion.options.length && input.value === lastSuggestion)) return;
+      event.preventDefault();
+      input.value = completion.text;
+      lastSuggestion = completion.options.length ? completion.text : '';
+      if (completion.options.length) print(completion.options.join('   '), 'term-muted');
+    }
+
+    input.addEventListener('input', () => { lastSuggestion = ''; });
     input.addEventListener('keydown', event => {
+      if (event.key === 'Tab' && !event.shiftKey) {
+        complete(event);
+        return;
+      }
       const step = { ArrowUp: -1, ArrowDown: 1 }[event.key];
       if (!step || !history.length) return;
       event.preventDefault();
