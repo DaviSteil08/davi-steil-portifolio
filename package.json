@@ -1,0 +1,11 @@
+{
+  "name": "davi-steil-portifolio",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "curriculo": "node scripts/gerar-curriculo.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

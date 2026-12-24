@@ -1,0 +1,308 @@
+/* Modo "DaviOS Pocket" — Mobile Launcher
+   (< 768px de largura ou celular deitado; mesma condição em js/window-manager.js)
+   Feito para quem abre o link no navegador interno do app do LinkedIn:
+   - Zero arrastar janelas
+   - Apps em tela cheia com botão Voltar
+   - Tipografia >= 12px e toque >= 44px */
+
+@media (max-width: 767px), (max-height: 480px) {
+  .wallpaper-watermark {
+    display: none;
+  }
+
+  .mobile-statusbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 36px;
+    padding: 0 14px;
+    background: var(--taskbar-bg);
+    border-bottom: 1px solid var(--taskbar-border);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--ink-secondary);
+    flex: 0 0 36px;
+    z-index: 20;
+  }
+
+  .mobile-statusbar-brand {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .mobile-statusbar-brand span {
+    color: var(--accent);
+  }
+
+  .mobile-statusbar-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .desktop {
+    z-index: auto;
+    padding: 14px 14px 18px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Cartão rápido de 5 segundos no topo do celular */
+  .mobile-welcome {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid var(--window-border-active);
+    border-radius: var(--radius-window);
+    background: var(--panel-bg);
+    box-shadow: var(--shadow-window);
+    position: relative;
+    z-index: 2;
+  }
+
+  .mobile-welcome-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .mobile-welcome .ds-monogram {
+    width: 48px;
+    height: 48px;
+    font-size: 1.2rem;
+    border-radius: 11px;
+  }
+
+  .mobile-welcome h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .mobile-welcome-role {
+    margin: 2px 0 0;
+    font-size: 0.85rem;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .mobile-welcome p {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--ink-secondary);
+  }
+
+  .mobile-welcome-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .mobile-welcome-actions .btn {
+    min-height: 44px;
+    padding: 0 10px;
+    font-size: 0.82rem;
+  }
+
+  /* Grade de ícones estilo launcher */
+  .desktop-icons {
+    display: grid;
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto;
+    grid-auto-columns: auto;
+    gap: 10px;
+    width: 100%;
+    max-height: none;
+    padding-bottom: 12px;
+  }
+
+  .desktop-icon {
+    width: 100%;
+    min-height: 88px;
+    padding: 10px 4px;
+    background: rgb(var(--tint) / 0.025);
+    border-color: rgb(var(--tint) / 0.06);
+  }
+
+  .desktop-icon-glyph {
+    width: 46px;
+    height: 46px;
+  }
+
+  .desktop-icon-label {
+    font-size: 0.78rem;
+  }
+
+  /* Janelas no mobile abrem como app em tela cheia acima de tudo */
+  .window-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 950;
+  }
+
+  .os-window {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100dvh !important;
+    max-width: none !important;
+    max-height: none !important;
+    border: 0;
+    border-radius: 0;
+    z-index: 960 !important;
+    animation: mobileSheetIn 0.2s var(--ease-out) both;
+  }
+
+  .win-resize,
+  .desktop-only {
+    display: none;
+  }
+
+  /* Um aplicativo por vez */
+  .os-window:not(.is-focused) {
+    display: none;
+  }
+
+  .btn,
+  .btn-sm,
+  .theme-swatch,
+  .term-chip,
+  .terminal-input,
+  .trash-link,
+  .skip-link {
+    min-height: 44px;
+  }
+
+  .window-titlebar {
+    height: 54px;
+    padding: 0 8px 0 14px;
+    cursor: default;
+  }
+
+  .explorer-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    padding: 8px 14px;
+  }
+
+  .explorer-path {
+    max-width: 100%;
+  }
+
+  .window-title {
+    font-size: 0.88rem;
+  }
+
+  .win-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .win-btn--min,
+  .win-btn--max {
+    display: none;
+  }
+
+  .window-body {
+    padding: 16px 14px 28px;
+  }
+
+  .window-body--flush {
+    padding: 0;
+  }
+
+  /* Esconde barra de tarefas desktop e mostra dock móvel */
+  .taskbar {
+    display: none;
+  }
+
+  .mobile-dock {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    padding: 8px 10px max(10px, env(safe-area-inset-bottom));
+    background: var(--taskbar-bg);
+    border-top: 1px solid var(--taskbar-border);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    flex-shrink: 0;
+    z-index: 700;
+  }
+
+  .dock-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 48px;
+    padding: 6px 4px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--ink-secondary);
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .dock-btn svg {
+    width: 19px;
+    height: 19px;
+    color: var(--accent);
+  }
+
+  .dock-btn:active {
+    background: var(--window-surface);
+  }
+
+  .toast-container {
+    top: 48px;
+    left: 14px;
+    right: 14px;
+    bottom: auto;
+  }
+
+  /* Página independente riseup.html no celular */
+  .case-page-main {
+    width: calc(100% - 20px);
+    margin: 12px auto 20px;
+  }
+
+  .case-page-body {
+    padding: 16px 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .desktop-icons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mobile-welcome-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+@keyframes mobileSheetIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

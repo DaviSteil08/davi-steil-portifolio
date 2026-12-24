@@ -1,0 +1,295 @@
+/* Estudo de Caso RiseUp — usado tanto na janela interna (#riseup)
+   quanto na página direta riseup.html com a mesma casca visual do DaviOS. */
+
+.case-shell-page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.case-page-main {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 auto;
+  width: min(980px, calc(100% - 32px));
+  margin: 22px auto 36px;
+}
+
+.case-page-window {
+  border: 1px solid var(--window-border-active);
+  border-radius: var(--radius-window);
+  background: var(--window-bg);
+  box-shadow: var(--shadow-window-active);
+  overflow: hidden;
+}
+
+.case-page-body {
+  padding: clamp(20px, 3vw, 34px);
+}
+
+.case-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.case-top-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.case-hero-title {
+  margin: 8px 0 6px;
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+
+.case-subtitle {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--ink-secondary);
+  line-height: 1.65;
+  max-width: 72ch;
+}
+
+.case-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.case-meta-card {
+  padding: 12px 13px;
+  border: 1px solid var(--window-border);
+  border-radius: var(--radius-sm);
+  background: var(--window-surface);
+}
+
+.case-meta-card small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--dim);
+  margin-bottom: 3px;
+}
+
+.case-meta-card strong {
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+
+.case-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 20px;
+  border-top: 1px solid var(--window-border);
+}
+
+.case-block h2,
+.case-block h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  letter-spacing: -0.025em;
+}
+
+.case-block p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+  line-height: 1.65;
+}
+
+.case-bullets {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 7px;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+
+/* Diagrama conceitual de arquitetura (zero código privado) */
+.arch-diagram {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--window-border);
+  border-radius: var(--radius-sm);
+  background: var(--window-titlebar);
+}
+
+.arch-node {
+  padding: 12px 14px;
+  border: 1px solid var(--window-border-active);
+  border-radius: var(--radius-xs);
+  background: var(--window-surface);
+  text-align: center;
+}
+
+.arch-node strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.arch-node span {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent);
+}
+
+.arch-arrow {
+  font-family: var(--font-mono);
+  color: var(--dim);
+  font-size: 1rem;
+  text-align: center;
+}
+
+/* Provas de qualidade */
+.qa-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.qa-card {
+  padding: 14px;
+  border: 1px solid color-mix(in srgb, var(--ok) 28%, transparent);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--ok) 6%, transparent);
+}
+
+.qa-card strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--ok);
+}
+
+.qa-card span {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+}
+
+/* Galeria das 5 capturas autorizadas */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.gallery-card {
+  display: flex;
+  margin: 0;
+  flex-direction: column;
+  border: 1px solid var(--window-border);
+  border-radius: var(--radius-sm);
+  background: var(--window-surface);
+  overflow: hidden;
+}
+
+.gallery-card--wide {
+  grid-column: 1 / -1;
+}
+
+.gallery-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--window-titlebar);
+  overflow: hidden;
+  border-bottom: 1px solid var(--window-border);
+}
+
+.gallery-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: zoom-in;
+  transition: transform 0.25s var(--ease-out);
+}
+
+.gallery-media img:hover {
+  transform: scale(1.02);
+}
+
+.gallery-zoom {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.gallery-zoom:focus-visible {
+  outline-offset: -3px;
+}
+
+.gallery-caption {
+  padding: 12px 14px;
+}
+
+.gallery-caption strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.gallery-caption p {
+  margin: 3px 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.case-callout {
+  padding: 13px 15px;
+  border-left: 3px solid var(--amber);
+  border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+  background: var(--amber-soft);
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+
+.case-actions-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--window-border);
+}
+
+/* Segue a largura da janela, não a da tela */
+@container (max-width: 640px) {
+  .case-meta-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .arch-diagram {
+    grid-template-columns: 1fr;
+  }
+
+  .arch-arrow {
+    transform: rotate(90deg);
+  }
+
+  .qa-strip,
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}

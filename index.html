@@ -1,37 +1,211 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="obsidian">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#0d1119">
-  <meta name="description" content="Portfólio de Davi Steil — estudante de Ciência da Computação com foco em back-end. Projetos, competências e contato.">
-  <title>Davi Steil — desenvolvimento de software</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css"><script src="script.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0c1016">
+  <title>Davi Steil — Back-end (Python, FastAPI &amp; IA) | Portfólio Interativo</title>
+  <meta name="description" content="Portfólio interativo de Davi Steil em formato de computador pessoal. Estudante de Ciência da Computação (UCB) com foco em back-end — busco estágio ou vaga júnior.">
+  <link rel="canonical" href="https://davisteil08.github.io/davi-steil-portifolio/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Open Graph / LinkedIn / Twitter Card -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Davi Steil — Back-end com Python, FastAPI &amp; IA">
+  <meta property="og:description" content="Portfólio em estilo desktop interativo: explore projetos (RiseUp, Weather App, RetroSound), terminal, currículo e contato. Aberto a estágio e júnior.">
+  <meta property="og:url" content="https://davisteil08.github.io/davi-steil-portifolio/">
+  <meta property="og:image" content="https://davisteil08.github.io/davi-steil-portifolio/assets/og-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Davi Steil — Back-end com Python, FastAPI &amp; IA">
+  <meta name="twitter:description" content="Portfólio interativo em formato de PC. Aberto a estágio ou vaga júnior.">
+  <meta name="twitter:image" content="https://davisteil08.github.io/davi-steil-portifolio/assets/og-preview.png">
+
+  <!-- Google Fonts (carregado uma única vez, sem @import duplicado) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Aplica o tema antes da primeira pintura -->
+  <script src="js/theme-boot.js"></script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/desktop.css">
+  <link rel="stylesheet" href="css/windows.css">
+  <link rel="stylesheet" href="css/case-study.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <noscript><style>
+    .os-mode { height: auto; overflow: auto; }
+    .os-shell, .case-shell-page, .skip-link, .wallpaper, .wallpaper-watermark { display: none; }
+  </style></noscript>
 </head>
-<body>
-  <header class="site-header"><a class="wordmark" href="#inicio" aria-label="Davi Steil, início">DS<span>.</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="mainNav" aria-label="Abrir menu"><span></span><span></span></button><nav id="mainNav" class="nav-links" aria-label="Navegação principal"><a href="#projetos">Projetos</a><a href="#sobre">Sobre</a><a href="#contato" class="nav-contact">Vamos conversar <span aria-hidden="true">↗</span></a></nav></header>
-  <main>
-    <section class="hero page-width" id="inicio"><div class="hero-topline"><span>PORTFÓLIO PESSOAL</span><span>ESTUDANTE DE CIÊNCIA DA COMPUTAÇÃO · BACK-END</span></div>
-      <div class="hero-copy"><p class="hero-kicker"><i></i> OI, EU SOU O DAVI STEIL</p><h1>Tecnologia que<br><span>resolve problemas.</span></h1><p class="hero-lead">Estudo Ciência da Computação com foco em back-end. No RiseUp, trabalhei em integrações de IA, API, banco de dados e interface; nos projetos pessoais, continuo praticando desenvolvimento web.</p><div class="hero-actions"><a href="#projetos" class="button button-dark">Conheça meus projetos <span aria-hidden="true">↓</span></a><a href="https://www.linkedin.com/in/davi-steil" target="_blank" rel="noreferrer" class="text-link">Conectar no LinkedIn <span aria-hidden="true">↗</span></a></div></div>
-      <div class="hero-art" aria-hidden="true"><div class="dev-window"><div class="window-top"><span class="window-dots"><i></i><i></i><i></i></span><span>MEU CAMINHO EM TECNOLOGIA</span><span>DS.</span></div><div class="dev-intro"><span class="dev-monogram">DS<span>.</span></span><div><p>EM CONSTRUÇÃO</p><h2>Desenvolvimento<br>de software</h2></div></div><div class="dev-focus-grid"><div><span>PRINCIPAL FOCO</span><b>Back-end</b><small>APIs · integrações · dados</small></div><div><span>EXPERIÊNCIA EM EQUIPE</span><b>RiseUp</b><small>Residência Tecnológica · 2026</small></div></div><div class="dev-stack-label">TECNOLOGIAS APLICADAS</div><div class="dev-stack"><span>Python</span><span>FastAPI</span><span>MySQL</span><span>React</span><span>TypeScript</span><span>JavaScript</span></div><div class="dev-card-footer"><span><i></i> ABERTO A ESTÁGIO E VAGAS JÚNIOR</span><span>BR · 2026</span></div></div><span class="art-index">FORMAÇÃO · PRÁTICA · EVOLUÇÃO</span></div>
-      <div class="hero-bottomline"><span>HTML · CSS · JAVASCRIPT</span><span>EM MOVIMENTO <i></i></span></div>
-    </section>
+<body class="os-mode">
+  <a class="skip-link" href="#desktopIcons">Pular para os aplicativos</a>
 
-    <section class="projects section page-width" id="projetos"><div class="section-top"><div><p class="eyebrow">01 / TRABALHO EM ANDAMENTO</p><h2>Ideias que já<br><em>saíram do papel.</em></h2></div><p class="section-blurb">Projetos pessoais para praticar desenvolvimento, explorar interfaces e aprender construindo.</p></div>
-      <div class="project-list">
-        <article class="project project-featured"><a class="project-visual riseup-visual" href="https://github.com/Guilherme-Roriz/RiseUp" target="_blank" rel="noreferrer" aria-label="Abrir repositório RiseUp no GitHub"><div class="riseup-window"><div class="riseup-top"><span>RISEUP <i>PADARIA DONA CUCA</i></span><span>VISUAL ILUSTRATIVO</span></div><div class="riseup-greeting">Gestão para a padaria</div><p class="riseup-summary">Uma plataforma para organizar a operação e apoiar decisões do dia a dia.</p><div class="riseup-modules"><span>Vendas</span><span>Estoque</span><span>Clientes</span><span>Financeiro</span><span>Relatórios com IA</span></div><div class="riseup-tech">API · INTELIGÊNCIA ARTIFICIAL · DADOS · INTERFACE</div><div class="riseup-bottom"><span>RESIDÊNCIA TECNOLÓGICA · UCB + PORTO DIGITAL</span><span>2026</span></div></div><span class="visual-open" aria-hidden="true">↗</span></a><div class="project-content"><div class="project-meta"><span>01 — PROJETO EM EQUIPE</span><span>AGO — DEZ 2026</span></div><h3>RiseUp — Padaria Dona Cuca</h3><p>Plataforma de gestão para vendas, estoque, clientes, financeiro e relatórios. Na Residência Tecnológica da UCB com o Porto Digital, atuei na integração do Google Gemini com o backend FastAPI, no fluxo com MySQL e frontend React/TypeScript, além de testes e correções durante a integração.</p><div class="tag-list"><span>Python · FastAPI</span><span>Google Gemini</span><span>MySQL</span><span>React · TypeScript</span></div><div class="project-links"><a class="project-link" href="https://github.com/Guilherme-Roriz/RiseUp" target="_blank" rel="noreferrer">Ver repositório <span aria-hidden="true">↗</span></a><span class="local-demo-note">Demo local com dados fictícios</span></div></div></article>
-        <article class="project project-featured"><a class="project-visual retro-visual" href="https://github.com/DaviSteil08/RetroSound" target="_blank" rel="noreferrer" aria-label="Abrir repositório RetroSound no GitHub"><div class="retro-top"><span>RETROSOUND</span><span>33⅓ RPM</span></div><div class="retro-title">Algumas músicas<br><i>merecem ficar.</i></div><div class="retro-record"><span></span></div><div class="retro-footer">CLÁSSICOS QUE CONTINUAM GIRANDO <span>✳</span></div><span class="visual-open" aria-hidden="true">↗</span></a><div class="project-content"><div class="project-meta"><span>02 — LOJA CONCEITUAL</span><span>2026</span></div><h3>RetroSound</h3><p>Uma vitrine para amantes de vinil, com identidade visual inspirada em lojas de discos clássicas, acervo em destaque e uma página dedicada ao álbum Abbey Road.</p><div class="tag-list"><span>HTML</span><span>CSS</span><span>Bootstrap</span><span>Design responsivo</span></div><div class="project-links"><a class="project-link" href="https://davisteil08.github.io/RetroSound/" target="_blank" rel="noreferrer">Ver demonstração <span aria-hidden="true">↗</span></a><a class="project-link secondary-link" href="https://github.com/DaviSteil08/RetroSound" target="_blank" rel="noreferrer">Ver código <span aria-hidden="true">↗</span></a></div></div></article>
-        <article class="project"><a class="project-visual weather-visual" href="https://github.com/DaviSteil08/The-Weather-App" target="_blank" rel="noreferrer" aria-label="Abrir repositório Weather App no GitHub"><div class="weather-ui"><div class="weather-ui-head"><span>◒ clima.</span><span>PRÉVIA VISUAL</span></div><div class="weather-ui-location">SEU TEMPO, DE RELANCE</div><div class="weather-ui-temp">24° <span>☀️</span></div><div class="weather-ui-caption">Céu limpo e aberto</div><div class="weather-ui-cards"><span>SENSAÇÃO <b>25°</b></span><span>UMIDADE <b>58%</b></span><span>VENTO <b>12 km/h</b></span></div></div><span class="visual-open" aria-hidden="true">↗</span></a><div class="project-content"><div class="project-meta"><span>03 — APLICATIVO CLIMÁTICO</span><span>2026</span></div><h3>Weather App</h3><p>Consulta de clima por cidade e localização, com previsão por hora, condições atuais, animações contextuais e cidades favoritas.</p><div class="tag-list"><span>JavaScript</span><span>API Open-Meteo</span><span>Geolocalização</span><span>Canvas</span></div><div class="project-links"><a class="project-link" href="https://davisteil08.github.io/The-Weather-App/" target="_blank" rel="noreferrer">Ver demonstração <span aria-hidden="true">↗</span></a><a class="project-link secondary-link" href="https://github.com/DaviSteil08/The-Weather-App" target="_blank" rel="noreferrer">Ver código <span aria-hidden="true">↗</span></a></div></div></article>
-        <article class="project project-early"><div class="early-mark" aria-hidden="true">&lt;/&gt;</div><div class="project-content"><div class="project-meta"><span>04 — EM EVOLUÇÃO</span><span>CONTÍNUO</span></div><h3>Exercícios &amp; estudos</h3><p>Prática diária de lógica, fundamentos de programação e novas ferramentas. Atualmente aprofundando os estudos em Node.js e TypeScript.</p><div class="tag-list"><span>JavaScript</span><span>Node.js · estudando</span><span>TypeScript · estudando</span></div><a class="project-link" href="https://github.com/DaviSteil08" target="_blank" rel="noreferrer">Acompanhar no GitHub <span aria-hidden="true">↗</span></a></div></article>
+  <div class="wallpaper" aria-hidden="true"></div>
+  <div class="wallpaper-watermark" aria-hidden="true">
+    <strong>DaviOS v2.0</strong>
+    <span>Python · FastAPI · MySQL · IA</span>
+  </div>
+
+  <div class="os-shell">
+    <!-- Barra de status compacta exibida apenas no mobile (< 768px) -->
+    <header class="mobile-statusbar" aria-label="Barra de status">
+      <span class="mobile-statusbar-brand">DS<span>.</span> OS</span>
+      <span class="mobile-statusbar-status"><i class="status-dot" aria-hidden="true"></i> Estágio / Jr</span>
+      <span data-clock-time>--:--</span>
+    </header>
+
+    <!-- Área de Trabalho -->
+    <main class="desktop" id="desktop" aria-label="Área de trabalho de Davi Steil">
+      <!-- Cartão de 5 segundos exibido apenas no mobile (< 768px) -->
+      <section class="mobile-welcome" aria-label="Apresentação rápida">
+        <div class="mobile-welcome-top">
+          <div class="ds-monogram" aria-hidden="true">DS<span>.</span></div>
+          <div>
+            <h1>Davi Steil</h1>
+            <p class="mobile-welcome-role">Back-end · Python, FastAPI &amp; IA</p>
+          </div>
+        </div>
+        <p>Ciência da Computação (UCB). <strong>Busco estágio ou vaga júnior.</strong> 2º lugar / 10 finalistas com o projeto Access, na Residência UCB + Porto Digital.</p>
+        <div class="mobile-welcome-actions">
+          <button type="button" class="btn btn-primary" data-quick-open="riseup">Caso RiseUp</button>
+          <button type="button" class="btn" data-quick-copy>Copiar e-mail</button>
+        </div>
+      </section>
+
+      <!-- Ícones clicáveis (preenchidos via JS com fallback semântico abaixo) -->
+      <nav class="desktop-icons" id="desktopIcons" aria-label="Aplicativos da área de trabalho"></nav>
+
+      <!-- Camada das janelas operáveis -->
+      <div class="window-layer" id="windowLayer"></div>
+    </main>
+
+    <!-- Barra de tarefas fixa (Desktop >= 768px) -->
+    <footer class="taskbar" aria-label="Barra de tarefas">
+      <div class="taskbar-left">
+        <button type="button" class="start-button" id="startBtn" aria-expanded="false" aria-controls="startMenu">
+          <span>DS<span class="brand-dot">.</span></span>
+          <span class="start-tag">Menu</span>
+        </button>
+        <span class="taskbar-divider" aria-hidden="true"></span>
+        <div class="taskbar-apps" id="taskbarApps" role="group" aria-label="Janelas abertas"></div>
       </div>
-    </section>
 
-    <section class="about section" id="sobre"><div class="page-width about-inner"><div class="about-label"><p class="eyebrow">02 / QUEM ESTÁ POR TRÁS</p><div class="about-symbol" aria-hidden="true"><span>D</span><i></i><span>S</span></div><p class="mono-note">CURIOSIDADE<br>EM MODO ATIVO</p></div><div class="about-copy"><h2>Gosto de entender<br>como as coisas <em>funcionam.</em></h2><p>Sou estudante de Ciência da Computação e quero crescer como desenvolvedor, com foco em back-end. No RiseUp, trabalhei em equipe numa aplicação para uma padaria e participei de integrações entre IA, API, banco de dados e interface.</p><p>Procuro oportunidades de estágio ou posições júnior em desenvolvimento de software. Também gosto de construir projetos próprios para praticar e ampliar minha experiência full-stack.</p><a class="text-link" href="https://github.com/DaviSteil08" target="_blank" rel="noreferrer">Mais sobre meus projetos <span aria-hidden="true">↗</span></a></div></div></section>
+      <div class="taskbar-right">
+        <button type="button" class="tray-btn tray-btn--mode" data-quick-open="recrutador" title="Abrir resumo em lista para leitura rápida">
+          <span>Modo Recrutador</span>
+        </button>
+        <button type="button" class="tray-btn" id="cmdTrigger" title="Abrir busca rápida de comandos (Ctrl+K)" aria-label="Buscar comandos">
+          <kbd>Ctrl K</kbd>
+        </button>
+        <button type="button" class="tray-clock" id="clockBtn" aria-expanded="false" aria-controls="trayPopover" title="Status e temas do desktop">
+          <strong data-clock-time>--:--</strong>
+          <span data-clock-date>--/--/----</span>
+        </button>
+      </div>
+    </footer>
 
-    <section class="skills section page-width"><div class="section-top"><div><p class="eyebrow">03 / MINHA CAIXA DE FERRAMENTAS</p><h2>Tecnologias que<br><em>já coloquei em prática.</em></h2></div><p class="section-blurb">Experiência aplicada em projetos e conhecimentos que continuo desenvolvendo.</p></div><div class="skills-grid"><article><span class="skill-number">01</span><h3>Back-end &amp; dados</h3><p>Participação em integrações do backend e no fluxo de dados de uma aplicação de gestão.</p><div class="skill-tools">Python · FastAPI · MySQL</div></article><article><span class="skill-number">02</span><h3>Integrações</h3><p>Conectar recursos de IA, API, banco de dados e interface, testar fluxos e corrigir problemas.</p><div class="skill-tools">Google Gemini · APIs · testes</div></article><article><span class="skill-number">03</span><h3>Desenvolvimento web</h3><p>Construir interfaces e funcionalidades web em projetos acadêmicos e pessoais.</p><div class="skill-tools">React · TypeScript · JavaScript · HTML · CSS</div></article></div><p class="learning-note"><span>SEGUINDO OS ESTUDOS</span> Node.js · TypeScript <i>Formação Full Stack em andamento</i><span class="language-note">INGLÊS B2</span></p></section>
+    <!-- Dock fixo no celular (< 768px) -->
+    <nav class="mobile-dock" aria-label="Atalhos principais">
+      <button type="button" class="dock-btn" data-quick-open="projetos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span>Projetos</span>
+      </button>
+      <button type="button" class="dock-btn" data-quick-open="riseup">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L3 7v10l9 5 9-5V7z"/><path d="M12 22V12"/><path d="M21 7l-9 5-9-5"/></svg>
+        <span>RiseUp</span>
+      </button>
+      <button type="button" class="dock-btn" data-quick-open="curriculo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/></svg>
+        <span>Currículo</span>
+      </button>
+      <button type="button" class="dock-btn" data-quick-open="contato">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        <span>Contato</span>
+      </button>
+    </nav>
+  </div>
 
-    <section class="contact" id="contato"><div class="page-width contact-inner"><p class="eyebrow">04 / PRÓXIMA CONVERSA</p><h2>Vamos fazer<br>algo <em>bem feito?</em></h2><p>Estou aberto a conversar sobre oportunidades de estágio e posições júnior em desenvolvimento, principalmente back-end.</p><div class="contact-actions"><a href="https://www.linkedin.com/in/davi-steil" target="_blank" rel="noreferrer" class="button button-paper">Conectar no LinkedIn <span aria-hidden="true">↗</span></a><a href="https://github.com/DaviSteil08" target="_blank" rel="noreferrer" class="contact-github">Explorar meu GitHub <span aria-hidden="true">↗</span></a></div><span class="contact-orbit orbit-left" aria-hidden="true"></span><span class="contact-orbit orbit-right" aria-hidden="true"></span></div></section>
-  </main>
-  <footer class="site-footer page-width"><a class="wordmark" href="#inicio">DS<span>.</span></a><p>Feito com curiosidade por Davi Steil.</p><a href="#inicio" class="back-top">VOLTAR AO TOPO ↑</a><small>© 2026</small></footer>
+  <!-- Menu Iniciar -->
+  <div class="start-menu" id="startMenu" aria-label="Menu Iniciar" hidden>
+    <div class="start-menu-head">
+      <div class="start-avatar" aria-hidden="true">DS<span>.</span></div>
+      <div>
+        <strong>Davi Steil</strong>
+        <small><i class="status-dot" aria-hidden="true"></i> Estágio / Júnior · Brasília</small>
+      </div>
+    </div>
+    <div class="start-menu-list">
+      <button type="button" class="start-menu-item" data-open-app="readme"><span>LEIA-ME.txt</span><small>início</small></button>
+      <button type="button" class="start-menu-item" data-open-app="projetos"><span>Projetos/</span><small>3 itens</small></button>
+      <button type="button" class="start-menu-item" data-open-app="riseup"><span>RiseUp — Estudo de Caso</span><small>privado</small></button>
+      <button type="button" class="start-menu-item" data-open-app="sobre"><span>Sobre &amp; Competências</span><small>.md</small></button>
+      <button type="button" class="start-menu-item" data-open-app="curriculo"><span>Currículo</span><small>PDF</small></button>
+      <button type="button" class="start-menu-item" data-open-app="terminal"><span>Terminal interativo</span><small>Ctrl+K</small></button>
+      <button type="button" class="start-menu-item" data-open-app="contato"><span>Contato direto</span><small>e-mail</small></button>
+      <button type="button" class="start-menu-item" data-open-app="sistema"><span>Sobre este computador</span><small>temas</small></button>
+    </div>
+    <div class="start-menu-footer">
+      <button type="button" id="rebootBtn">Reiniciar DaviOS</button>
+      <a href="riseup.html" class="btn btn-sm btn-ghost">riseup.html ↗</a>
+    </div>
+  </div>
+
+  <!-- Popover de Status e Temas -->
+  <aside class="tray-popover" id="trayPopover" aria-label="Status e temas" hidden>
+    <h3>Brasília (UTC-3)</h3>
+    <p><i class="status-dot" aria-hidden="true"></i> Disponível para vagas de estágio ou júnior em back-end.</p>
+    <span class="section-label">Papel de parede / Tema</span>
+    <div class="theme-swatches" data-theme-picker></div>
+  </aside>
+
+  <!-- Paleta de comandos (Ctrl+K) -->
+  <div class="cmd-backdrop" id="cmdBackdrop" hidden>
+    <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="Buscar comandos e aplicativos">
+      <div class="cmd-input-wrap">
+        <span aria-hidden="true">&gt;</span>
+        <input id="cmdInput" class="cmd-input" type="text" placeholder="Abrir app, projeto, currículo ou tema..." autocomplete="off">
+        <kbd style="font-family:var(--font-mono);font-size:0.75rem;color:var(--dim);">Esc</kbd>
+      </div>
+      <div class="cmd-list" id="cmdList"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox de imagens do RiseUp -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualização ampliada" hidden>
+    <div class="lightbox-inner">
+      <img src="" alt="">
+      <div class="lightbox-bar">
+        <div>
+          <strong data-lb-title></strong>
+          <div data-lb-desc style="color:var(--muted);font-size:0.8rem;"></div>
+        </div>
+        <button type="button" class="btn btn-sm" data-lb-close>Fechar (Esc)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tela de reinício opcional (nunca aparece automaticamente ao carregar) -->
+  <div class="reboot-overlay" id="rebootOverlay" aria-live="polite" hidden></div>
+
+  <!-- Fallback legível caso JavaScript esteja desativado -->
+  <noscript>
+    <div class="noscript-fallback">
+      <h1>Davi Steil — Back-end (Python, FastAPI &amp; IA)</h1>
+      <p>Estudante de Ciência da Computação (UCB) · Busco estágio ou vaga júnior em Desenvolvimento de Software.</p>
+      <p>E-mail: <a href="mailto:davipsteil@gmail.com">davipsteil@gmail.com</a> · <a href="https://www.linkedin.com/in/davi-steil">LinkedIn</a> · <a href="https://github.com/DaviSteil08">GitHub</a></p>
+      <p><a href="curriculo/Curriculo_Davi_Steil.pdf">Ver currículo (PDF)</a></p>
+      <h2>RiseUp — Padaria Dona Cuca</h2>
+      <p>Plataforma de gestão feita em equipe na Residência Tecnológica UCB + Porto Digital, com Python, FastAPI, MySQL, Google Gemini, React e TypeScript. <a href="riseup.html">Ver estudo de caso</a></p>
+      <h2>The Weather App</h2>
+      <p>Clima por cidade e localização, com previsão horária, favoritos e animações em Canvas. <a href="https://davisteil08.github.io/The-Weather-App/">Demo</a> · <a href="https://github.com/DaviSteil08/The-Weather-App">Código</a></p>
+      <h2>RetroSound</h2>
+      <p>Vitrine conceitual de discos de vinil e vitrolas, em HTML, CSS, Bootstrap e JavaScript. <a href="https://davisteil08.github.io/RetroSound/">Demo</a> · <a href="https://github.com/DaviSteil08/RetroSound">Código</a></p>
+    </div>
+  </noscript>
+
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>

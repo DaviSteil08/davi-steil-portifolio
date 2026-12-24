@@ -1,31 +1,75 @@
-# Davi Steil — Portfólio
+# Davi Steil — Portfólio Interativo (DaviOS)
 
-Portfólio em português para apresentar meus estudos e projetos de desenvolvimento de software. Sou estudante de Ciência da Computação, tenho interesse em back-end e busco uma oportunidade de estágio ou posição júnior.
+Portfólio pessoal em formato de **computador interativo** (`DaviOS`), construído com **HTML semântico, CSS e JavaScript puro** (sem frameworks pesados nem build obrigatório).
+
+Sou estudante de Ciência da Computação na UCB com foco em **Back-end** e busco uma oportunidade de **estágio ou vaga júnior**.
 
 ## Acessar
 
-- Portfólio: https://davisteil08.github.io/davi-steil-portifolio/
-- GitHub: https://github.com/DaviSteil08
-- LinkedIn: https://www.linkedin.com/in/davi-steil
+- **Portfólio:** https://davisteil08.github.io/davi-steil-portifolio/
+- **Estudo de caso RiseUp:** https://davisteil08.github.io/davi-steil-portifolio/riseup.html
+- **Currículo (A4 / PDF público, sem telefone):** https://davisteil08.github.io/davi-steil-portifolio/curriculo/Curriculo_Davi_Steil.pdf
+- **LinkedIn:** https://www.linkedin.com/in/davi-steil
+- **GitHub:** https://github.com/DaviSteil08
+- **E-mail:** davipsteil@gmail.com
+
+## Recursos do DaviOS
+
+- **Área de trabalho real (desktop):** ícones clicáveis, Menu Iniciar, barra de tarefas fixa, relógio ao vivo de Brasília (`UTC-3`), cinco temas (um claro e quatro escuros) e janelas que **abrem, fecham, minimizam, maximizam, arrastam, redimensionam e alternam foco**. Pelo teclado, use as setas no ícone da barra de título; com Shift, redimensionam. A posição, o tamanho e o tema ficam salvos no navegador.
+- **Regra dos 5 segundos:** a janela `LEIA-ME.txt` já abre na entrada com foco profissional, destaque de `2º lugar / 10 finalistas` com o projeto Access (Residência UCB + Porto Digital) e atalhos em 1 clique para Projetos, RiseUp, Currículo e e-mail.
+- **Terminal interativo + Paleta `Ctrl/Cmd+K`:** comandos `help`, `whoami`, `neofetch`, `projetos`, `riseup`, `sobre`, `cv`, `email`, `tema`, `lixeira` e `sudo contratar`, com histórico (↑ ↓) e autocomplete (Tab).
+- **Modo Recrutador:** visão em lista limpa em tela cheia para leitura em 30 segundos.
+- **Mobile (`DaviOS Pocket`):** abaixo de `768px`, vira um launcher com apps em tela cheia, dock fixo e navegação confortável no navegador interno do LinkedIn.
 
 ## Projetos em destaque
 
-- **RetroSound** — vitrine conceitual de discos de vinil, feita com HTML, CSS, JavaScript e Bootstrap. [Abrir demonstração](https://davisteil08.github.io/RetroSound/) · [Código](https://github.com/DaviSteil08/RetroSound)
-- **Weather App** — consulta de clima e previsões usando JavaScript e Open-Meteo, com busca, favoritos e efeitos climáticos. [Abrir demonstração](https://davisteil08.github.io/The-Weather-App/) · [Código](https://github.com/DaviSteil08/The-Weather-App)
-- **RiseUp — Padaria Dona Cuca** — projeto em equipe da Residência Tecnológica UCB + Porto Digital. Minha atuação envolveu integração do Google Gemini com backend FastAPI, fluxo com MySQL e frontend React/TypeScript, além de testes e correções de integração. O repositório contém instruções para uma demonstração local com dados fictícios; não há demo hospedada. [Repositório](https://github.com/Guilherme-Roriz/RiseUp)
+- **RiseUp — Padaria Dona Cuca** *(equipe, código privado — Residência Tecnológica UCB + Porto Digital, ago–dez 2026)* — Python, FastAPI, MySQL, Google Gemini, React/TypeScript e Pytest. Minha atuação envolveu integração da IA (Google Gemini) com o back-end, implementação do back-end em equipe e apoio na revisão/segurança do back-end (8 testes aprovados, typecheck e build limpos no ambiente local). Apresentado em estudo de caso; as capturas entram quando forem autorizadas.
+- **The Weather App** *(pessoal, código aberto)* — JavaScript, Open-Meteo API, Geocoding API, Canvas, LocalStorage e debounce. [Demo](https://davisteil08.github.io/The-Weather-App/) · [Código](https://github.com/DaviSteil08/The-Weather-App)
+- **RetroSound** *(pessoal, código aberto)* — HTML5, CSS3, Bootstrap 5, JavaScript e Font Awesome. [Demo](https://davisteil08.github.io/RetroSound/) · [Código](https://github.com/DaviSteil08/RetroSound)
 
-## Tecnologias e estudos
+## Estrutura
 
-Experiência prática nos projetos com Python, FastAPI, MySQL, Google Gemini, React, TypeScript, JavaScript, HTML e CSS. Atualmente estudando Node.js e TypeScript em uma formação Full Stack. Inglês B2.
+```text
+├── index.html                    # Desktop interativo DaviOS
+├── riseup.html                   # Estudo de caso compartilhável (mesma casca visual)
+├── favicon.svg                   # Monograma vetorial DS.
+├── css/                          # tokens, desktop, windows, case-study e mobile
+├── js/
+│   ├── main.js                   # Monta o desktop; riseup-page.js monta riseup.html
+│   ├── core/                     # Janelas, geometria, endereços, foco e preferências
+│   ├── shell/                    # Barra de tarefas, menus, busca, ícones e avisos
+│   ├── apps/                     # Um arquivo por aplicativo (contrato em apps/index.js)
+│   └── data/                     # Textos, projetos, temas e ícones
+├── curriculo/
+│   ├── Curriculo_Davi_Steil.html # Currículo na web (sem telefone); fonte do PDF
+│   └── Curriculo_Davi_Steil.pdf  # Uma página A4, gerada por npm run curriculo
+└── assets/
+    ├── og-preview.png            # Preview 1200x630 para LinkedIn/Open Graph
+    └── riseup/                   # Espaço para 5 capturas autorizadas (ainda não incluídas)
+```
 
 ## Executar localmente
 
-O site é estático. Clone este repositório e sirva os arquivos com qualquer servidor local, por exemplo:
-
 ```bash
-git clone https://github.com/DaviSteil08/davi-steil-portifolio.git
-cd davi-steil-portifolio
-python -m http.server 8000
+python3 -m http.server 8000
 ```
 
-Abra http://localhost:8000.
+Abra `http://localhost:8000`. Abrir o `index.html` com dois cliques não funciona, porque o navegador bloqueia módulos JavaScript fora de um servidor.
+
+## Testes
+
+```bash
+npm ci
+npx playwright install chromium
+npm test
+```
+
+Os testes abrem o site em um Chromium real e conferem janelas, foco do teclado, histórico do celular, layout salvo, contraste dos temas, tamanho dos controles e a versão sem JavaScript. O registro de cada ciclo está em [`docs/validacao.md`](docs/validacao.md).
+
+## Currículo
+
+Edite `curriculo/Curriculo_Davi_Steil.html` e rode `npm run curriculo` para atualizar o PDF. Um teste falha se o PDF ficar desatualizado ou passar de uma página.
+
+## Publicação
+
+Cada push em `main` roda os testes no GitHub Actions. O site só é publicado se todos passarem, e só com os arquivos do site: `docs/`, `tests/` e `scripts/` ficam de fora. Pull requests rodam os testes sem publicar.

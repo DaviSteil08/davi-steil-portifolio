@@ -1,24 +1,49 @@
-name: Publicar no GitHub Pages
+name: Testar e publicar no GitHub Pages
 
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
-concurrency:
-  group: pages
-  cancel-in-progress: true
-
 jobs:
+  test:
+    name: Testes
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Obter arquivos
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0 # um teste confere os commits citados na Lixeira
+      - name: Configurar Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - name: Instalar dependências
+        run: npm ci
+      - name: Instalar o Chromium
+        run: npx playwright install --only-shell chromium
+      - name: Testar
+        run: npm test
+
   deploy:
+    name: Publicar
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    concurrency:
+      group: pages
+      cancel-in-progress: true
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pages: write
       id-token: write
     steps:
@@ -26,10 +51,14 @@ jobs:
         uses: actions/checkout@v6
       - name: Configurar Pages
         uses: actions/configure-pages@v5
+      - name: Separar os arquivos do site
+        run: |
+          mkdir _site
+          cp -r index.html riseup.html favicon.svg assets css curriculo js _site/
       - name: Preparar site estático
         uses: actions/upload-pages-artifact@v4
         with:
-          path: .
+          path: _site
       - name: Publicar
         id: deployment
         uses: actions/deploy-pages@v5
