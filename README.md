@@ -6,11 +6,11 @@ Sou estudante de Ciência da Computação na UCB com foco em **Back-end** e busc
 
 ## Acessar
 
-- **Portfólio:** https://davisteil08.github.io/davi-steil-portifolio/
-- **Estudo de caso RiseUp:** https://davisteil08.github.io/davi-steil-portifolio/riseup.html
-- **Currículo (A4 / PDF público, sem telefone):** https://davisteil08.github.io/davi-steil-portifolio/curriculo/Curriculo_Davi_Steil.pdf
+- **Portfólio:** https://davisteildev.github.io/davisteildev-portfolio/
+- **Estudo de caso RiseUp:** https://davisteildev.github.io/davisteildev-portfolio/riseup.html
+- **Currículo (A4 / PDF público, sem telefone):** https://davisteildev.github.io/davisteildev-portfolio/curriculo/Curriculo_Davi_Steil.pdf
 - **LinkedIn:** https://www.linkedin.com/in/davi-steil
-- **GitHub:** https://github.com/DaviSteil08
+- **GitHub:** https://github.com/davisteildev
 - **E-mail:** davipsteil@gmail.com
 
 ## Recursos do DaviOS
@@ -28,8 +28,8 @@ Sou estudante de Ciência da Computação na UCB com foco em **Back-end** e busc
 ## Projetos em destaque
 
 - **RiseUp — Padaria Dona Cuca** *(equipe, código privado — Residência Tecnológica UCB + Porto Digital, ago–dez 2026)* — Python, FastAPI, MySQL, Google Gemini, React/TypeScript e Pytest. Minha atuação envolveu integração da IA (Google Gemini) com o back-end, implementação do back-end em equipe e apoio na revisão/segurança do back-end (8 testes aprovados, typecheck e build limpos no ambiente local). Apresentado em estudo de caso; as capturas entram quando forem autorizadas.
-- **The Weather App** *(pessoal, código aberto)* — JavaScript, Open-Meteo API, Geocoding API, Canvas, LocalStorage e debounce. [Demo](https://davisteil08.github.io/The-Weather-App/) · [Código](https://github.com/DaviSteil08/The-Weather-App)
-- **RetroSound** *(pessoal, código aberto)* — HTML5, CSS3, Bootstrap 5, JavaScript e Font Awesome. [Demo](https://davisteil08.github.io/RetroSound/) · [Código](https://github.com/DaviSteil08/RetroSound)
+- **The Weather App** *(pessoal, código aberto)* — JavaScript, Open-Meteo API, Geocoding API, Canvas, LocalStorage e debounce. [Demo](https://davisteildev.github.io/The-Weather-App/) · [Código](https://github.com/davisteildev/The-Weather-App)
+- **RetroSound** *(pessoal, código aberto)* — HTML5, CSS3, Bootstrap 5, JavaScript e Font Awesome. [Demo](https://davisteildev.github.io/RetroSound/) · [Código](https://github.com/davisteildev/RetroSound)
 
 ## Estrutura
 

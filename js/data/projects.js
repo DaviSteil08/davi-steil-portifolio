@@ -27,8 +27,8 @@ export const projects = [
     summary: 'Previsão do tempo por cidade ou localização, com autocomplete, próximas horas, sete dias, favoritos e animações em Canvas que mudam com o clima.',
     tags: ['JavaScript', 'HTML5', 'CSS3', 'APIs REST', 'Open-Meteo API', 'Canvas', 'LocalStorage'],
     links: {
-      demo: 'https://davisteil08.github.io/The-Weather-App/',
-      repo: 'https://github.com/DaviSteil08/The-Weather-App'
+      demo: 'https://davisteildev.github.io/The-Weather-App/',
+      repo: 'https://github.com/davisteildev/The-Weather-App'
     },
     cover: {
       src: 'assets/projetos/weather.webp',
@@ -63,8 +63,8 @@ export const projects = [
     summary: 'Vitrine conceitual de discos de vinil e vitrolas, com identidade inspirada em lojas clássicas e página de detalhe para cada item.',
     tags: ['JavaScript', 'HTML5', 'CSS3', 'Bootstrap 5', 'Font Awesome'],
     links: {
-      demo: 'https://davisteil08.github.io/RetroSound/',
-      repo: 'https://github.com/DaviSteil08/RetroSound'
+      demo: 'https://davisteildev.github.io/RetroSound/',
+      repo: 'https://github.com/davisteildev/RetroSound'
     },
     cover: {
       src: 'assets/projetos/retrosound.webp',
