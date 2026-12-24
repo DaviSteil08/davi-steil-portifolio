@@ -1,4 +1,4 @@
-import { setTheme } from '../core/preferences.js';
+import { mountThemePicker } from '../core/theme-picker.js';
 import { showToast } from './feedback.js';
 
 /* Menu Iniciar e painel do relógio: só um aberto por vez. */
@@ -33,12 +33,7 @@ export function createMenus({ openApp, reboot }) {
     closeAll();
     reboot();
   });
-  document.querySelectorAll('[data-theme-btn]').forEach(button => {
-    button.addEventListener('click', () => {
-      setTheme(button.dataset.themeBtn);
-      showToast(`Tema alterado: ${button.textContent.trim()}`);
-    });
-  });
+  mountThemePicker(document.querySelector('#trayPopover [data-theme-picker]'), label => showToast(`Tema alterado: ${label}`));
 
   return {
     closeAll,

@@ -1,5 +1,28 @@
 # Registro de validação
 
+## Ciclo 3: temas e preferências (24/12/2026)
+
+### Feito
+
+- Tema Claro, somado aos quatro escuros. Sem escolha salva, o site segue o tema do sistema.
+- O tema é aplicado antes da primeira pintura e vale também em `riseup.html`.
+- Posição, tamanho, ordem, minimizadas e maximizadas voltam na visita seguinte, só no desktop.
+- Se nenhuma janela ficou aberta, o LEIA-ME reabre, para a apresentação estar sempre na primeira tela.
+- "Temas e sistema" ganhou ícone, inclusive no celular, e o botão "Restaurar layout padrão".
+
+### Testes
+
+- `npm test` cobre três arquivos: comportamento, layout e temas.
+- O contraste é calculado em todo texto dos dez aplicativos, dos menus, da busca, da tela inicial do celular e de `riseup.html`, nos cinco temas, com mínimo de 4,5:1.
+- A primeira medição reprovou as dicas dos campos do terminal e da busca, as legendas da busca e os rótulos do tema Papel Escuro. Todos foram corrigidos.
+- Dados salvos inválidos e armazenamento bloqueado não quebram a página.
+
+### Limitações
+
+- As mesmas dos ciclos anteriores: só Chromium, com toque e celulares emulados.
+- O contraste não foi medido em estados ao passar o mouse, nem em textos decorativos (marca d'água e miniaturas dos projetos).
+- O currículo e a visualização ampliada de imagens não entram na medição.
+
 ## Ciclo 2: núcleo modular de janelas (24/12/2026)
 
 ### Feito

@@ -1,5 +1,4 @@
-import { esc } from '../core/html.js';
-import { themes } from '../data/themes.js';
+import { mountThemePicker } from '../core/theme-picker.js';
 
 export default {
   id: 'sistema',
@@ -7,10 +6,10 @@ export default {
   icon: 'sistema',
   title: 'Sobre este computador',
   shortTitle: 'Sistema',
+  desktopIcon: { label: 'Temas e sistema', tone: 'tone-info' },
   width: 480,
-  height: 410,
-  render(container, { setTheme, getTheme }) {
-    const current = getTheme();
+  height: 500,
+  render(container, { resetLayout }) {
     container.innerHTML = `
       <div class="about-stack">
         <div class="readme-top">
@@ -32,23 +31,16 @@ export default {
         </div>
         <div>
           <span class="section-label">Tema do desktop</span>
-          <div class="theme-swatches">
-            ${themes.map(t => `
-              <button type="button" class="theme-swatch${current === t.id ? ' is-active' : ''}" data-pick-theme="${t.id}">
-                <i style="background:${t.dot}"></i><span>${esc(t.label)}</span>
-              </button>
-            `).join('')}
-          </div>
+          <div class="theme-swatches" data-theme-picker></div>
+        </div>
+        <div class="desktop-only">
+          <span class="section-label">Janelas</span>
+          <p style="margin-bottom:10px;">Posição e tamanho ficam salvos neste navegador.</p>
+          <button type="button" class="btn btn-sm" data-reset-layout>Restaurar layout padrão</button>
         </div>
       </div>
     `;
-    container.querySelectorAll('[data-pick-theme]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        setTheme(btn.dataset.pickTheme);
-        container.querySelectorAll('[data-pick-theme]').forEach(b => {
-          b.classList.toggle('is-active', b.dataset.pickTheme === btn.dataset.pickTheme);
-        });
-      });
-    });
+    mountThemePicker(container.querySelector('[data-theme-picker]'));
+    container.querySelector('[data-reset-layout]').addEventListener('click', resetLayout);
   }
 };

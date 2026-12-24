@@ -1,11 +1,11 @@
 /* Página independente do estudo de caso (riseup.html). */
 import { connectRiseUpContent, renderRiseUpContent } from './apps/riseup-content.js';
-import { restoreTheme } from './core/preferences.js';
+import { applyTheme, getTheme } from './core/preferences.js';
 import { startClock } from './shell/clock.js';
 import { copyEmail } from './shell/feedback.js';
 import { createLightbox } from './shell/lightbox.js';
 
-restoreTheme();
+applyTheme(getTheme());
 startClock();
 
 const lightbox = createLightbox();

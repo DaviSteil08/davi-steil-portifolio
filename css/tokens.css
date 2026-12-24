@@ -1,6 +1,6 @@
 /* Design System — DaviOS
-   Paleta escura minimalista com personalidade (sem roxo, sem bordas neon,
-   contraste WCAG AA >= 4.5:1 em todo texto informativo). */
+   Um tema claro e quatro escuros. Contraste mínimo de 4,5:1 no texto,
+   conferido em todos os temas por tests/themes.test.cjs. */
 
 :root {
   color-scheme: dark;
@@ -18,7 +18,14 @@
   --window-border: #2a3444;
   --window-border-active: #3d4d63;
   --taskbar-bg: rgba(12, 16, 22, 0.88);
-  --taskbar-border: rgba(255, 255, 255, 0.09);
+  --taskbar-border: rgb(var(--tint) / 0.09);
+  --panel-bg: color-mix(in srgb, var(--window-bg) 97%, transparent);
+  --terminal-bg: color-mix(in srgb, var(--window-titlebar) 70%, black);
+
+  /* Canais RGB: relevo sutil sobre as superfícies e cor das sombras */
+  --tint: 255 255 255;
+  --shadow: 0 0 0;
+  --label-shadow: 0 1px 4px rgb(0 0 0 / 0.85);
 
   /* Texto (todos >= 4.5:1 sobre --window-bg / --desktop-bg) */
   --ink: #eef2f6;
@@ -33,6 +40,7 @@
   --amber: #e6b86e;
   --amber-soft: rgba(230, 184, 110, 0.14);
   --danger: #e27f78;
+  --danger-ink: #ffb4ae;
   --ok: #6fd3a3;
   --info: #8bb8e8;
 
@@ -46,8 +54,8 @@
   --radius-window: 12px;
   --radius-sm: 8px;
   --radius-xs: 6px;
-  --shadow-window: 0 18px 46px rgba(0, 0, 0, 0.48), 0 2px 8px rgba(0, 0, 0, 0.32);
-  --shadow-window-active: 0 28px 72px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(103, 212, 196, 0.14);
+  --shadow-window: 0 18px 46px rgb(var(--shadow) / 0.48), 0 2px 8px rgb(var(--shadow) / 0.32);
+  --shadow-window-active: 0 28px 72px rgb(var(--shadow) / 0.62), 0 0 0 1px var(--accent-soft);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --z-desktop: 1;
   --z-taskbar: 900;
@@ -57,6 +65,39 @@
 }
 
 /* Temas trocáveis pelo usuário dentro do DaviOS */
+[data-theme="claro"] {
+  color-scheme: light;
+  --desktop-bg: #d5e2e1;
+  --desktop-glow-1: rgba(255, 255, 255, 0.75);
+  --desktop-glow-2: rgba(226, 178, 104, 0.3);
+  --window-bg: #fbfdfc;
+  --window-surface: #eef4f3;
+  --window-surface-hover: #e1ebe9;
+  --window-titlebar: #e6eeed;
+  --window-border: #c0cecc;
+  --window-border-active: #7f9795;
+  --taskbar-bg: rgba(243, 248, 247, 0.92);
+  --terminal-bg: #f1f6f5;
+  --tint: 16 44 48;
+  --shadow: 32 62 66;
+  --label-shadow: none;
+  --shadow-window: 0 14px 34px rgb(var(--shadow) / 0.2), 0 2px 6px rgb(var(--shadow) / 0.12);
+  --shadow-window-active: 0 24px 56px rgb(var(--shadow) / 0.3), 0 0 0 1px var(--accent-soft);
+  --ink: #13211f;
+  --ink-secondary: #334542;
+  --muted: #485a57;
+  --dim: #4f615e;
+  --accent: #08665b;
+  --accent-soft: rgba(8, 102, 91, 0.12);
+  --accent-ink: #ffffff;
+  --amber: #7d4f06;
+  --amber-soft: rgba(176, 116, 20, 0.14);
+  --danger: #b3372f;
+  --danger-ink: #8f2119;
+  --ok: #17663f;
+  --info: #205b91;
+}
+
 [data-theme="crt"] {
   --desktop-bg: #080f0c;
   --desktop-glow-1: rgba(88, 196, 134, 0.16);
@@ -113,7 +154,7 @@
   --ink: #f3efe8;
   --ink-secondary: #cbc3b6;
   --muted: #a19789;
-  --dim: #8d8476;
+  --dim: #998f81;
 }
 
 /* Reset e acessibilidade base */
@@ -188,6 +229,12 @@ img {
 
 .skip-link:focus {
   top: 12px;
+}
+
+/* Dicas de preenchimento também precisam ser legíveis */
+::placeholder {
+  color: var(--muted);
+  opacity: 1;
 }
 
 /* Movimento reduzido */

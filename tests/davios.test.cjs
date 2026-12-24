@@ -1,59 +1,10 @@
 /* Testes de comportamento do DaviOS em um Chromium real.
    Rodar: npm install && npx playwright install chromium && npm test */
-const { test, describe, before, after } = require('node:test');
+const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const http = require('node:http');
 const path = require('node:path');
-const { chromium } = require('playwright');
-
-const ROOT = path.resolve(__dirname, '..');
-const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png' };
-const DESKTOP = { viewport: { width: 1366, height: 768 } };
-const PHONE = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true };
-const PHONE_LANDSCAPE = { ...PHONE, viewport: { width: 844, height: 390 } };
-
-let server;
-let browser;
-let base;
-
-before(async () => {
-  server = http.createServer((req, res) => {
-    const name = new URL(req.url, 'http://x').pathname;
-    const file = path.join(ROOT, name === '/' ? 'index.html' : name);
-    if (!file.startsWith(ROOT + path.sep) || !fs.existsSync(file)) return res.writeHead(404).end();
-    res.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream' });
-    fs.createReadStream(file).pipe(res);
-  });
-  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
-  base = `http://127.0.0.1:${server.address().port}/`;
-  browser = await chromium.launch();
-});
-
-after(async () => {
-  await browser.close();
-  server.close();
-});
-
-/* Abre a página, bloqueia a rede externa e falha se houver erro de script ou arquivo ausente. */
-const scenarios = [];
-function scenario(name, options, url, run) {
-  scenarios.push([name, async () => {
-    const context = await browser.newContext(options);
-    const problems = [];
-    await context.route(u => !u.href.startsWith(base), route => route.abort());
-    const page = await context.newPage();
-    page.on('pageerror', error => problems.push(error.message));
-    page.on('response', response => { if (response.status() >= 400) problems.push(response.url()); });
-    try {
-      await page.goto(base + url);
-      await run(page);
-      assert.deepEqual(problems, []);
-    } finally {
-      await context.close();
-    }
-  }]);
-}
+const { ROOT, DESKTOP, PHONE, PHONE_LANDSCAPE, scenario, runScenarios, settled } = require('./helpers.cjs');
 
 const openWindows = page => page.$$eval('.os-window:not(.is-minimized)', els => els.map(el => el.dataset.appId).sort());
 const front = page => page.$eval('.os-window.is-focused', el => el.dataset.appId);
@@ -67,7 +18,6 @@ const focusOwner = page => page.evaluate(() => {
 });
 const icon = id => `.desktop-icon[data-app-id="${id}"]`;
 const task = id => `.task-item[data-task-id="${id}"]`;
-const settled = page => page.evaluate(() => Promise.all(document.getAnimations().filter(a => a.effect.getTiming().iterations !== Infinity).map(a => a.finished)));
 const control = (id, action) => `#win-${id} [data-action="${action}"]`;
 
 scenario('desktop: a tela inicial mostra LEIA-ME à frente do terminal', DESKTOP, '', async page => {
@@ -307,13 +257,6 @@ scenario('desktop: terminal abre aplicativo e guarda histórico', DESKTOP, '#ter
   assert.equal(await page.inputValue('.terminal-input'), 'projetos');
 });
 
-scenario('desktop: tema escolhido continua após recarregar', DESKTOP, '', async page => {
-  await page.click('#clockBtn');
-  await page.click('[data-theme-btn="midnight"]');
-  await page.reload();
-  assert.equal(await page.getAttribute('html', 'data-theme'), 'midnight');
-});
-
 for (const [label, options] of [['celular', PHONE], ['celular deitado', PHONE_LANDSCAPE]]) {
   scenario(`${label}: um aplicativo por vez, em tela cheia, e Voltar sai dele`, options, '', async page => {
     assert.deepEqual(await openWindows(page), []);
@@ -396,7 +339,4 @@ test('links e arquivos locais existem', () => {
   assert.deepEqual(missing, []);
 });
 
-// Cada cenário tem seu próprio contexto de navegador, então podem rodar juntos.
-describe('DaviOS', { concurrency: 3 }, () => {
-  for (const [name, run] of scenarios) test(name, run);
-});
+runScenarios('DaviOS');

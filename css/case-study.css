@@ -166,9 +166,9 @@
 
 .qa-card {
   padding: 14px;
-  border: 1px solid rgba(111, 211, 163, 0.28);
+  border: 1px solid color-mix(in srgb, var(--ok) 28%, transparent);
   border-radius: var(--radius-sm);
-  background: rgba(111, 211, 163, 0.06);
+  background: color-mix(in srgb, var(--ok) 6%, transparent);
 }
 
 .qa-card strong {
@@ -209,7 +209,7 @@
 .gallery-media {
   position: relative;
   aspect-ratio: 16 / 9;
-  background: #0d131b;
+  background: var(--window-titlebar);
   overflow: hidden;
   border-bottom: 1px solid var(--window-border);
 }

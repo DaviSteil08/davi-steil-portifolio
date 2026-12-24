@@ -28,6 +28,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
+  <!-- Aplica o tema antes da primeira pintura -->
+  <script src="js/theme-boot.js"></script>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/desktop.css">
   <link rel="stylesheet" href="css/windows.css">
@@ -156,12 +158,7 @@
     <h3>Brasília (UTC-3)</h3>
     <p><i class="status-dot" aria-hidden="true"></i> Disponível para vagas de estágio ou júnior em back-end.</p>
     <span class="section-label">Papel de parede / Tema</span>
-    <div class="theme-swatches">
-      <button type="button" class="theme-swatch" data-theme-btn="obsidian"><i style="background:#67d4c4"></i><span>Obsidiana</span></button>
-      <button type="button" class="theme-swatch" data-theme-btn="crt"><i style="background:#73e2a7"></i><span>Fósforo CRT</span></button>
-      <button type="button" class="theme-swatch" data-theme-btn="midnight"><i style="background:#7ec2f4"></i><span>Meia-noite</span></button>
-      <button type="button" class="theme-swatch" data-theme-btn="paper-dark"><i style="background:#e6b86e"></i><span>Papel Escuro</span></button>
-    </div>
+    <div class="theme-swatches" data-theme-picker></div>
   </aside>
 
   <!-- Paleta de comandos (Ctrl+K) -->

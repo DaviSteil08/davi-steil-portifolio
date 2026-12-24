@@ -9,6 +9,7 @@ import { createFrame } from './window-frame.js';
    - fallbackFocus(id): elemento que recebe o foco quando a janela some */
 export function createWindowManager({ layer, compactQuery, mount, requestClose, fallbackFocus }) {
   const windows = new Map(); // id -> { app, frame, opener, rect, minimized, maximized }
+  const rects = new Map(); // id -> posição escolhida pela pessoa, mesmo com a janela fechada
   const listeners = new Set();
   let order = []; // da mais ao fundo para a mais à frente
   let focusedId = null;
@@ -32,7 +33,7 @@ export function createWindowManager({ layer, compactQuery, mount, requestClose, 
   function render() {
     const compact = isCompact();
     windows.forEach((win, id) => {
-      if (!compact) win.rect ??= initialRect(win.app, area(), openCount);
+      if (!compact) win.rect ??= rects.get(id) ?? initialRect(win.app, area(), openCount);
       win.frame.update({
         // O tamanho escolhido é guardado; só a exibição se ajusta a telas menores.
         rect: compact ? null : fitRect(win.rect, area()),
@@ -120,12 +121,37 @@ export function createWindowManager({ layer, compactQuery, mount, requestClose, 
     [...order].reverse().filter(id => id !== keepId).forEach(close);
   }
 
+  const getLayout = () => ({
+    rects: Object.fromEntries(rects),
+    open: order.map(id => ({ id, minimized: windows.get(id).minimized, maximized: windows.get(id).maximized }))
+  });
+
+  function restoreLayout(layout, findApp) {
+    Object.entries(layout.rects).forEach(([id, rect]) => rects.set(id, rect));
+    for (const { id, minimized, maximized } of layout.open) {
+      open(findApp(id), { moveFocus: false });
+      Object.assign(windows.get(id), { minimized: Boolean(minimized), maximized: Boolean(maximized) });
+    }
+    focusedId = topVisible();
+    render();
+  }
+
+  function resetLayout() {
+    rects.clear();
+    windows.forEach(win => {
+      win.rect = null;
+      win.maximized = false;
+    });
+    render();
+  }
+
   function beginGesture(id) {
     const win = windows.get(id);
     if (isCompact() || win.maximized) return null;
     const start = fitRect(win.rect, area());
     const apply = rect => {
       win.rect = rect;
+      rects.set(id, rect);
       render();
     };
     return {
@@ -138,7 +164,7 @@ export function createWindowManager({ layer, compactQuery, mount, requestClose, 
   compactQuery.addEventListener('change', render);
 
   return {
-    open, close, closeExcept, minimize, isCompact, getState,
+    open, close, closeExcept, minimize, isCompact, getState, getLayout, restoreLayout, resetLayout,
     subscribe(listener) {
       listeners.add(listener);
       listener(getState());

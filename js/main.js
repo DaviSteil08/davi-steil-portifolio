@@ -1,11 +1,11 @@
 /* Monta o DaviOS: liga aplicativos, janelas, endereços e interface. */
 import { apps } from './apps/index.js';
-import { getTheme, restoreTheme, setTheme } from './core/preferences.js';
+import { loadLayout, saveLayout, setTheme } from './core/preferences.js';
 import { createRouter } from './core/router.js';
 import { createWindowManager } from './core/window-manager.js';
 import { startClock } from './shell/clock.js';
 import { createDesktop } from './shell/desktop.js';
-import { celebrate, copyEmail } from './shell/feedback.js';
+import { celebrate, copyEmail, showToast } from './shell/feedback.js';
 import { createLightbox } from './shell/lightbox.js';
 import { createMenus } from './shell/menus.js';
 import { createPalette } from './shell/palette.js';
@@ -14,13 +14,12 @@ import { createTaskbar } from './shell/taskbar.js';
 
 const appById = id => apps.find(app => app.id === id);
 
-restoreTheme();
 startClock();
 
 const lightbox = createLightbox();
 
 /* O que cada aplicativo pode pedir ao sistema. */
-const system = { openApp, closeApp, copyEmail, celebrate, getTheme, setTheme, openLightbox: lightbox.open };
+const system = { openApp, closeApp, copyEmail, celebrate, setTheme, resetLayout, openLightbox: lightbox.open };
 
 const windowManager = createWindowManager({
   layer: document.getElementById('windowLayer'),
@@ -70,7 +69,35 @@ function openWelcome(options) {
 
 function restart() {
   windowManager.closeExcept(null);
+  windowManager.resetLayout();
   openWelcome();
+}
+
+function resetLayout() {
+  windowManager.resetLayout();
+  showToast('Layout padrão restaurado');
+}
+
+/* Reabre as janelas da última visita. O layout salvo é do desktop: o celular
+   não o usa nem o altera. */
+function restoreSession() {
+  const layout = windowManager.isCompact() ? null : loadLayout(apps.map(app => app.id));
+  if (!layout) return false;
+  windowManager.restoreLayout(layout, appById);
+  // A apresentação nunca fica fora da primeira tela.
+  if (!windowManager.getState().focusedId) windowManager.open(appById('readme'), { moveFocus: false });
+  return true;
+}
+
+function keepSession() {
+  let timer = null;
+  const save = () => {
+    clearTimeout(timer);
+    timer = null;
+    if (!windowManager.isCompact()) saveLayout(windowManager.getLayout());
+  };
+  windowManager.subscribe(() => { timer ??= setTimeout(save, 300); });
+  addEventListener('pagehide', () => { if (timer) save(); });
 }
 
 document.querySelectorAll('[data-quick-open]').forEach(button => {
@@ -90,10 +117,14 @@ document.addEventListener('keydown', event => {
   }
 });
 
-// Um link direto abre por último, para ficar à frente.
 const linkedApp = router.current();
-if (!linkedApp) openWelcome({ moveFocus: false });
-else {
-  if (!windowManager.isCompact()) windowManager.open(appById('readme'), { moveFocus: false });
+const restored = restoreSession();
+// Recarregar mantém a ordem das janelas; um link direto abre à frente.
+const reloaded = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+if (linkedApp && !(restored && reloaded)) {
+  if (!restored && !windowManager.isCompact()) windowManager.open(appById('readme'), { moveFocus: false });
   windowManager.open(linkedApp);
+} else if (!restored) {
+  openWelcome({ moveFocus: false });
 }
+keepSession();

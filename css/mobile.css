@@ -16,7 +16,7 @@
     justify-content: space-between;
     height: 36px;
     padding: 0 14px;
-    background: rgba(12, 16, 22, 0.86);
+    background: var(--taskbar-bg);
     border-bottom: 1px solid var(--taskbar-border);
     font-family: var(--font-mono);
     font-size: 0.75rem;
@@ -60,7 +60,7 @@
     padding: 16px;
     border: 1px solid var(--window-border-active);
     border-radius: var(--radius-window);
-    background: rgba(20, 26, 34, 0.94);
+    background: var(--panel-bg);
     box-shadow: var(--shadow-window);
     position: relative;
     z-index: 2;
@@ -130,8 +130,8 @@
     width: 100%;
     min-height: 88px;
     padding: 10px 4px;
-    background: rgba(255, 255, 255, 0.025);
-    border-color: rgba(255, 255, 255, 0.06);
+    background: rgb(var(--tint) / 0.025);
+    border-color: rgb(var(--tint) / 0.06);
   }
 
   .desktop-icon-glyph {
@@ -163,7 +163,8 @@
     animation: mobileSheetIn 0.2s var(--ease-out) both;
   }
 
-  .win-resize {
+  .win-resize,
+  .desktop-only {
     display: none;
   }
 
