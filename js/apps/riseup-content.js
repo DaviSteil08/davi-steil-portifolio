@@ -50,8 +50,8 @@ export function renderRiseUpContent({ standalone }) {
           <strong>Python · FastAPI · React/TS</strong>
         </div>
         <div class="case-meta-card">
-          <small>Parceria</small>
-          <strong>Back-end com Guilherme Rabello</strong>
+          <small>Formato</small>
+          <strong>Projeto em equipe</strong>
         </div>
       </div>
 

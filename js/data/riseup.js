@@ -11,7 +11,7 @@ export const riseup = {
   problem: 'Centralizar controles de operação da padaria em uma única aplicação web, reduzindo dependência de processos dispersos e facilitando a leitura de dados com relatórios apoiados por IA.',
   contributions: [
     'Integração de Inteligência Artificial com Google Gemini ao back-end em Python e FastAPI.',
-    'Implementação conjunta no back-end com Guilherme Rabello, conectando rotas, regras de negócio, banco MySQL e interface em React/TypeScript.',
+    'Implementação do back-end em equipe, conectando rotas, regras de negócio, banco MySQL e interface em React/TypeScript.',
     'Apoio na revisão e segurança do back-end: conferência dos fluxos existentes, identificação de erros e implementação de melhorias importantes.',
     'Participação nos testes de integração e correções até o ambiente local compilar e validar sem erros.'
   ],

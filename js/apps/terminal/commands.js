@@ -46,7 +46,7 @@ export const commands = [
         '              IA:    Google Gemini · Pytest',
         '              Web:   React · TS · JS · CSS',
         '              Curso: CC @ UCB (2026–2029)',
-        '              Prêmio: 2º/10 UCB + Porto Digital',
+        '              Prêmio: 2º/10 com o projeto Access',
         '              Inglês: B2 (Cambridge)'
       ].join('\n'), 'term-prompt');
     }

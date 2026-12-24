@@ -6,7 +6,7 @@ export const projects = [
     period: 'ago – dez 2026',
     title: 'RiseUp — Padaria Dona Cuca',
     shortTitle: 'RiseUp',
-    summary: 'Plataforma de gestão com módulos de vendas, estoque, clientes, financeiro e relatórios com IA. Atuei na integração do Google Gemini com FastAPI e MySQL, no apoio geral ao back-end com Guilherme Rabello e na revisão de segurança.',
+    summary: 'Plataforma de gestão com módulos de vendas, estoque, clientes, financeiro e relatórios com IA. Atuei na integração do Google Gemini com FastAPI e MySQL, no apoio geral ao back-end e na revisão de segurança.',
     tags: ['Python', 'FastAPI', 'MySQL', 'Google Gemini', 'React', 'TypeScript', 'Pytest'],
     type: 'case-study'
   },

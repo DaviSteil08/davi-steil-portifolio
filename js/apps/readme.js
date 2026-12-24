@@ -32,7 +32,7 @@ export default {
 
         <div class="readme-highlights">
           <div class="highlight-cell">
-            <small>Reconhecimento</small>
+            <small>Projeto Access</small>
             <strong>2º lugar / 10 finalistas</strong>
           </div>
           <div class="highlight-cell">

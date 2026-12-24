@@ -13,7 +13,7 @@ export const profile = {
   resumePath: 'curriculo/Curriculo_Davi_Steil.html',
   resumePdfPath: 'curriculo/Curriculo_Davi_Steil.pdf',
   education: 'Bacharelado em Ciência da Computação — UCB (mar/2026 – dez/2029)',
-  award: '2º lugar / 10 finalistas · Residência UCB + Porto Digital',
+  award: '2º lugar / 10 finalistas com o projeto Access · Residência UCB + Porto Digital',
   english: 'Inglês B2 · Cambridge English'
 };
 
@@ -40,12 +40,12 @@ export const experiences = [
   {
     title: 'RiseUp — Padaria Dona Cuca (Residência UCB + Porto Digital)',
     period: 'ago – dez 2026',
-    desc: 'Integração da IA (Google Gemini) ao back-end em Python/FastAPI com banco MySQL, implementação conjunta no back-end com Guilherme Rabello e apoio na revisão e melhorias de segurança.'
+    desc: 'Integração da IA (Google Gemini) ao back-end em Python/FastAPI com banco MySQL, implementação do back-end em equipe e apoio na revisão e melhorias de segurança.'
   },
   {
-    title: 'Residência Tecnológica — UCB e Porto Digital (2º lugar / 10 finalistas)',
+    title: 'Access — Residência Tecnológica UCB + Porto Digital (2º lugar / 10 finalistas)',
     period: '2026',
-    desc: 'Solução educacional inclusiva para lógica de programação e conteúdos STEM. Colaboração nas jornadas de uso, protótipo navegável e documentação.'
+    desc: 'Primeiro projeto da Residência: solução educacional inclusiva para lógica de programação e conteúdos STEM. Colaboração nas jornadas de uso, protótipo navegável e documentação.'
   },
   {
     title: 'Monitoria de informática para pessoas idosas — UCB',

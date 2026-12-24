@@ -432,4 +432,10 @@ test('publicação: todo arquivo da raiz está no site ou fora dele de propósit
   assert.deepEqual(root.sort(), published.sort());
 });
 
+scenario('o 2º lugar aparece ligado ao Access, nunca ao RiseUp', DESKTOP, '#inicio', async page => {
+  assert.match(await page.locator('.highlight-cell').first().innerText(), /access[\s\S]*2º lugar/i);
+  await page.goto(new URL('riseup.html', page.url()).href);
+  assert.doesNotMatch(await page.innerText('body'), /2º lugar|finalistas/i);
+});
+
 runScenarios('DaviOS');
