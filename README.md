@@ -6,9 +6,9 @@ Sou estudante de Ciência da Computação na UCB com foco em **Back-end** e busc
 
 ## Acessar
 
-- **Portfólio:** https://davisteildev.github.io/davisteil-portfolio/
-- **Estudo de caso RiseUp:** https://davisteildev.github.io/davisteil-portfolio/riseup.html
-- **Currículo (A4 / PDF público, sem telefone):** https://davisteildev.github.io/davisteil-portfolio/curriculo/Curriculo_Davi_Steil.pdf
+- **Portfólio:** https://davisteildev.github.io/davisteildev-portifolio/
+- **Estudo de caso RiseUp:** https://davisteildev.github.io/davisteildev-portifolio/riseup.html
+- **Currículo (A4 / PDF público, sem telefone):** https://davisteildev.github.io/davisteildev-portifolio/curriculo/Curriculo_Davi_Steil.pdf
 - **LinkedIn:** https://www.linkedin.com/in/davi-steil
 - **GitHub:** https://github.com/davisteildev
 - **E-mail:** davipsteil@gmail.com
