@@ -38,7 +38,7 @@ Hoje, não. O conteúdo muda pouco e é público, o contato é por e-mail e Link
 Faria sentido quando existir uma destas necessidades:
 
 1. **Formulário de contato**, se o e-mail não bastar.
-2. **StatusPulse**, o monitor das demos citado em "Temas e sistema". É o melhor candidato, porque precisa rodar fora do navegador e mostraria back-end de verdade.
+2. **Um monitor das demos públicas**. É o melhor candidato, porque precisa rodar fora do navegador e mostraria back-end de verdade.
 
 Um desenho possível, ainda não implementado:
 

@@ -45,10 +45,6 @@ export default {
             <li><kbd>Setas</kbd><span>Mover a janela, com o foco no ícone da barra de título. Com Shift, redimensionam.</span></li>
           </ul>
         </section>
-        <section>
-          <h3 class="heading">Em planejamento</h3>
-          <p class="text">StatusPulse: monitor em Python e FastAPI para acompanhar se as demos públicas estão no ar.</p>
-        </section>
       </div>
     `;
     mountThemePicker(find('[data-theme-picker]', container));
