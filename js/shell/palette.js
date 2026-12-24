@@ -17,7 +17,7 @@ export function createPalette({ openApp, onOpen }) {
     { label: 'Projetos — RiseUp, Weather App e RetroSound', hint: 'pasta', run: () => openApp('projetos') },
     { label: 'RiseUp — Estudo de Caso (Padaria Dona Cuca)', hint: 'case', run: () => openApp('riseup') },
     { label: 'Sobre & Competências — UCB, cursos e stack', hint: 'md', run: () => openApp('sobre') },
-    { label: 'Currículo — Versão A4 / PDF (ATS-friendly)', hint: 'pdf', run: () => openApp('curriculo') },
+    { label: 'Currículo — PDF de uma página', hint: 'pdf', run: () => openApp('curriculo') },
     { label: 'Terminal interativo — help, neofetch, sudo contratar', hint: 'sh', run: () => openApp('terminal') },
     { label: 'Contato — E-mail, LinkedIn e GitHub', hint: 'mail', run: () => openApp('contato') },
     { label: 'Modo Recrutador — Lista limpa em 30s', hint: 'lista', run: () => openApp('recrutador') },

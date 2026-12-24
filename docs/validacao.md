@@ -1,5 +1,29 @@
 # Registro de validação
 
+## Ciclo 5: currículo e publicação segura (24/12/2026)
+
+### Feito
+
+- O currículo tem um PDF real, de uma página A4 e com texto selecionável. Antes, o ícone dizia PDF, mas abria uma página web que ocupava duas folhas ao imprimir. O conteúdo não mudou.
+- `npm run curriculo` gera o PDF a partir da versão web, que ganhou textos e botões maiores no celular.
+- O aplicativo Currículo não promete mais compatibilidade com Gupy e LinkedIn, porque isso não foi testado.
+- O workflow roda os testes em cada pull request e em cada push em `main`, e só publica se passarem.
+- O site publicado leva só os arquivos do site; `docs/`, `tests/` e `scripts/` ficam de fora.
+
+### Testes
+
+- A suíte completa passou em um clone limpo, com `npm ci`, como no GitHub Actions.
+- Novos testes conferem se o PDF está atualizado e tem uma página, a leitura no celular e a lista de arquivos publicados.
+- O workflow passou no `actionlint`.
+- Responderam 200: as demos de RetroSound e The Weather App, o repositório do portfólio e as três versões citadas na Lixeira.
+- Os repositórios de RetroSound e The Weather App constam como públicos na busca do GitHub.
+
+### Limitações
+
+- O workflow ainda não rodou no GitHub, porque nada foi enviado.
+- O LinkedIn não foi conferido. O endereço do site mudou em 16/12/2026, de `davi-steil-8a3026309` para `davi-steil`.
+- `riseup.html`, o currículo e a imagem de compartilhamento só existirão no endereço público depois da publicação.
+
 ## Ciclo 4: terminal e Lixeira (24/12/2026)
 
 ### Feito

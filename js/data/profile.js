@@ -11,6 +11,7 @@ export const profile = {
   github: 'https://github.com/DaviSteil08',
   portfolioUrl: 'https://davisteil08.github.io/davi-steil-portifolio/',
   resumePath: 'curriculo/Curriculo_Davi_Steil.html',
+  resumePdfPath: 'curriculo/Curriculo_Davi_Steil.pdf',
   education: 'Bacharelado em Ciência da Computação — UCB (mar/2026 – dez/2029)',
   award: '2º lugar / 10 finalistas · Residência UCB + Porto Digital',
   english: 'Inglês B2 · Cambridge English'

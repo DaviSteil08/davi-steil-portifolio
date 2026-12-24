@@ -14,18 +14,19 @@ export default {
   render(container, { copyEmail }) {
     container.innerHTML = `
       <div class="explorer-bar">
-        <div class="explorer-path">~/Documentos/<b>Curriculo_Davi_Steil.html</b></div>
+        <div class="explorer-path">~/Documentos/<b>Curriculo_Davi_Steil.pdf</b></div>
         <span>Versão pública (sem telefone)</span>
       </div>
       <div class="window-body">
         <div class="about-stack">
           <div class="contact-email-card">
             <div>
-              <strong style="display:block;font-family:var(--font-display);font-size:1.1rem;">Versão A4 otimizada para ATS (Gupy / LinkedIn)</strong>
-              <span style="font-size:0.84rem;color:var(--muted);">1 página limpa, pesquisável e pronta para imprimir/salvar em PDF.</span>
+              <strong style="display:block;font-family:var(--font-display);font-size:1.1rem;">Currículo em uma página A4</strong>
+              <span style="font-size:0.84rem;color:var(--muted);">PDF com texto selecionável, pronto para enviar ou imprimir.</span>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <a class="btn btn-primary btn-sm" href="${esc(profile.resumePath)}" target="_blank" rel="noreferrer">Abrir / Salvar PDF ↗</a>
+              <a class="btn btn-primary btn-sm" href="${esc(profile.resumePdfPath)}" target="_blank" rel="noreferrer">Abrir PDF ↗</a>
+              <a class="btn btn-sm" href="${esc(profile.resumePath)}" target="_blank" rel="noreferrer">Versão web ↗</a>
               <button type="button" class="btn btn-sm" data-copy-email>Copiar e-mail</button>
             </div>
           </div>

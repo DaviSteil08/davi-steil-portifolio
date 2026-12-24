@@ -8,7 +8,7 @@ Sou estudante de Ciência da Computação na UCB com foco em **Back-end** e busc
 
 - **Portfólio:** https://davisteil08.github.io/davi-steil-portifolio/
 - **Estudo de caso RiseUp:** https://davisteil08.github.io/davi-steil-portifolio/riseup.html
-- **Currículo (A4 / PDF público, sem telefone):** https://davisteil08.github.io/davi-steil-portifolio/curriculo/Curriculo_Davi_Steil.html
+- **Currículo (A4 / PDF público, sem telefone):** https://davisteil08.github.io/davi-steil-portifolio/curriculo/Curriculo_Davi_Steil.pdf
 - **LinkedIn:** https://www.linkedin.com/in/davi-steil
 - **GitHub:** https://github.com/DaviSteil08
 - **E-mail:** davipsteil@gmail.com
@@ -23,7 +23,7 @@ Sou estudante de Ciência da Computação na UCB com foco em **Back-end** e busc
 
 ## Projetos em destaque
 
-- **RiseUp — Padaria Dona Cuca** *(equipe, código privado — Residência Tecnológica UCB + Porto Digital, ago–dez 2026)* — Python, FastAPI, MySQL, Google Gemini, React/TypeScript e Pytest. Minha atuação envolveu integração da IA (Google Gemini) com o back-end, implementação conjunta com Guilherme Rabello e apoio na revisão/segurança do back-end (8 testes aprovados, typecheck e build limpos no ambiente local). Apresentado via estudo de caso com capturas autorizadas e dados fictícios.
+- **RiseUp — Padaria Dona Cuca** *(equipe, código privado — Residência Tecnológica UCB + Porto Digital, ago–dez 2026)* — Python, FastAPI, MySQL, Google Gemini, React/TypeScript e Pytest. Minha atuação envolveu integração da IA (Google Gemini) com o back-end, implementação conjunta com Guilherme Rabello e apoio na revisão/segurança do back-end (8 testes aprovados, typecheck e build limpos no ambiente local). Apresentado em estudo de caso; as capturas entram quando forem autorizadas.
 - **The Weather App** *(pessoal, código aberto)* — JavaScript, Open-Meteo API, Geocoding API, Canvas, LocalStorage e debounce. [Demo](https://davisteil08.github.io/The-Weather-App/) · [Código](https://github.com/DaviSteil08/The-Weather-App)
 - **RetroSound** *(pessoal, código aberto)* — HTML5, CSS3, Bootstrap 5, JavaScript e Font Awesome. [Demo](https://davisteil08.github.io/RetroSound/) · [Código](https://github.com/DaviSteil08/RetroSound)
 
@@ -41,7 +41,8 @@ Sou estudante de Ciência da Computação na UCB com foco em **Back-end** e busc
 │   ├── apps/                     # Um arquivo por aplicativo (contrato em apps/index.js)
 │   └── data/                     # Textos, projetos, temas e ícones
 ├── curriculo/
-│   └── Curriculo_Davi_Steil.html # Currículo A4/ATS (sem telefone)
+│   ├── Curriculo_Davi_Steil.html # Currículo na web (sem telefone); fonte do PDF
+│   └── Curriculo_Davi_Steil.pdf  # Uma página A4, gerada por npm run curriculo
 └── assets/
     ├── og-preview.png            # Preview 1200x630 para LinkedIn/Open Graph
     └── riseup/                   # Espaço para 5 capturas autorizadas (ainda não incluídas)
@@ -58,9 +59,17 @@ Abra `http://localhost:8000`. Abrir o `index.html` com dois cliques não funcion
 ## Testes
 
 ```bash
-npm install
+npm ci
 npx playwright install chromium
 npm test
 ```
 
 Os testes abrem o site em um Chromium real e conferem janelas, foco do teclado, histórico do celular, layout salvo, contraste dos temas, tamanho dos controles e a versão sem JavaScript. O registro de cada ciclo está em [`docs/validacao.md`](docs/validacao.md).
+
+## Currículo
+
+Edite `curriculo/Curriculo_Davi_Steil.html` e rode `npm run curriculo` para atualizar o PDF. Um teste falha se o PDF ficar desatualizado ou passar de uma página.
+
+## Publicação
+
+Cada push em `main` roda os testes no GitHub Actions. O site só é publicado se todos passarem, e só com os arquivos do site: `docs/`, `tests/` e `scripts/` ficam de fora. Pull requests rodam os testes sem publicar.

@@ -58,7 +58,7 @@
       cursor: pointer;
     }
 
-    .toolbar button {
+    .toolbar .primary {
       background: #67d4c4;
       border-color: transparent;
       color: #091715;
@@ -181,14 +181,28 @@
       font-size: 9.2pt;
     }
 
+    .item p {
+      margin: 2px 0 0;
+      font-size: 9.2pt;
+    }
+
     @media print {
       @page {
         size: A4;
         margin: 0;
       }
 
+      /* Fonte de sistema: mesma quebra de linha em qualquer computador. */
+      body,
+      .item-head span,
+      .item-stack {
+        font-family: Arial, 'Liberation Sans', Helvetica, sans-serif;
+      }
+
       body {
         background: #fff;
+        font-size: 9.6pt;
+        line-height: 1.36;
       }
 
       .toolbar {
@@ -199,18 +213,70 @@
         width: 210mm;
         min-height: 297mm;
         margin: 0;
-        padding: 13mm 15mm;
+        padding: 11mm 15mm;
         box-shadow: none;
       }
+    }
+
+    @media screen and (max-width: 767px) {
+      .page {
+        padding: 22px 18px;
+        font-size: 15px;
+      }
+
+      .toolbar {
+        margin-inline: 10px;
+      }
+
+      .toolbar a,
+      .toolbar button {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+      }
+
+      .contact-line,
+      .skills-list,
+      ul.bullets,
+      .item p,
+      .item-head strong {
+        font-size: 14.5px;
+      }
+
+      .contact-line a {
+        display: inline-block;
+        padding: 6px 0;
+      }
+
+      .item-head span,
+      .item-stack,
+      h2 {
+        font-size: 13px;
+      }
+
+      .item-head span {
+        white-space: normal;
+      }
+    }
+
+    .toolbar :focus-visible,
+    .contact-line a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .toolbar :focus-visible {
+      outline-color: #67d4c4;
     }
   </style>
 </head>
 <body>
   <div class="toolbar">
-    <span>Versão pública (sem telefone) — otimizada para 1 página A4 / ATS</span>
+    <span>Versão pública, sem telefone</span>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <a href="../index.html">← Voltar ao Portfólio</a>
-      <button type="button" onclick="window.print()">Salvar como PDF / Imprimir</button>
+      <button type="button" onclick="window.print()">Imprimir</button>
+      <a class="primary" href="Curriculo_Davi_Steil.pdf" download>Baixar PDF</a>
     </div>
   </div>
 
@@ -301,7 +367,7 @@
           <strong>Residência Tecnológica — UCB e Porto Digital (2º lugar entre 10 finalistas)</strong>
           <span>2026</span>
         </div>
-        <p style="font-size:9.2pt;margin:2px 0 0;">
+        <p>
           Participação em solução educacional inclusiva para ensino de lógica de programação e conteúdos STEM. Colaboração nas jornadas de uso, protótipo navegável e documentação.
         </p>
       </article>
@@ -311,7 +377,7 @@
           <strong>Monitoria de informática para pessoas idosas — UCB</strong>
           <span>mar – jul 2026</span>
         </div>
-        <p style="font-size:9.2pt;margin:2px 0 0;">
+        <p>
           Iniciativa coletiva de inclusão digital, apoiando aulas de tecnologia básica e explicando ferramentas digitais de forma clara e acessível.
         </p>
       </article>
