@@ -21,7 +21,7 @@
 
 ### Limitações
 
-- O workflow ainda não rodou no GitHub, porque nada foi enviado.
+- A primeira execução no GitHub parou no limite de 10 minutos, baixando fontes extras do sistema que os testes não usam. O workflow agora instala só o navegador.
 - O LinkedIn bloqueia a verificação automática. Davi confirmou o endereço `davi-steil`.
 - `riseup.html`, o currículo e a imagem de compartilhamento só existirão no endereço público depois da publicação.
 
