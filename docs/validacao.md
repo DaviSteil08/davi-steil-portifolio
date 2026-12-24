@@ -1,5 +1,29 @@
 # Registro de validação
 
+## Ciclo 2: núcleo modular de janelas (24/12/2026)
+
+### Feito
+
+- Os cinco arquivos JavaScript viraram módulos em quatro pastas: `data`, `core`, `apps` e `shell`.
+- As janelas têm uma única fonte de estado; a barra de tarefas e os ícones a acompanham.
+- As janelas são redimensionadas por bordas e cantos, com mouse ou toque, e pelo teclado.
+- Projetos, Sobre e Contato ficam fixos na barra de tarefas.
+- Ao reduzir a tela, a janela se ajusta; ao ampliar, recupera o tamanho escolhido.
+- O conteúdo se adapta à largura da janela, não só à da tela.
+- A ajuda do terminal é gerada da lista de comandos.
+
+### Testes
+
+- Os 58 cenários de `npm test` passaram. Depois disso, dois ajustes de CSS (quebra de linha na barra de caminho e margem no celular) foram cobertos por nova execução dos testes de largura e toque.
+- O HTML dos dez aplicativos e de `riseup.html` foi comparado antes e depois da separação em módulos: idêntico.
+- Problemas encontrados e corrigidos: Projetos e RiseUp cortavam conteúdo em janelas estreitas.
+
+### Limitações
+
+- As mesmas do ciclo 1: só Chromium, com toque e celulares emulados.
+- O site agora precisa de um servidor local para ser aberto no computador.
+- Posição e tamanho das janelas ainda não são salvos (ciclo 3).
+
 ## Ciclo 1: correções e testes (24/12/2026)
 
 ### Corrigido

@@ -163,6 +163,10 @@
     animation: mobileSheetIn 0.2s var(--ease-out) both;
   }
 
+  .win-resize {
+    display: none;
+  }
+
   /* Um aplicativo por vez */
   .os-window:not(.is-focused) {
     display: none;
@@ -212,14 +216,8 @@
     padding: 16px 14px 28px;
   }
 
-  .readme-highlights,
-  .skills-columns,
-  .contact-links-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .project-card {
-    grid-template-columns: 1fr;
+  .window-body--flush {
+    padding: 0;
   }
 
   /* Esconde barra de tarefas desktop e mostra dock móvel */

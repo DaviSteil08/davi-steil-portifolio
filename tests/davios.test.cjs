@@ -1,6 +1,6 @@
 /* Testes de comportamento do DaviOS em um Chromium real.
    Rodar: npm install && npx playwright install chromium && npm test */
-const { test, before, after } = require('node:test');
+const { test, describe, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const http = require('node:http');
@@ -36,8 +36,9 @@ after(async () => {
 });
 
 /* Abre a página, bloqueia a rede externa e falha se houver erro de script ou arquivo ausente. */
+const scenarios = [];
 function scenario(name, options, url, run) {
-  test(name, async () => {
+  scenarios.push([name, async () => {
     const context = await browser.newContext(options);
     const problems = [];
     await context.route(u => !u.href.startsWith(base), route => route.abort());
@@ -51,7 +52,7 @@ function scenario(name, options, url, run) {
     } finally {
       await context.close();
     }
-  });
+  }]);
 }
 
 const openWindows = page => page.$$eval('.os-window:not(.is-minimized)', els => els.map(el => el.dataset.appId).sort());
@@ -61,10 +62,12 @@ const focusOwner = page => page.evaluate(() => {
   const win = el.closest('.os-window');
   if (win) return `janela:${win.dataset.appId}`;
   if (el.matches('.desktop-icon')) return `icone:${el.dataset.appId}`;
-  if (el.matches('.task-item')) return `barra:${el.textContent}`;
+  if (el.matches('.task-item')) return `barra:${el.textContent.trim()}`;
   return el.id || el.tagName;
 });
 const icon = id => `.desktop-icon[data-app-id="${id}"]`;
+const task = id => `.task-item[data-task-id="${id}"]`;
+const settled = page => page.evaluate(() => Promise.all(document.getAnimations().filter(a => a.effect.getTiming().iterations !== Infinity).map(a => a.finished)));
 const control = (id, action) => `#win-${id} [data-action="${action}"]`;
 
 scenario('desktop: a tela inicial mostra LEIA-ME à frente do terminal', DESKTOP, '', async page => {
@@ -95,16 +98,16 @@ scenario('desktop: minimizar e restaurar mantém o foco e a barra em sincronia',
   assert.ok(!(await openWindows(page)).includes('projetos'));
   await page.keyboard.press('Enter');
   assert.equal(await front(page), 'projetos');
-  assert.equal(await focusOwner(page), 'barra:Projetos');
-  assert.equal(await page.getAttribute('.task-item.is-active', 'aria-pressed'), 'true');
-  await page.click(control('projetos', 'close'));
-  assert.equal(await page.locator('.task-item', { hasText: 'Projetos' }).count(), 0);
+  assert.equal(await focusOwner(page), 'janela:projetos');
+  assert.equal(await page.getAttribute(task('projetos'), 'aria-label'), 'Projetos, em uso');
+  await page.click(task('projetos'));
+  assert.equal(await page.getAttribute(task('projetos'), 'aria-label'), 'Projetos, minimizado');
 });
 
 scenario('desktop: maximizar, restaurar e arrastar', DESKTOP, '#contato', async page => {
   const win = page.locator('#win-contato');
   // Mede só depois da animação de entrada, que altera a escala.
-  await win.evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)));
+  await settled(page);
   const initial = await win.boundingBox();
   await page.click(control('contato', 'max'));
   assert.ok((await win.boundingBox()).width > initial.width);
@@ -117,6 +120,145 @@ scenario('desktop: maximizar, restaurar e arrastar', DESKTOP, '#contato', async 
   const moved = await win.boundingBox();
   assert.equal(Math.round(moved.x - initial.x), 60);
   assert.equal(Math.round(moved.y - initial.y), 40);
+});
+
+scenario('barra: Projetos, Sobre e Contato ficam fixos; os demais só enquanto abertos', DESKTOP, '', async page => {
+  const listed = () => page.$$eval('.task-item', els => els.map(el => el.dataset.taskId));
+  assert.deepEqual(await listed(), ['projetos', 'sobre', 'contato', 'terminal', 'readme']);
+  await page.click(control('readme', 'close'));
+  assert.deepEqual(await listed(), ['projetos', 'sobre', 'contato', 'terminal']);
+  for (const id of ['projetos', 'sobre', 'contato']) {
+    await page.click(task(id));
+    assert.equal(await front(page), id);
+    assert.equal(await focusOwner(page), `janela:${id}`);
+    await page.click(control(id, 'close'));
+  }
+  assert.deepEqual(await listed(), ['projetos', 'sobre', 'contato', 'terminal']);
+  assert.equal(await page.getAttribute(task('contato'), 'aria-label'), 'Contato');
+});
+
+for (const [name, options] of [['mouse', DESKTOP], ['tablet', { viewport: { width: 1024, height: 768 }, hasTouch: true }]]) {
+  scenario(`${name}: cada borda redimensiona sem mover a borda oposta`, options, '#contato', async page => {
+    const win = page.locator('#win-contato');
+    await settled(page);
+    for (const direction of ['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw']) {
+      const a = await win.boundingBox();
+      const h = await page.locator(`#win-contato .win-resize--${direction}`).boundingBox();
+      const from = { x: h.x + h.width / 2, y: h.y + h.height / 2 };
+      const outX = direction.includes('e') ? 30 : direction.includes('w') ? -30 : 0;
+      const outY = direction.includes('s') ? 20 : direction.includes('n') ? -20 : 0;
+      await page.mouse.move(from.x, from.y);
+      await page.mouse.down();
+      await page.mouse.move(from.x + outX, from.y + outY, { steps: 3 });
+      await page.mouse.up();
+      const b = await win.boundingBox();
+      const near = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1, `${direction}: ${actual} != ${expected}`);
+      near(b.width, a.width + Math.abs(outX));
+      near(b.height, a.height + Math.abs(outY));
+      near(b.x, a.x + Math.min(outX, 0));
+      near(b.y, a.y + Math.min(outY, 0));
+    }
+  });
+}
+
+scenario('tablet: arrastar com o dedo move a janela', { viewport: { width: 1024, height: 768 }, hasTouch: true }, '#contato', async page => {
+  await settled(page);
+  const win = page.locator('#win-contato');
+  const a = await win.boundingBox();
+  const cdp = await page.context().newCDPSession(page);
+  const touch = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
+  await touch('touchStart', a.x + 200, a.y + 20);
+  for (let i = 1; i <= 5; i += 1) await touch('touchMove', a.x + 200 + i * 10, a.y + 20 + i * 6);
+  await touch('touchEnd');
+  const b = await win.boundingBox();
+  assert.deepEqual([Math.round(b.x - a.x), Math.round(b.y - a.y)], [50, 30]);
+});
+
+scenario('teclado: setas movem, Shift e setas redimensionam', DESKTOP, '#contato', async page => {
+  await settled(page);
+  const win = page.locator('#win-contato');
+  const a = await win.boundingBox();
+  await page.focus('#win-contato .win-grip');
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Shift+ArrowRight');
+  await page.keyboard.press('Shift+ArrowUp');
+  const b = await win.boundingBox();
+  assert.deepEqual([b.x - a.x, b.y - a.y, b.width - a.width, b.height - a.height], [24, 24, 24, -24]);
+});
+
+scenario('desktop: a janela respeita o tamanho mínimo e nunca sai do alcance', DESKTOP, '#contato', async page => {
+  await settled(page);
+  await page.focus('#win-contato .win-grip');
+  for (let i = 0; i < 30; i += 1) {
+    await page.keyboard.press('Shift+ArrowLeft');
+    await page.keyboard.press('Shift+ArrowUp');
+  }
+  let box = await page.locator('#win-contato').boundingBox();
+  assert.deepEqual([box.width, box.height], [320, 220]);
+  for (let i = 0; i < 80; i += 1) {
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('ArrowDown');
+  }
+  box = await page.locator('#win-contato').boundingBox();
+  const bar = await page.locator('.taskbar').boundingBox();
+  assert.ok(box.x <= 1366 - 140 && box.y + 40 <= bar.y);
+});
+
+for (const hash of ['inicio', 'projetos', 'riseup', 'sobre', 'curriculo', 'terminal', 'contato', 'lixeira', 'sistema']) {
+  scenario(`desktop: #${hash} não corta conteúdo na largura mínima`, DESKTOP, `#${hash}`, async page => {
+    await page.focus('.os-window.is-focused .win-grip');
+    for (let i = 0; i < 25; i += 1) await page.keyboard.press('Shift+ArrowLeft');
+    const cut = await page.$eval('.os-window.is-focused', win => {
+      const { left, right } = win.getBoundingClientRect();
+      return [...win.querySelectorAll('.window-body, .window-body *')]
+        .filter(el => el.checkVisibility() && !el.closest('[aria-hidden], .terminal-chips, .explorer-path, .explorer-bar span'))
+        .filter(el => el.getBoundingClientRect().right > right + 1 || el.getBoundingClientRect().left < left - 1)
+        .map(el => el.className || el.tagName);
+    });
+    assert.deepEqual(cut, []);
+  });
+}
+
+scenario('desktop: diminuir a tela ajusta a janela e ampliar devolve o tamanho', DESKTOP, '#riseup', async page => {
+  await settled(page);
+  const win = page.locator('#win-riseup');
+  const original = await win.boundingBox();
+  const resizeTo = async viewport => {
+    await page.setViewportSize(viewport);
+    await page.waitForFunction(width => innerWidth === width, viewport.width);
+    await page.evaluate(() => new Promise(done => { requestAnimationFrame(() => requestAnimationFrame(done)); }));
+    await settled(page); // trocar de modo repete a animação de entrada
+  };
+  await resizeTo({ width: 800, height: 520 });
+  const small = await win.boundingBox();
+  assert.ok(small.width <= 784 && small.height <= 520, JSON.stringify(small));
+  await resizeTo({ width: 390, height: 844 });
+  assert.equal((await win.boundingBox()).width, 390);
+  await resizeTo(DESKTOP.viewport);
+  assert.deepEqual(await win.boundingBox(), original);
+});
+
+scenario('desktop: janela maximizada não é arrastada e tira do teclado o que cobre', DESKTOP, '#lista', async page => {
+  await settled(page);
+  assert.equal(await page.$eval('.desktop-icons', el => el.inert), true);
+  assert.equal(await page.locator('#win-recrutador .win-grip').isDisabled(), true);
+  const a = await page.locator('#win-recrutador').boundingBox();
+  await page.mouse.move(400, 25);
+  await page.mouse.down();
+  await page.mouse.move(500, 200, { steps: 3 });
+  await page.mouse.up();
+  assert.deepEqual(await page.locator('#win-recrutador').boundingBox(), a);
+  await page.click(control('recrutador', 'max'));
+  assert.equal(await page.$eval('.desktop-icons', el => el.inert), false);
+});
+
+scenario('desktop: Reiniciar fecha tudo e volta à tela inicial', DESKTOP, '#contato', async page => {
+  await page.click('#startBtn');
+  await page.click('#rebootBtn');
+  await page.waitForFunction(() => document.getElementById('rebootOverlay').hidden && document.querySelector('#win-terminal'));
+  assert.deepEqual(await openWindows(page), ['readme', 'terminal']);
+  assert.equal(await front(page), 'readme');
 });
 
 scenario('desktop: Tab dentro de janela coberta a traz para a frente', DESKTOP, '', async page => {
@@ -207,7 +349,7 @@ scenario('celular: link direto fecha para a tela inicial', PHONE, '#contato', as
 for (const hash of ['', '#inicio', '#projetos', '#riseup', '#sobre', '#curriculo', '#terminal', '#contato', '#lixeira', '#lista', '#sistema']) {
   scenario(`celular ${hash || 'início'}: toque de 44 px, texto de 12 px e sem rolagem lateral`, { ...PHONE, viewport: { width: 360, height: 740 } }, hash, async page => {
     const found = await page.evaluate(() => {
-      const visible = el => el.checkVisibility() && !el.closest('[inert]') && !el.matches('.skip-link');
+      const visible = el => el.checkVisibility() && !el.closest('[inert]') && !el.matches('.skip-link, :disabled');
       const controls = [...document.querySelectorAll('a, button, input')].filter(visible)
         .filter(el => el.offsetHeight < 44).map(el => el.textContent.trim() || el.className);
       const small = [...document.querySelectorAll('body *')].filter(visible)
@@ -252,4 +394,9 @@ test('links e arquivos locais existem', () => {
     }
   }
   assert.deepEqual(missing, []);
+});
+
+// Cada cenário tem seu próprio contexto de navegador, então podem rodar juntos.
+describe('DaviOS', { concurrency: 3 }, () => {
+  for (const [name, run] of scenarios) test(name, run);
 });

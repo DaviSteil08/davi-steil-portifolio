@@ -15,7 +15,7 @@ Sou estudante de Ciência da Computação na UCB com foco em **Back-end** e busc
 
 ## Recursos do DaviOS
 
-- **Área de trabalho real (desktop):** ícones clicáveis, Menu Iniciar, barra de tarefas fixa, relógio ao vivo de Brasília (`UTC-3`), 4 temas escuros selecionáveis e janelas que **abrem, fecham, minimizam, maximizam, arrastam e alternam foco (`z-index`)**.
+- **Área de trabalho real (desktop):** ícones clicáveis, Menu Iniciar, barra de tarefas fixa, relógio ao vivo de Brasília (`UTC-3`), 4 temas escuros selecionáveis e janelas que **abrem, fecham, minimizam, maximizam, arrastam, redimensionam e alternam foco**. Pelo teclado, use as setas no ícone da barra de título; com Shift, redimensionam.
 - **Regra dos 5 segundos:** a janela `LEIA-ME.txt` já abre na entrada com foco profissional, destaque de `2º lugar / 10 finalistas` (UCB + Porto Digital) e atalhos em 1 clique para Projetos, RiseUp, Currículo e e-mail.
 - **Terminal interativo + Paleta `Ctrl/Cmd+K`:** comandos `help`, `whoami`, `neofetch`, `projetos`, `riseup`, `sobre`, `cv`, `email`, `tema`, `lixeira` e `sudo contratar`.
 - **Modo Recrutador:** visão em lista limpa em tela cheia para leitura em 30 segundos.
@@ -34,7 +34,12 @@ Sou estudante de Ciência da Computação na UCB com foco em **Back-end** e busc
 ├── riseup.html                   # Estudo de caso compartilhável (mesma casca visual)
 ├── favicon.svg                   # Monograma vetorial DS.
 ├── css/                          # tokens, desktop, windows, case-study e mobile
-├── js/                           # data, window-manager, terminal, apps e main
+├── js/
+│   ├── main.js                   # Monta o desktop; riseup-page.js monta riseup.html
+│   ├── core/                     # Janelas, geometria, endereços, foco e preferências
+│   ├── shell/                    # Barra de tarefas, menus, busca, ícones e avisos
+│   ├── apps/                     # Um arquivo por aplicativo (contrato em apps/index.js)
+│   └── data/                     # Textos, projetos, temas e ícones
 ├── curriculo/
 │   └── Curriculo_Davi_Steil.html # Currículo A4/ATS (sem telefone)
 └── assets/
@@ -48,7 +53,7 @@ Sou estudante de Ciência da Computação na UCB com foco em **Back-end** e busc
 python3 -m http.server 8000
 ```
 
-Abra `http://localhost:8000`.
+Abra `http://localhost:8000`. Abrir o `index.html` com dois cliques não funciona, porque o navegador bloqueia módulos JavaScript fora de um servidor.
 
 ## Testes
 

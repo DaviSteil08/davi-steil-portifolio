@@ -9,10 +9,6 @@
   background: var(--window-bg);
   box-shadow: var(--shadow-window);
   overflow: hidden;
-  min-width: 280px;
-  min-height: 220px;
-  max-width: calc(100vw - 16px);
-  max-height: calc(100dvh - var(--taskbar-h) - 16px);
   animation: windowOpen 0.24s var(--ease-out) both;
   transition: box-shadow 0.18s var(--ease-out), border-color 0.18s var(--ease-out);
 }
@@ -31,8 +27,6 @@
   top: 8px !important;
   width: calc(100% - 16px) !important;
   height: calc(100% - 16px) !important;
-  max-width: none;
-  max-height: none;
 }
 
 .os-window.is-dragging {
@@ -63,6 +57,7 @@
   background: var(--window-titlebar);
   border-bottom: 1px solid var(--window-border);
   cursor: grab;
+  touch-action: none;
   user-select: none;
   flex-shrink: 0;
 }
@@ -135,6 +130,89 @@
   height: 14px;
 }
 
+/* Ícone da barra de título: também move e redimensiona pelo teclado */
+.win-grip {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-left: -7px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  cursor: inherit;
+  flex-shrink: 0;
+}
+
+/* Alças de redimensionamento */
+.win-resize {
+  position: absolute;
+  z-index: 2;
+  touch-action: none;
+}
+
+.os-window.is-maximized .window-titlebar {
+  cursor: default;
+}
+
+.os-window.is-maximized .win-resize {
+  display: none;
+}
+
+.win-resize--n,
+.win-resize--s {
+  left: 12px;
+  right: 12px;
+  height: 6px;
+  cursor: ns-resize;
+}
+
+.win-resize--e,
+.win-resize--w {
+  top: 12px;
+  bottom: 12px;
+  width: 6px;
+  cursor: ew-resize;
+}
+
+.win-resize--n { top: 0; }
+.win-resize--s { bottom: 0; }
+.win-resize--e { right: 0; }
+.win-resize--w { left: 0; }
+
+.win-resize--ne,
+.win-resize--nw,
+.win-resize--se,
+.win-resize--sw {
+  width: 12px;
+  height: 12px;
+}
+
+.win-resize--ne { top: 0; right: 0; cursor: nesw-resize; }
+.win-resize--sw { bottom: 0; left: 0; cursor: nesw-resize; }
+.win-resize--nw { top: 0; left: 0; cursor: nwse-resize; }
+.win-resize--se { bottom: 0; right: 0; cursor: nwse-resize; }
+
+/* Tablets: áreas de toque maiores */
+@media (pointer: coarse) {
+  .win-resize--se {
+    width: 32px;
+    height: 32px;
+  }
+
+  .win-btn {
+    width: 40px;
+    height: 38px;
+  }
+}
+
+/* As grades do conteúdo se adaptam à largura da janela */
+.window-body,
+.case-page-body {
+  container-type: inline-size;
+}
+
 /* Corpo rolável */
 .window-body {
   flex: 1 1 auto;
@@ -154,6 +232,7 @@
 /* Barra de caminho estilo explorador */
 .explorer-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
@@ -872,4 +951,13 @@
 .noscript-fallback h2 {
   margin: 28px 0 4px;
   font-family: var(--font-display);
+}
+
+@container (max-width: 480px) {
+  .readme-highlights,
+  .skills-columns,
+  .contact-links-grid,
+  .project-card {
+    grid-template-columns: 1fr;
+  }
 }
