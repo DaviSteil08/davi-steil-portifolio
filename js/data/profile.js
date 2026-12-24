@@ -12,7 +12,7 @@ export const profile = {
   email: 'davipsteil@gmail.com',
   linkedin: 'https://www.linkedin.com/in/davi-steil',
   github: 'https://github.com/davisteildev',
-  portfolioUrl: 'https://davisteildev.github.io/davisteildev-portifolio/',
+  portfolioUrl: 'https://davisteildev.github.io/davisteildev-portfolio/',
   resumePath: 'curriculo/Curriculo_Davi_Steil.html',
   resumePdfPath: 'curriculo/Curriculo_Davi_Steil.pdf',
   education: 'Bacharelado em Ciência da Computação — UCB (mar/2026 – dez/2029)',

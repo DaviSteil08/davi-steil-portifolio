@@ -1,7 +1,7 @@
 import { esc, externalLink } from '../core/html.js';
 import { experiments } from '../data/experiments.js';
 
-const REPO = 'https://github.com/davisteildev/davisteildev-portifolio';
+const REPO = 'https://github.com/davisteildev/davisteildev-portfolio';
 
 /** @type {import('../types').App} */
 export default {

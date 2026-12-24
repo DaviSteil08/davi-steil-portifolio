@@ -1,5 +1,5 @@
 {
-  "name": "davisteildev-portifolio",
+  "name": "davisteildev-portfolio",
   "private": true,
   "scripts": {
     "test": "node --test",
