@@ -269,16 +269,18 @@
   justify-content: center;
   gap: 8px;
   min-height: 40px;
-  padding: 0 15px;
+  max-width: 100%;
+  padding: 4px 15px;
   border: 1px solid var(--window-border);
   border-radius: var(--radius-xs);
   background: var(--window-surface);
   color: var(--ink);
   font-size: 0.85rem;
   font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
-  white-space: nowrap;
   transition: background 0.15s, border-color 0.15s, transform 0.15s, color 0.15s;
 }
 

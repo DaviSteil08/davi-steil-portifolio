@@ -61,8 +61,11 @@ function runScenarios(title) {
   });
 }
 
-const settled = page => page.evaluate(() => Promise.all(document.getAnimations()
+/* Espera as animações acabarem. Uma animação cancelada também acabou. */
+const settled = page => page.evaluate(() => Promise.allSettled(document.getAnimations()
   .filter(animation => animation.effect.getTiming().iterations !== Infinity)
   .map(animation => animation.finished)));
 
-module.exports = { ROOT, DESKTOP, PHONE, PHONE_LANDSCAPE, scenario, runScenarios, settled };
+const pageUrl = url => base + url;
+
+module.exports = { ROOT, DESKTOP, PHONE, PHONE_LANDSCAPE, scenario, runScenarios, settled, pageUrl };

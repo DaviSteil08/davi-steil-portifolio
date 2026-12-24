@@ -21,7 +21,7 @@ export default {
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="btn btn-primary btn-sm" data-copy-email>Copiar e-mail</button>
-            <a class="btn btn-sm" href="${esc(profile.resumePath)}" target="_blank" rel="noreferrer">Currículo (A4/PDF) ↗</a>
+            <a class="btn btn-sm" href="${esc(profile.resumePdfPath)}" target="_blank" rel="noreferrer">Currículo (PDF) ↗</a>
             <a class="btn btn-sm" href="${esc(profile.linkedin)}" target="_blank" rel="noreferrer">LinkedIn ↗</a>
           </div>
         </div>

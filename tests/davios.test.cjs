@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
-const { ROOT, DESKTOP, PHONE, PHONE_LANDSCAPE, scenario, runScenarios, settled } = require('./helpers.cjs');
+const { ROOT, DESKTOP, PHONE, PHONE_LANDSCAPE, scenario, runScenarios, settled, pageUrl } = require('./helpers.cjs');
 
 const openWindows = page => page.$$eval('.os-window:not(.is-minimized)', els => els.map(el => el.dataset.appId).sort());
 const front = page => page.$eval('.os-window.is-focused', el => el.dataset.appId);
@@ -305,6 +305,19 @@ for (const hash of ['', '#inicio', '#projetos', '#riseup', '#sobre', '#curriculo
     assert.deepEqual(found, { controls: [], small: [], wide: [] });
   });
 }
+
+/* A fonte de reserva muda com o sistema; letras mais largas não podem cortar o conteúdo. */
+scenario('celular: letras mais largas não criam rolagem lateral', { ...PHONE, viewport: { width: 360, height: 740 } }, '', async page => {
+  const problems = [];
+  for (const hash of ['', '#inicio', '#projetos', '#riseup', '#sobre', '#curriculo', '#terminal', '#contato', '#lixeira', '#lista', '#sistema']) {
+    await page.goto('about:blank');
+    await page.goto(pageUrl(hash));
+    await page.addStyleTag({ content: '* { letter-spacing: 0.08em !important; }' });
+    problems.push(...await page.evaluate(name => [...document.querySelectorAll('.window-body, .desktop, html')]
+      .filter(el => el.scrollWidth > el.clientWidth).map(el => `${name} ${el.className}`), hash));
+  }
+  assert.deepEqual(problems, []);
+});
 
 for (const url of ['#riseup', 'riseup.html']) {
   scenario(`estudo de caso (${url}) não mostra texto interno`, DESKTOP, url, async page => {
