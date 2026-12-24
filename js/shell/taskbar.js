@@ -1,20 +1,36 @@
-import { icons } from '../data/icons.js';
+/** @import { App, AppId } from '../types' */
+import { find } from '../core/dom.js';
+import { appIcon } from '../data/icons.js';
 
-/* Aplicativos fixados, sempre visíveis, seguidos das demais janelas abertas. */
-export function createTaskbar({ apps, windowManager, openApp }) {
-  const root = document.getElementById('taskbarApps');
+/**
+ * Aplicativos fixados, sempre visíveis, seguidos das demais janelas abertas.
+ * @param {{
+ *   apps: App[],
+ *   windowManager: ReturnType<typeof import('../core/window-manager.js').createWindowManager>,
+ *   openApp(id: AppId): void,
+ *   closeApp(id: AppId): void
+ * }} options
+ */
+export function createTaskbar({ apps, windowManager, openApp, closeApp }) {
+  const root = find('#taskbarApps');
+  /** @type {Map<AppId, HTMLButtonElement>} */
   const buttons = new Map();
 
+  /** @param {App} app */
   function createButton(app) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'task-item';
     button.dataset.taskId = app.id;
-    button.title = app.title;
-    button.innerHTML = `${icons[app.icon]}<span>${app.shortTitle}</span>`;
+    button.title = app.shortTitle;
+    button.innerHTML = `${appIcon(app)}<span>${app.shortTitle}</span>`;
     button.addEventListener('click', () => {
       if (windowManager.getState().focusedId === app.id) windowManager.minimize(app.id);
       else openApp(app.id);
+    });
+    // Botão do meio fecha a janela, como nos sistemas de verdade.
+    button.addEventListener('auxclick', event => {
+      if (event.button === 1 && windowManager.getState().windows.some(win => win.id === app.id)) closeApp(app.id);
     });
     buttons.set(app.id, button);
     root.append(button);
@@ -43,5 +59,7 @@ export function createTaskbar({ apps, windowManager, openApp }) {
     }
   });
 
-  return { getButton: id => buttons.get(id) };
+  find('#showDesktop').addEventListener('click', windowManager.toggleDesktop);
+
+  return { getButton: /** @param {AppId} id */ id => buttons.get(id) };
 }

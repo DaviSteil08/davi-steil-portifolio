@@ -26,6 +26,10 @@ jobs:
           cache: npm
       - name: Instalar dependências
         run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Tipos
+        run: npm run typecheck
       - name: Instalar o Chromium
         run: npx playwright install --only-shell chromium
       - name: Testar

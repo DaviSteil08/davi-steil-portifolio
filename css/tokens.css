@@ -1,163 +1,217 @@
-/* Design System — DaviOS
+/* Design System do DaviOS.
+   Identidade: azulejos modulares, azul-cobalto e amarelo-ipê.
    Um tema claro e quatro escuros. Contraste mínimo de 4,5:1 no texto,
    conferido em todos os temas por tests/themes.test.cjs. */
 
-:root {
+/* Fontes no próprio site: nenhum pedido a terceiros (licenças em assets/fonts) */
+@font-face {
+  font-family: Archivo;
+  src: url('../assets/fonts/archivo.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('../assets/fonts/ibm-plex-mono.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root,
+[data-theme="obsidian"] {
   color-scheme: dark;
 
-  /* Superfícies */
-  --desktop-bg: #0c1016;
-  --desktop-glow-1: rgba(74, 140, 148, 0.16);
-  --desktop-glow-2: rgba(196, 152, 92, 0.08);
-  --desktop-grain-opacity: 0.032;
+  /* Papel de parede: fundo, três tons de azulejo e os da marca */
+  --desktop-bg: #0b1530;
+  --tile-1: #0e1a3b;
+  --tile-2: #122149;
+  --tile-3: #0a1229;
+  --mark-base: #1c49c4;
+  --mark-1: #2a5fe6;
+  --mark-2: #1638a0;
+  --mark-3: #7ba2ff;
+  --mark-dot: #ffc62e;
 
-  --window-bg: #141a22;
-  --window-surface: #1a222d;
-  --window-surface-hover: #212b39;
-  --window-titlebar: #10151c;
-  --window-border: #2a3444;
-  --window-border-active: #3d4d63;
-  --taskbar-bg: rgba(12, 16, 22, 0.88);
-  --taskbar-border: rgb(var(--tint) / 0.09);
-  --panel-bg: color-mix(in srgb, var(--window-bg) 97%, transparent);
-  --terminal-bg: color-mix(in srgb, var(--window-titlebar) 70%, black);
+  /* Superfícies */
+  --window-bg: #111a2f;
+  --window-surface: #19243e;
+  --window-surface-hover: #213050;
+  --window-titlebar: #0d1527;
+  --window-border: #2b3959;
+  --window-border-active: #536a9b;
+  --taskbar-bg: #0a1123;
+  --terminal-bg: #080d1a;
 
   /* Canais RGB: relevo sutil sobre as superfícies e cor das sombras */
   --tint: 255 255 255;
-  --shadow: 0 0 0;
-  --label-shadow: 0 1px 4px rgb(0 0 0 / 0.85);
+  --shadow: 2 6 18;
 
-  /* Texto (todos >= 4.5:1 sobre --window-bg / --desktop-bg) */
-  --ink: #eef2f6;
-  --ink-secondary: #c0cad6;
-  --muted: #93a1b4;
-  --dim: #7f8ea3;
+  /* Texto */
+  --ink: #f2f5fb;
+  --ink-secondary: #c8d2e6;
+  --muted: #a0aeca;
+  --dim: #93a2c1;
 
-  /* Acentos (menta + âmbar quente, zero roxo) */
-  --accent: #67d4c4;
-  --accent-soft: rgba(103, 212, 196, 0.14);
-  --accent-ink: #0a1715;
-  --amber: #e6b86e;
-  --amber-soft: rgba(230, 184, 110, 0.14);
-  --danger: #e27f78;
-  --danger-ink: #ffb4ae;
-  --ok: #6fd3a3;
-  --info: #8bb8e8;
+  /* Acentos */
+  --accent: #ffc62e;
+  --accent-hover: #ffd564;
+  --accent-ink: #241a00;
+  --link: #9dbdff;
+  --amber: #ffb870;
+  --danger: #e0574a;
+  --ok: #6fd9a5;
+
+  /* Cores dos aplicativos, iguais em todos os temas */
+  --cobalt: #1f4fd1;
+  --ipe: #ffc62e;
+  --terra: #c2482b;
+  --mata: #1a7a4e;
+  --ceu: #1f7fb8;
+  --grafite: #4a5872;
 
   /* Tipografia */
-  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
-  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-sans: Archivo, system-ui, -apple-system, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Dimensões e elevação */
-  --taskbar-h: 46px;
+  /* Dimensões, elevação e ordem */
+  --taskbar-h: 54px;
   --radius-window: 12px;
-  --radius-sm: 8px;
-  --radius-xs: 6px;
-  --shadow-window: 0 18px 46px rgb(var(--shadow) / 0.48), 0 2px 8px rgb(var(--shadow) / 0.32);
-  --shadow-window-active: 0 28px 72px rgb(var(--shadow) / 0.62), 0 0 0 1px var(--accent-soft);
+  --radius: 8px;
+  --shadow-window: 0 10px 28px rgb(var(--shadow) / 0.45);
+  --shadow-window-active: 0 28px 70px rgb(var(--shadow) / 0.7), 0 4px 14px rgb(var(--shadow) / 0.4);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --z-desktop: 1;
   --z-taskbar: 900;
   --z-menu: 950;
   --z-modal: 1100;
   --z-toast: 1200;
 }
 
-/* Temas trocáveis pelo usuário dentro do DaviOS */
 [data-theme="claro"] {
   color-scheme: light;
-  --desktop-bg: #d5e2e1;
-  --desktop-glow-1: rgba(255, 255, 255, 0.75);
-  --desktop-glow-2: rgba(226, 178, 104, 0.3);
-  --window-bg: #fbfdfc;
-  --window-surface: #eef4f3;
-  --window-surface-hover: #e1ebe9;
-  --window-titlebar: #e6eeed;
-  --window-border: #c0cecc;
-  --window-border-active: #7f9795;
-  --taskbar-bg: rgba(243, 248, 247, 0.92);
-  --terminal-bg: #f1f6f5;
-  --tint: 16 44 48;
-  --shadow: 32 62 66;
-  --label-shadow: none;
-  --shadow-window: 0 14px 34px rgb(var(--shadow) / 0.2), 0 2px 6px rgb(var(--shadow) / 0.12);
-  --shadow-window-active: 0 24px 56px rgb(var(--shadow) / 0.3), 0 0 0 1px var(--accent-soft);
-  --ink: #13211f;
-  --ink-secondary: #334542;
-  --muted: #485a57;
-  --dim: #4f615e;
-  --accent: #08665b;
-  --accent-soft: rgba(8, 102, 91, 0.12);
+  --desktop-bg: #e3ebf7;
+  --tile-1: #d8e3f3;
+  --tile-2: #cddbf0;
+  --tile-3: #f0f5fc;
+  --mark-base: #1f4fd1;
+  --mark-1: #3a6cf0;
+  --mark-2: #153ba6;
+  --mark-3: #a9c3ff;
+  --window-bg: #ffffff;
+  --window-surface: #f0f4fb;
+  --window-surface-hover: #e2eaf8;
+  --window-titlebar: #f6f8fd;
+  --window-border: #c8d3e6;
+  --window-border-active: #7f94bd;
+  --taskbar-bg: #ffffff;
+  --terminal-bg: #f6f8fd;
+  --tint: 13 26 54;
+  --shadow: 24 44 92;
+  --ink: #0d1a36;
+  --ink-secondary: #2f3d5b;
+  --muted: #485776;
+  --dim: #4f5e7d;
+  --accent: #1f4fd1;
+  --accent-hover: #1840af;
   --accent-ink: #ffffff;
+  --link: #1c49c4;
   --amber: #7d4f06;
-  --amber-soft: rgba(176, 116, 20, 0.14);
-  --danger: #b3372f;
-  --danger-ink: #8f2119;
+  --danger: #c23a2e;
   --ok: #17663f;
-  --info: #205b91;
+  --shadow-window: 0 8px 24px rgb(var(--shadow) / 0.16);
+  --shadow-window-active: 0 26px 60px rgb(var(--shadow) / 0.3), 0 3px 10px rgb(var(--shadow) / 0.14);
 }
 
 [data-theme="crt"] {
-  --desktop-bg: #080f0c;
-  --desktop-glow-1: rgba(88, 196, 134, 0.16);
-  --desktop-glow-2: rgba(112, 178, 120, 0.06);
-  --window-bg: #0d1612;
-  --window-surface: #13201a;
-  --window-surface-hover: #192b23;
-  --window-titlebar: #0a120e;
-  --window-border: #243b30;
-  --window-border-active: #3c6952;
-  --taskbar-bg: rgba(8, 15, 12, 0.9);
+  --desktop-bg: #06120c;
+  --tile-1: #091a11;
+  --tile-2: #0c2417;
+  --tile-3: #040d08;
+  --mark-base: #14693f;
+  --mark-1: #1f9159;
+  --mark-2: #0e4b2d;
+  --mark-3: #73e2a7;
+  --mark-dot: #e4f56a;
+  --window-bg: #0b1711;
+  --window-surface: #11221a;
+  --window-surface-hover: #183024;
+  --window-titlebar: #08110c;
+  --window-border: #234132;
+  --window-border-active: #41785b;
+  --taskbar-bg: #050d09;
+  --terminal-bg: #040a07;
+  --shadow: 0 8 4;
+  --ink: #e6f7ed;
+  --ink-secondary: #b7d4c4;
+  --muted: #8fb3a0;
+  --dim: #83a894;
   --accent: #73e2a7;
-  --accent-soft: rgba(115, 226, 167, 0.14);
-  --accent-ink: #07140d;
-  --amber: #d9c96c;
-  --ink: #e8f5ed;
-  --ink-secondary: #b4cec0;
-  --muted: #84a494;
-  --dim: #739483;
+  --accent-hover: #98edc0;
+  --accent-ink: #052012;
+  --link: #8be8b8;
+  --amber: #e4e07c;
 }
 
 [data-theme="midnight"] {
-  --desktop-bg: #0b1019;
-  --desktop-glow-1: rgba(96, 146, 212, 0.18);
-  --desktop-glow-2: rgba(103, 212, 196, 0.09);
-  --window-bg: #111926;
-  --window-surface: #182233;
-  --window-surface-hover: #1f2d42;
-  --window-titlebar: #0d141f;
-  --window-border: #27374f;
-  --window-border-active: #3f587c;
-  --taskbar-bg: rgba(11, 16, 25, 0.9);
-  --accent: #7ec2f4;
-  --accent-soft: rgba(126, 194, 244, 0.14);
-  --accent-ink: #09131d;
-  --amber: #f0c078;
+  --desktop-bg: #07090f;
+  --tile-1: #0b0e17;
+  --tile-2: #10141f;
+  --tile-3: #040508;
+  --mark-base: #0f5f63;
+  --mark-1: #17868a;
+  --mark-2: #0a4346;
+  --mark-3: #67d4c4;
+  --mark-dot: #f2f5fb;
+  --window-bg: #0e1119;
+  --window-surface: #161b26;
+  --window-surface-hover: #1f2634;
+  --window-titlebar: #0a0c13;
+  --window-border: #272e3d;
+  --window-border-active: #4c5870;
+  --taskbar-bg: #050609;
+  --terminal-bg: #05070b;
+  --shadow: 0 0 0;
+  --ink: #eef2f6;
+  --ink-secondary: #c0cad6;
+  --muted: #98a5b8;
+  --dim: #8b99ad;
+  --accent: #67d4c4;
+  --accent-hover: #8ee2d5;
+  --accent-ink: #06211d;
+  --link: #7fdccd;
 }
 
 [data-theme="paper-dark"] {
-  --desktop-bg: #141312;
-  --desktop-glow-1: rgba(214, 174, 118, 0.13);
-  --desktop-glow-2: rgba(126, 166, 154, 0.08);
-  --window-bg: #1c1b19;
-  --window-surface: #252320;
-  --window-surface-hover: #2e2c28;
-  --window-titlebar: #161513;
-  --window-border: #38342f;
-  --window-border-active: #564f46;
-  --taskbar-bg: rgba(20, 19, 18, 0.92);
-  --accent: #e6b86e;
-  --accent-soft: rgba(230, 184, 110, 0.14);
-  --accent-ink: #171209;
-  --amber: #7fd4c2;
-  --ink: #f3efe8;
-  --ink-secondary: #cbc3b6;
-  --muted: #a19789;
-  --dim: #998f81;
+  --desktop-bg: #1c1714;
+  --tile-1: #231d19;
+  --tile-2: #2c241e;
+  --tile-3: #15110f;
+  --mark-base: #a63f24;
+  --mark-1: #c9583a;
+  --mark-2: #7c2d18;
+  --mark-3: #f2a07b;
+  --mark-dot: #f0d9a8;
+  --window-bg: #1f1b18;
+  --window-surface: #2a2521;
+  --window-surface-hover: #362f2a;
+  --window-titlebar: #181412;
+  --window-border: #41382f;
+  --window-border-active: #72624f;
+  --taskbar-bg: #14110f;
+  --terminal-bg: #110e0c;
+  --shadow: 8 4 2;
+  --ink: #f5efe6;
+  --ink-secondary: #d3c9ba;
+  --muted: #b0a392;
+  --dim: #a59886;
+  --accent: #f2a07b;
+  --accent-hover: #f7b99c;
+  --accent-ink: #2b1006;
+  --link: #f5b293;
 }
 
-/* Reset e acessibilidade base */
+/* Base */
 *,
 *::before,
 *::after {
@@ -167,21 +221,38 @@
 html,
 body {
   margin: 0;
-  padding: 0;
   height: 100%;
   background: var(--desktop-bg);
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
 }
 
 button,
 input,
-textarea,
-select {
+select,
+textarea {
   font: inherit;
   color: inherit;
 }
@@ -190,9 +261,14 @@ a {
   color: inherit;
 }
 
-img {
+img,
+svg {
   display: block;
   max-width: 100%;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 :focus-visible {
@@ -204,12 +280,12 @@ img {
   position: absolute;
   width: 1px;
   height: 1px;
-  padding: 0;
   margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
+  padding: 0;
   border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .skip-link {
@@ -217,14 +293,15 @@ img {
   top: -100px;
   left: 14px;
   z-index: 2000;
+  display: inline-flex;
+  align-items: center;
   padding: 10px 14px;
-  border-radius: var(--radius-xs);
+  border-radius: var(--radius);
   background: var(--accent);
   color: var(--accent-ink);
   font-weight: 700;
   font-size: 0.875rem;
   text-decoration: none;
-  transition: top 0.18s var(--ease-out);
 }
 
 .skip-link:focus {
@@ -237,13 +314,69 @@ img {
   opacity: 1;
 }
 
-/* Movimento reduzido */
+/* Marca DS (js/data/icons.js) */
+.ds-mark {
+  width: auto;
+  height: 1em;
+  flex-shrink: 0;
+}
+
+.ds-dot {
+  fill: var(--mark-dot);
+}
+
+[data-theme="claro"] .ds-dot {
+  fill: #e9a400;
+}
+
+/* Resumo estático: no lugar da interface sem JavaScript ou se ela falhar.
+   A classe "js" é posta e retirada por js/theme-boot.js. */
+.js .static-profile {
+  display: none;
+}
+
+html:not(.js) body {
+  height: auto;
+  overflow: auto;
+}
+
+html:not(.js) :is(.os-shell, .case-shell-page, .skip-link, .start-menu, .tray-popover) {
+  display: none;
+}
+
+.static-profile {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 40px 20px 64px;
+}
+
+.static-profile h1 {
+  margin-bottom: 8px;
+  font-size: 2rem;
+  font-stretch: 112%;
+  line-height: 1.1;
+}
+
+.static-profile h2 {
+  margin: 28px 0 4px;
+}
+
+.static-profile p {
+  margin-bottom: 8px;
+}
+
+.static-profile ul {
+  padding-left: 20px;
+  list-style: disc;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }

@@ -1,10 +1,11 @@
+import { find } from '../core/dom.js';
 import { createModal } from '../core/focus.js';
 
-/* Ampliação das capturas do RiseUp. */
+/* Ampliação das capturas dos projetos. */
 export function createLightbox() {
-  const box = document.getElementById('lightbox');
-  const img = box.querySelector('img');
-  const closeButton = box.querySelector('[data-lb-close]');
+  const box = find('#lightbox');
+  const img = /** @type {HTMLImageElement} */ (find('img', box));
+  const closeButton = find('[data-lb-close]', box);
   const modal = createModal(box);
 
   function close() {
@@ -18,11 +19,12 @@ export function createLightbox() {
 
   return {
     close,
+    /** @type {(src: string, title: string, description: string) => void} */
     open(src, title, description) {
       img.src = src;
       img.alt = title;
-      box.querySelector('[data-lb-title]').textContent = title;
-      box.querySelector('[data-lb-desc]').textContent = description;
+      find('[data-lb-title]', box).textContent = title;
+      find('[data-lb-desc]', box).textContent = description;
       modal.open(closeButton);
     }
   };

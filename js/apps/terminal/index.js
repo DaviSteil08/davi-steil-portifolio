@@ -1,22 +1,25 @@
+import { closest, find } from '../../core/dom.js';
+import { OS_VERSION } from '../../data/profile.js';
 import { completeCommand, findCommand } from './commands.js';
 
+/** @type {import('../../types').App} */
 export default {
   id: 'terminal',
   hash: 'terminal',
   icon: 'terminal',
+  tone: 'grafite',
   title: 'Terminal — davi@os:~',
   shortTitle: 'Terminal',
-  desktopIcon: { label: 'Terminal', tone: '' },
-  width: 470,
-  height: 360,
+  description: 'Navegue por comandos',
+  keywords: 'console shell comandos linha',
+  desktopIcon: 'Terminal',
+  pinned: true,
+  width: 560,
+  height: 400,
   flush: true,
-  position: (w, h, width, height) => ({
-    left: Math.max(120, w - width - 34),
-    top: Math.max(36, Math.round((h - height) * 0.62))
-  }),
   // No celular, focar o campo abriria o teclado virtual sem pedido.
   onFocus(el, { compact }) {
-    if (!compact) el.querySelector('.terminal-input').focus();
+    if (!compact) find('.terminal-input', el).focus();
   },
   render(container, system) {
     container.innerHTML = `
@@ -26,7 +29,7 @@ export default {
           <button type="button" class="term-chip" data-cmd="help">help</button>
           <button type="button" class="term-chip" data-cmd="neofetch">neofetch</button>
           <button type="button" class="term-chip" data-cmd="projetos">projetos</button>
-          <button type="button" class="term-chip" data-cmd="riseup">riseup</button>
+          <button type="button" class="term-chip" data-cmd="buscar python">buscar python</button>
           <button type="button" class="term-chip" data-cmd="sudo contratar">sudo contratar</button>
         </div>
         <form class="terminal-form" autocomplete="off">
@@ -36,11 +39,13 @@ export default {
       </div>
     `;
 
-    const output = container.querySelector('.terminal-output');
-    const input = container.querySelector('.terminal-input');
+    const output = find('.terminal-output', container);
+    const input = /** @type {HTMLInputElement} */ (find('.terminal-input', container));
+    /** @type {string[]} */
     const history = [];
     let position = 0;
 
+    /** @type {import('./commands.js').Print} */
     function print(text, className = '') {
       const line = document.createElement('p');
       line.className = `term-line ${className}`.trim();
@@ -50,6 +55,7 @@ export default {
     }
     const clear = () => output.replaceChildren();
 
+    /** @param {string} text */
     function run(text) {
       if (!text.trim()) return;
       history.push(text);
@@ -60,12 +66,12 @@ export default {
       else print(`Comando não encontrado: "${text}". Digite help para ver a lista.`, 'term-muted');
     }
 
-    print('DaviOS v2.0 — terminal interativo', 'term-prompt');
+    print(`DaviOS ${OS_VERSION} — terminal interativo`, 'term-prompt');
     print('davi@os:~$ whoami', 'term-line--cmd');
     print('davi-steil · Python · FastAPI · MySQL · Google Gemini', 'term-ok');
     print('Busco estágio/júnior. Clique num atalho abaixo ou digite help.', 'term-muted');
 
-    container.querySelector('.terminal-form').addEventListener('submit', event => {
+    find('.terminal-form', container).addEventListener('submit', event => {
       event.preventDefault();
       const text = input.value;
       input.value = '';
@@ -74,6 +80,7 @@ export default {
     /* Tab completa só quando há o que completar; senão, segue para o próximo
        controle, e o teclado nunca fica preso no terminal. */
     let lastSuggestion = '';
+    /** @param {KeyboardEvent} event */
     function complete(event) {
       const completion = completeCommand(input.value);
       // Pedir de novo a mesma lista de opções libera o Tab.
@@ -90,14 +97,15 @@ export default {
         complete(event);
         return;
       }
-      const step = { ArrowUp: -1, ArrowDown: 1 }[event.key];
+      const step = event.key === 'ArrowUp' ? -1 : event.key === 'ArrowDown' ? 1 : 0;
       if (!step || !history.length) return;
       event.preventDefault();
       position = Math.min(Math.max(position + step, 0), history.length);
       input.value = history[position] ?? '';
     });
-    container.querySelectorAll('[data-cmd]').forEach(chip => {
-      chip.addEventListener('click', () => run(chip.dataset.cmd));
+    find('.terminal-chips', container).addEventListener('click', event => {
+      const command = closest(event, '[data-cmd]')?.dataset.cmd;
+      if (command) run(command);
     });
   }
 };

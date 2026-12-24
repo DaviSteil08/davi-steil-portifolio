@@ -1,8 +1,11 @@
 /* Conteúdo usado pela janela do RiseUp e pela página riseup.html. */
-import { esc } from '../core/html.js';
+import { find, findAll } from '../core/dom.js';
+import { esc, externalLink } from '../core/html.js';
 import { profile } from '../data/profile.js';
 import { riseup } from '../data/riseup.js';
+import { connectActions } from './actions.js';
 
+/** @param {{ standalone: boolean }} options */
 export function renderRiseUpContent({ standalone }) {
   const r = riseup;
   const hasScreens = r.screens.some(s => s.ready);
@@ -26,8 +29,8 @@ export function renderRiseUpContent({ standalone }) {
     <div class="case-content">
       <header>
         <div class="case-top-badges">
-          <span class="tag tag--accent">${esc(r.program)}</span>
-          <span class="tag tag--amber">Código privado · sem demo online</span>
+          <span class="tag">${esc(r.program)}</span>
+          <span class="tag">Código privado · sem demo online</span>
           <span class="tag">${esc(r.period)}</span>
         </div>
         ${standalone
@@ -56,13 +59,13 @@ export function renderRiseUpContent({ standalone }) {
       </div>
 
       <section class="case-block">
-        <span class="section-label">01 / Problema</span>
+        <p class="meta">Problema</p>
         <h2>Organizar a operação real em um único lugar</h2>
         <p>${esc(r.problem)}</p>
       </section>
 
       <section class="case-block">
-        <span class="section-label">02 / Minha atuação real</span>
+        <p class="meta">Minha atuação</p>
         <h2>O que eu construí e revisei na equipe</h2>
         <ul class="case-bullets">
           ${r.contributions.map(item => `<li>${esc(item)}</li>`).join('')}
@@ -70,9 +73,9 @@ export function renderRiseUpContent({ standalone }) {
       </section>
 
       <section class="case-block">
-        <span class="section-label">03 / Arquitetura em alto nível</span>
+        <p class="meta">Arquitetura</p>
         <h2>Fluxo entre interface, API, banco e IA</h2>
-        <div class="arch-diagram" aria-label="Diagrama conceitual: React e TypeScript enviam requisições para FastAPI em Python, que conversa com MySQL e Google Gemini">
+        <div class="arch-diagram" role="img" aria-label="Diagrama conceitual: React e TypeScript enviam requisições para FastAPI em Python, que conversa com MySQL e Google Gemini">
           <div class="arch-node">
             <strong>Interface Web</strong>
             <span>React · TypeScript</span>
@@ -88,11 +91,11 @@ export function renderRiseUpContent({ standalone }) {
             <span>MySQL + Google Gemini</span>
           </div>
         </div>
-        <p style="font-size:0.84rem;color:var(--muted);">Diagrama conceitual sem endpoints, credenciais nem trechos de código privado.</p>
+        <p class="hint">Diagrama conceitual sem endpoints, credenciais nem trechos de código privado.</p>
       </section>
 
       <section class="case-block">
-        <span class="section-label">04 / Verificação e qualidade</span>
+        <p class="meta">Verificação</p>
         <h2>Evidência do estado testado localmente</h2>
         <div class="qa-strip">
           ${r.qaHighlights.map(q => `
@@ -105,14 +108,14 @@ export function renderRiseUpContent({ standalone }) {
       </section>
 
       <section class="case-block">
-        <span class="section-label">05 / Módulos da plataforma</span>
+        <p class="meta">Módulos</p>
         <h2>${hasScreens ? 'Telas com dados fictícios' : 'O que a plataforma cobre'}</h2>
         <div class="case-callout">${esc(r.privacyNote)}${hasScreens ? ` ${esc(r.screensNote)}` : ''}</div>
         <div class="gallery-grid">${screensHtml}</div>
       </section>
 
       <section class="case-block">
-        <span class="section-label">06 / Principais aprendizados</span>
+        <h2>Principais aprendizados</h2>
         <ul class="case-bullets">
           ${r.learnings.map(item => `<li>${esc(item)}</li>`).join('')}
         </ul>
@@ -121,25 +124,26 @@ export function renderRiseUpContent({ standalone }) {
       <footer class="case-actions-footer">
         ${standalone
           ? `<a class="btn btn-primary" href="index.html">← Voltar para a Área de Trabalho</a>`
-          : `<a class="btn" href="riseup.html" target="_blank" rel="noreferrer">Abrir link compartilhável ↗</a>`}
+          : externalLink('riseup.html', 'Abrir link compartilhável', 'btn')}
         <button type="button" class="btn${standalone ? '' : ' btn-primary'}" data-copy-email>Copiar e-mail para conversar</button>
-        <a class="btn" href="${esc(profile.linkedin)}" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        ${externalLink(profile.linkedin, 'LinkedIn', 'btn')}
       </footer>
     </div>
   `;
 }
 
-/* Liga os botões e o zoom das capturas; se um arquivo falhar, fica só a descrição do módulo. */
-export function connectRiseUpContent(rootEl, { copyEmail, openLightbox }) {
-  rootEl.querySelectorAll('.gallery-media').forEach(box => {
-    const img = box.querySelector('img');
+/**
+ * Liga os botões e o zoom das capturas; se um arquivo falhar, fica só a descrição do módulo.
+ * @param {HTMLElement} container
+ * @param {Pick<import('../types').System, 'copyEmail' | 'openLightbox'>} system
+ */
+export function connectRiseUpContent(container, system) {
+  findAll('.gallery-media', container).forEach(box => {
+    const img = /** @type {HTMLImageElement} */ (find('img', box));
     img.addEventListener('error', () => box.remove(), { once: true });
-    box.querySelector('.gallery-zoom').addEventListener('click', () => {
-      openLightbox(img.currentSrc || img.src, box.dataset.screenTitle, box.dataset.screenDesc);
+    find('.gallery-zoom', box).addEventListener('click', () => {
+      system.openLightbox(img.currentSrc || img.src, box.dataset.screenTitle ?? '', box.dataset.screenDesc ?? '');
     });
   });
-
-  rootEl.querySelectorAll('[data-copy-email]').forEach(btn => {
-    btn.addEventListener('click', copyEmail);
-  });
+  connectActions(container, system);
 }

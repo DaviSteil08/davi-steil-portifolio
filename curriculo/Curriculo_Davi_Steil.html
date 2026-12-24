@@ -6,16 +6,20 @@
   <title>Currículo — Davi Pereira Steil</title>
   <meta name="description" content="Currículo de Davi Pereira Steil — Estudante de Ciência da Computação (UCB) com foco em Back-end (Python, FastAPI, MySQL e IA).">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
+    @font-face {
+      font-family: Archivo;
+      src: url('../assets/fonts/archivo.woff2') format('woff2');
+      font-weight: 100 900;
+      font-display: swap;
+    }
+
     :root {
       --bg: #eef1f5;
       --paper: #ffffff;
       --ink: #131820;
       --muted: #4a5565;
-      --accent: #0f766e;
+      --accent: #1f4fd1;
       --line: #d6dde6;
     }
 
@@ -25,7 +29,7 @@
       margin: 0;
       background: var(--bg);
       color: var(--ink);
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: Archivo, system-ui, -apple-system, sans-serif;
       font-size: 9.8pt;
       line-height: 1.42;
       -webkit-font-smoothing: antialiased;
@@ -53,15 +57,15 @@
       border: 1px solid #303c4e;
       background: #1f2835;
       color: #eef2f6;
-      font: 600 13px/1 'Inter', sans-serif;
+      font: 600 13px/1 Archivo, sans-serif;
       text-decoration: none;
       cursor: pointer;
     }
 
     .toolbar .primary {
-      background: #67d4c4;
+      background: #ffc62e;
       border-color: transparent;
-      color: #091715;
+      color: #241a00;
     }
 
     /* Folha A4 (1 página limpa e compatível com ATS / Gupy) */
@@ -160,7 +164,7 @@
     }
 
     .item-head span {
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: ui-monospace, Consolas, monospace;
       font-size: 8.3pt;
       color: var(--muted);
       white-space: nowrap;
@@ -168,7 +172,7 @@
 
     .item-stack {
       margin: 1px 0 3px;
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: ui-monospace, Consolas, monospace;
       font-size: 8.1pt;
       color: var(--accent);
     }
@@ -266,7 +270,7 @@
     }
 
     .toolbar :focus-visible {
-      outline-color: #67d4c4;
+      outline-color: #ffc62e;
     }
   </style>
 </head>

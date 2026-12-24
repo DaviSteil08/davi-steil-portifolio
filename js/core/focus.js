@@ -1,13 +1,24 @@
-export const canFocus = el => Boolean(el) && el !== document.body && el.isConnected
+import { findAll } from './dom.js';
+
+/**
+ * @param {Element | null | undefined} el
+ * @returns {el is HTMLElement}
+ */
+export const canFocus = el => el instanceof HTMLElement && el !== document.body && el.isConnected
   && el.checkVisibility() && !el.closest('[inert]');
 
-/* Diálogo modal: o restante da página fica inerte e o foco volta ao fechar. */
+/**
+ * Diálogo modal: o restante da página fica inerte e o foco volta ao fechar.
+ * @param {HTMLElement} el
+ */
 export function createModal(el) {
-  const background = document.querySelectorAll('.os-shell, .case-shell-page, .skip-link');
+  const background = findAll('.os-shell, .case-shell-page, .skip-link');
+  /** @type {Element | null} */
   let previous = null;
 
   return {
     get isOpen() { return !el.hidden; },
+    /** @param {HTMLElement} focusTarget */
     open(focusTarget) {
       previous = document.activeElement;
       el.hidden = false;

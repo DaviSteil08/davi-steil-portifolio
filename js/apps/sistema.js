@@ -1,46 +1,57 @@
+import { find } from '../core/dom.js';
 import { mountThemePicker } from '../core/theme-picker.js';
+import { monogram } from '../data/icons.js';
+import { OS_VERSION } from '../data/profile.js';
+import { connectActions } from './actions.js';
 
+/** @type {import('../types').App} */
 export default {
   id: 'sistema',
   hash: 'sistema',
   icon: 'sistema',
-  title: 'Sobre este computador',
+  tone: 'grafite',
+  title: 'Temas e sistema',
   shortTitle: 'Sistema',
-  desktopIcon: { label: 'Temas e sistema', tone: 'tone-info' },
-  width: 480,
-  height: 500,
-  render(container, { resetLayout }) {
+  description: 'Temas, janelas e atalhos',
+  keywords: 'configuracoes preferencias aparencia atalhos teclado sobre este computador',
+  desktopIcon: 'Temas e sistema',
+  width: 540,
+  height: 580,
+  render(container, system) {
     container.innerHTML = `
-      <div class="about-stack">
-        <div class="readme-top">
-          <div class="ds-monogram" aria-hidden="true">DS<span>.</span></div>
+      <div class="stack">
+        <div class="system-head">
+          ${monogram}
           <div>
-            <h2 style="margin:0;font-size:1.3rem;">DaviOS v2.0</h2>
-            <p style="color:var(--accent);font-size:0.85rem;">HTML semântico + CSS + JavaScript puro</p>
+            <h3>DaviOS ${OS_VERSION}</h3>
+            <p class="text">HTML, CSS e JavaScript, sem framework.</p>
           </div>
         </div>
-        <div class="timeline-list">
-          <div class="timeline-item">
-            <div class="timeline-item-head"><strong>Filosofia</strong><span>Sem bloat</span></div>
-            <p>Zero framework pesado, zero build obrigatório, acessível por teclado e pensado para abrir rápido no app do LinkedIn.</p>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-item-head"><strong>Próximo projeto no roadmap</strong><span>Em planejamento</span></div>
-            <p>StatusPulse — monitor em Python/FastAPI para acompanhar o uptime das demos públicas e evitar links 404.</p>
-          </div>
-        </div>
-        <div>
-          <span class="section-label">Tema do desktop</span>
+        <section>
+          <h3 class="heading">Tema</h3>
           <div class="theme-swatches" data-theme-picker></div>
-        </div>
-        <div class="desktop-only">
-          <span class="section-label">Janelas</span>
-          <p style="margin-bottom:10px;">Posição e tamanho ficam salvos neste navegador.</p>
+        </section>
+        <section class="desktop-only">
+          <h3 class="heading">Janelas</h3>
+          <p class="text">Posição e tamanho ficam salvos neste navegador. Arraste uma janela até a borda para encaixá-la.</p>
           <button type="button" class="btn btn-sm" data-reset-layout>Restaurar layout padrão</button>
-        </div>
+        </section>
+        <section class="desktop-only">
+          <h3 class="heading">Atalhos</h3>
+          <ul class="rows shortcuts">
+            <li><kbd>Ctrl K</kbd><span>Buscar em tudo</span></li>
+            <li><kbd>F6</kbd><span>Alternar entre janelas</span></li>
+            <li><kbd>Esc</kbd><span>Fechar a janela em uso</span></li>
+            <li><kbd>Setas</kbd><span>Mover a janela, com o foco no ícone da barra de título. Com Shift, redimensionam.</span></li>
+          </ul>
+        </section>
+        <section>
+          <h3 class="heading">Em planejamento</h3>
+          <p class="text">StatusPulse: monitor em Python e FastAPI para acompanhar se as demos públicas estão no ar.</p>
+        </section>
       </div>
     `;
-    mountThemePicker(container.querySelector('[data-theme-picker]'));
-    container.querySelector('[data-reset-layout]').addEventListener('click', resetLayout);
+    mountThemePicker(find('[data-theme-picker]', container));
+    connectActions(container, system);
   }
 };

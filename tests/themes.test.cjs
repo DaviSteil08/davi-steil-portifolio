@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const { DESKTOP, PHONE, scenario, runScenarios, settled } = require('./helpers.cjs');
 
 const THEMES = ['obsidian', 'claro', 'crt', 'midnight', 'paper-dark'];
-const HASHES = ['inicio', 'projetos', 'riseup', 'sobre', 'curriculo', 'terminal', 'contato', 'lixeira', 'sistema', 'lista'];
+const HASHES = ['inicio', 'projetos', 'riseup', 'projetos/weather', 'projetos/retrosound', 'sobre', 'competencias', 'curriculo', 'terminal', 'contato', 'lixeira', 'sistema', 'lista'];
 const currentTheme = page => page.getAttribute('html', 'data-theme');
 
 /* Contraste do texto visível contra o pior fundo possível atrás dele,
@@ -32,10 +32,14 @@ const lowContrast = page => page.evaluate(() => {
   function backgrounds(el) {
     const chain = [];
     for (let node = el; node; node = node.parentElement) chain.unshift(getComputedStyle(node));
+    const body = chain[1];
     let bases = [[255, 255, 255]];
+    // O papel de parede fica atrás de tudo: vale o azulejo menos favorável.
+    const tiles = [...document.querySelectorAll('.tiles:not(.tiles--mark) path')].map(tile => parse(getComputedStyle(tile).fill));
     for (const style of chain) {
       const solid = parse(style.backgroundColor);
       bases = bases.map(base => over(solid, base));
+      if (style === body) bases.push(...tiles.map(tile => tile.slice(0, 3)));
       const stops = style.backgroundImage.includes('gradient') ? style.backgroundImage.match(COLOR) ?? [] : [];
       if (stops.length) bases = bases.flatMap(base => stops.map(stop => over(parse(stop), base))).slice(0, 64);
     }
@@ -102,7 +106,7 @@ scenario('tema: a escolha vale nas duas páginas e após recarregar', DESKTOP, '
   assert.equal(await currentTheme(page), 'claro');
   await page.goto(new URL('riseup.html', page.url()).href);
   assert.equal(await currentTheme(page), 'claro');
-  assert.equal(await page.getAttribute('meta[name="theme-color"]', 'content'), '#d5e2e1');
+  assert.equal(await page.getAttribute('meta[name="theme-color"]', 'content'), '#e3ebf7');
 });
 
 for (const [colorScheme, theme] of [['light', 'claro'], ['dark', 'obsidian']]) {
@@ -125,7 +129,7 @@ scenario('tema: no celular, dá para trocar a partir da tela inicial', PHONE, ''
   assert.equal(await page.locator('[data-reset-layout]').isVisible(), false);
 });
 
-scenario('tema: terminal e Sobre este computador trocam o tema em sincronia', DESKTOP, '#sistema', async page => {
+scenario('tema: terminal e Temas e sistema trocam o tema em sincronia', DESKTOP, '#sistema', async page => {
   await page.click('#win-sistema [data-theme-btn="crt"]');
   assert.equal(await currentTheme(page), 'crt');
   await page.click('.desktop-icon[data-app-id="terminal"]');

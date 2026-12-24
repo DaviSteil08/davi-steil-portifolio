@@ -3,9 +3,16 @@
   "private": true,
   "scripts": {
     "test": "node --test",
+    "typecheck": "tsc",
+    "lint": "eslint .",
+    "check": "npm run lint && npm run typecheck && npm test",
     "curriculo": "node scripts/gerar-curriculo.cjs"
   },
   "devDependencies": {
-    "playwright": "1.63.0"
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
+    "playwright": "1.63.0",
+    "typescript": "7.1.2"
   }
 }

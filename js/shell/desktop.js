@@ -1,37 +1,37 @@
-import { icons } from '../data/icons.js';
+/** @import { App, AppId } from '../types' */
+import { find, findAll } from '../core/dom.js';
+import { appIcon } from '../data/icons.js';
 
-/* Ícones da área de trabalho (no celular, a grade da tela inicial). */
+/**
+ * Ícones da área de trabalho (no celular, a grade da tela inicial).
+ * @param {{
+ *   apps: App[],
+ *   windowManager: ReturnType<typeof import('../core/window-manager.js').createWindowManager>,
+ *   openApp(id: AppId): void
+ * }} options
+ */
 export function createDesktop({ apps, windowManager, openApp }) {
-  const root = document.getElementById('desktopIcons');
+  const root = find('#desktopIcons');
+  /** @type {Map<AppId, HTMLButtonElement>} */
   const buttons = new Map();
-  const select = id => buttons.forEach((button, key) => button.classList.toggle('is-selected', key === id));
 
-  for (const { id, icon, desktopIcon } of apps.filter(app => app.desktopIcon)) {
+  for (const app of apps.filter(item => item.desktopIcon)) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'desktop-icon';
-    button.dataset.appId = id;
-    button.setAttribute('aria-label', `Abrir ${desktopIcon.label}`);
-    button.innerHTML = `<span class="desktop-icon-glyph ${desktopIcon.tone}">${icons[icon]}</span><span class="desktop-icon-label">${desktopIcon.label}</span>`;
-    button.addEventListener('click', () => {
-      select(id);
-      openApp(id);
-    });
-    buttons.set(id, button);
+    button.dataset.appId = app.id;
+    button.setAttribute('aria-label', `Abrir ${app.desktopIcon}`);
+    button.innerHTML = `${appIcon(app)}<span class="desktop-icon-label">${app.desktopIcon}</span>`;
+    button.addEventListener('click', () => openApp(app.id));
+    buttons.set(app.id, button);
     root.append(button);
   }
 
-  document.getElementById('desktop').addEventListener('pointerdown', event => {
-    if (event.target.id === 'desktop' || event.target === root) select(null);
-  });
-
   // O que está coberto por uma janela em tela cheia sai da navegação por teclado.
-  const behind = document.querySelectorAll('.mobile-statusbar, .mobile-welcome, .desktop-icons, .mobile-dock');
-  const skipLink = document.querySelector('.skip-link');
+  const behind = findAll('.mobile-statusbar, .identity, .desktop-icons, .mobile-dock, .skip-link');
   windowManager.subscribe(({ desktopCovered }) => {
     behind.forEach(el => { el.inert = desktopCovered; });
-    skipLink.inert = desktopCovered;
   });
 
-  return { getIcon: id => buttons.get(id) };
+  return { getIcon: /** @param {AppId} id */ id => buttons.get(id) };
 }

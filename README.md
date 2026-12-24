@@ -15,11 +15,15 @@ Sou estudante de Ciência da Computação na UCB com foco em **Back-end** e busc
 
 ## Recursos do DaviOS
 
-- **Área de trabalho real (desktop):** ícones clicáveis, Menu Iniciar, barra de tarefas fixa, relógio ao vivo de Brasília (`UTC-3`), cinco temas (um claro e quatro escuros) e janelas que **abrem, fecham, minimizam, maximizam, arrastam, redimensionam e alternam foco**. Pelo teclado, use as setas no ícone da barra de título; com Shift, redimensionam. A posição, o tamanho e o tema ficam salvos no navegador.
-- **Regra dos 5 segundos:** a janela `LEIA-ME.txt` já abre na entrada com foco profissional, destaque de `2º lugar / 10 finalistas` com o projeto Access (Residência UCB + Porto Digital) e atalhos em 1 clique para Projetos, RiseUp, Currículo e e-mail.
-- **Terminal interativo + Paleta `Ctrl/Cmd+K`:** comandos `help`, `whoami`, `neofetch`, `projetos`, `riseup`, `sobre`, `cv`, `email`, `tema`, `lixeira` e `sudo contratar`, com histórico (↑ ↓) e autocomplete (Tab).
-- **Modo Recrutador:** visão em lista limpa em tela cheia para leitura em 30 segundos.
-- **Mobile (`DaviOS Pocket`):** abaixo de `768px`, vira um launcher com apps em tela cheia, dock fixo e navegação confortável no navegador interno do LinkedIn.
+- **Área de trabalho:** papel de parede próprio, feito de azulejos com quartos de círculo que formam o monograma DS. Nome, foco e contato ficam sempre nela.
+- **Janelas:** abrem, fecham, minimizam, maximizam, redimensionam e encaixam nas bordas da tela. Posição, tamanho e tema ficam salvos no navegador.
+- **Projetos:** pasta com filtro por tecnologia e um estudo de caso para cada projeto, com endereço próprio, como `#projetos/weather`.
+- **Competências:** cada tecnologia leva aos projetos que a usam.
+- **Busca (`Ctrl/Cmd+K`):** encontra projetos, tecnologias, cursos e ações, com ou sem acento.
+- **Terminal:** `help` lista os comandos. Tem histórico (↑ ↓) e autocomplete (Tab).
+- **Modo Recrutador:** tudo em uma página, para leitura rápida.
+- **Celular:** um aplicativo por vez, em tela cheia, e o botão Voltar funciona como se espera.
+- **Teclado:** F6 alterna janelas, Esc fecha, e as setas movem a janela com o foco no ícone da barra de título.
 
 ## Projetos em destaque
 
@@ -33,17 +37,20 @@ Sou estudante de Ciência da Computação na UCB com foco em **Back-end** e busc
 ├── index.html                    # Desktop interativo DaviOS
 ├── riseup.html                   # Estudo de caso compartilhável (mesma casca visual)
 ├── favicon.svg                   # Monograma vetorial DS.
-├── css/                          # tokens, desktop, windows, case-study e mobile
+├── css/                          # tokens (temas), desktop, windows, apps, case-study e mobile
 ├── js/
 │   ├── main.js                   # Monta o desktop; riseup-page.js monta riseup.html
-│   ├── core/                     # Janelas, geometria, endereços, foco e preferências
-│   ├── shell/                    # Barra de tarefas, menus, busca, ícones e avisos
-│   ├── apps/                     # Um arquivo por aplicativo (contrato em apps/index.js)
+│   ├── types.d.ts                # Contratos: projeto, aplicativo, layout e busca
+│   ├── core/                     # Janelas, geometria, endereços, busca e preferências
+│   ├── shell/                    # Papel de parede, barra de tarefas, menus, busca e avisos
+│   ├── apps/                     # Um arquivo por aplicativo (a lista está em apps/index.js)
 │   └── data/                     # Textos, projetos, temas e ícones
 ├── curriculo/
 │   ├── Curriculo_Davi_Steil.html # Currículo na web (sem telefone); fonte do PDF
 │   └── Curriculo_Davi_Steil.pdf  # Uma página A4, gerada por npm run curriculo
 └── assets/
+    ├── fonts/                    # Archivo e IBM Plex Mono, com as licenças
+    ├── projetos/                 # Capas dos projetos (960x600)
     ├── og-preview.png            # Preview 1200x630 para LinkedIn/Open Graph
     └── riseup/                   # Espaço para 5 capturas autorizadas (ainda não incluídas)
 ```
@@ -64,7 +71,18 @@ npx playwright install chromium
 npm test
 ```
 
-Os testes abrem o site em um Chromium real e conferem janelas, foco do teclado, histórico do celular, layout salvo, contraste dos temas, tamanho dos controles e a versão sem JavaScript. O registro de cada ciclo está em [`docs/validacao.md`](docs/validacao.md).
+`npm run check` roda também o lint e a checagem de tipos. O site em si não tem dependências nem etapa de build: os pacotes servem só para verificar o código.
+
+Os testes abrem o site em um Chromium real e conferem janelas, foco do teclado, histórico do celular, layout salvo, contraste dos temas, tamanho dos controles, falhas de carregamento e a versão sem JavaScript. O registro de cada ciclo está em [`docs/validacao.md`](docs/validacao.md).
+
+## Adicionar um projeto
+
+1. Inclua um item em `js/data/projects.js`, seguindo o contrato `Project` de `js/types.d.ts`.
+2. Se houver captura, salve um `.webp` de 960x600 em `assets/projetos/`.
+3. Acrescente título e links ao resumo estático no fim de `index.html`.
+4. Rode `npm run check`: os testes apontam campo vazio, link ausente e resumo desatualizado.
+
+Pasta, busca, terminal, competências e Modo Recrutador leem essa lista. As decisões de arquitetura estão em [`docs/arquitetura.md`](docs/arquitetura.md).
 
 ## Currículo
 
@@ -72,4 +90,4 @@ Edite `curriculo/Curriculo_Davi_Steil.html` e rode `npm run curriculo` para atua
 
 ## Publicação
 
-Cada push em `main` roda os testes no GitHub Actions. O site só é publicado se todos passarem, e só com os arquivos do site: `docs/`, `tests/` e `scripts/` ficam de fora. Pull requests rodam os testes sem publicar.
+Cada push em `main` roda lint, tipos e testes no GitHub Actions. O site só é publicado se tudo passar, e só com os arquivos do site: `docs/`, `tests/` e `scripts/` ficam de fora. Pull requests rodam os testes sem publicar.

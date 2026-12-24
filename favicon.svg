@@ -1,5 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DS.">
-  <rect width="64" height="64" rx="14" fill="#141a22" stroke="#2a3444" stroke-width="2"/>
-  <text x="27" y="42" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="28" letter-spacing="-2" fill="#eef2f6">DS</text>
-  <circle cx="49" cy="40" r="4" fill="#67d4c4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DS">
+  <rect width="64" height="64" rx="12" fill="#1f4fd1"/>
+  <g transform="translate(8 20.5) scale(.075)">
+    <g fill="none" stroke="#fff" stroke-width="66"><path d="M30 30H110A120 120 0 0 1 110 270H30Z"/><path d="M500 30H380A60 60 0 0 0 380 150H440A60 60 0 0 1 440 270H320"/></g>
+    <circle cx="590" cy="262" r="42" fill="#ffc62e"/>
+  </g>
 </svg>
