@@ -15,21 +15,16 @@ window.DaviApps = (function () {
   function renderRiseUpContent(options = {}) {
     const r = window.DAVI_DATA.riseup;
     const standalone = Boolean(options.standalone);
+    const hasScreens = r.screens.some(s => s.ready);
 
     const screensHtml = r.screens.map(s => `
       <figure class="gallery-card${s.wide ? ' gallery-card--wide' : ''}">
-        <div class="gallery-media" data-screen-src="${esc(s.file)}" data-screen-title="${esc(s.title)}" data-screen-desc="${esc(s.desc)}">
-          ${s.ready
-            ? `<img src="${esc(s.file)}" alt="${esc(s.title)} — ${esc(s.desc)}" loading="lazy" data-lightbox-img>`
-            : `<div class="gallery-placeholder">
-                 <div class="gallery-placeholder-top">
-                   <span>${esc(s.title)}</span>
-                   <span>dados fictícios</span>
-                 </div>
-                 <div class="gallery-wire" aria-hidden="true"><span></span><span></span><span></span></div>
-                 <div class="gallery-placeholder-note">Slot pronto: envie ${esc(s.file)}</div>
-               </div>`}
-        </div>
+        ${s.ready ? `
+        <div class="gallery-media" data-screen-title="${esc(s.title)}" data-screen-desc="${esc(s.desc)}">
+          <button type="button" class="gallery-zoom" aria-label="Ampliar ${esc(s.title)}">
+            <img src="${esc(s.file)}" alt="${esc(s.desc)}" loading="lazy">
+          </button>
+        </div>` : ''}
         <figcaption class="gallery-caption">
           <strong>${esc(s.title)}</strong>
           <p>${esc(s.desc)}</p>
@@ -120,9 +115,9 @@ window.DaviApps = (function () {
         </section>
 
         <section class="case-block">
-          <span class="section-label">05 / Telas da plataforma (dados fictícios)</span>
-          <h2>5 módulos autorizados pela equipe</h2>
-          <div class="case-callout">${esc(r.privacyNote)}</div>
+          <span class="section-label">05 / Módulos da plataforma</span>
+          <h2>${hasScreens ? 'Telas com dados fictícios' : 'O que a plataforma cobre'}</h2>
+          <div class="case-callout">${esc(r.privacyNote)}${hasScreens ? ` ${esc(r.screensNote)}` : ''}</div>
           <div class="gallery-grid">${screensHtml}</div>
         </section>
 
@@ -144,43 +139,14 @@ window.DaviApps = (function () {
     `;
   }
 
-  /* Substitui imagens ainda não enviadas por um wireframe honesto, sem ícone quebrado */
+  /* Liga o zoom das capturas; se um arquivo falhar, fica só a descrição do módulo. */
   function hydrateRiseUpGallery(rootEl) {
     rootEl.querySelectorAll('.gallery-media').forEach(box => {
       const img = box.querySelector('img');
-      if (!img) return;
-
-      const applyFallback = () => {
-        const file = box.dataset.screenSrc || '';
-        const title = box.dataset.screenTitle || 'Captura';
-        box.innerHTML = `
-          <div class="gallery-placeholder">
-            <div class="gallery-placeholder-top">
-              <span>${esc(title)}</span>
-              <span>dados fictícios</span>
-            </div>
-            <div class="gallery-wire" aria-hidden="true">
-              <span></span><span></span><span></span>
-            </div>
-            <div class="gallery-placeholder-note">Slot pronto: adicione ${esc(file)}</div>
-          </div>
-        `;
-      };
-
-      img.addEventListener('error', applyFallback, { once: true });
-      if (img.complete && img.naturalWidth === 0) {
-        applyFallback();
-      } else {
-        img.addEventListener('click', () => {
-          if (window.DaviUI && window.DaviUI.openLightbox) {
-            window.DaviUI.openLightbox(
-              img.currentSrc || img.src,
-              box.dataset.screenTitle,
-              box.dataset.screenDesc
-            );
-          }
-        });
-      }
+      img.addEventListener('error', () => box.remove(), { once: true });
+      box.querySelector('.gallery-zoom').addEventListener('click', () => {
+        window.DaviUI.openLightbox(img.currentSrc || img.src, box.dataset.screenTitle, box.dataset.screenDesc);
+      });
     });
 
     rootEl.querySelectorAll('[data-copy-email]').forEach(btn => {
@@ -582,6 +548,7 @@ window.DaviApps = (function () {
 
       sistema: {
         id: 'sistema',
+        hash: 'sistema',
         icon: 'sistema',
         title: 'Sobre este computador',
         shortTitle: 'Sistema',

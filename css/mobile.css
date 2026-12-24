@@ -1,10 +1,11 @@
-/* Modo "DaviOS Pocket" — Mobile Launcher (< 768px)
+/* Modo "DaviOS Pocket" — Mobile Launcher
+   (< 768px de largura ou celular deitado; mesma condição em js/window-manager.js)
    Feito para quem abre o link no navegador interno do app do LinkedIn:
    - Zero arrastar janelas
    - Apps em tela cheia com botão Voltar
    - Tipografia >= 12px e toque >= 44px */
 
-@media (max-width: 767px) {
+@media (max-width: 767px), (max-height: 480px) {
   .wallpaper-watermark {
     display: none;
   }
@@ -78,7 +79,7 @@
     border-radius: 11px;
   }
 
-  .mobile-welcome h2 {
+  .mobile-welcome h1 {
     margin: 0;
     font-family: var(--font-display);
     font-size: 1.3rem;
@@ -160,6 +161,20 @@
     border-radius: 0;
     z-index: 960 !important;
     animation: mobileSheetIn 0.2s var(--ease-out) both;
+  }
+
+  /* Um aplicativo por vez */
+  .os-window:not(.is-focused) {
+    display: none;
+  }
+
+  .btn,
+  .btn-sm,
+  .theme-swatch,
+  .term-chip,
+  .terminal-input,
+  .skip-link {
+    min-height: 44px;
   }
 
   .window-titlebar {

@@ -194,6 +194,7 @@
 
 .gallery-card {
   display: flex;
+  margin: 0;
   flex-direction: column;
   border: 1px solid var(--window-border);
   border-radius: var(--radius-sm);
@@ -225,49 +226,17 @@
   transform: scale(1.02);
 }
 
-/* Fallback elegante enquanto Davi não envia as 5 imagens reais */
-.gallery-placeholder {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
+.gallery-zoom {
+  display: block;
+  width: 100%;
   height: 100%;
-  padding: 16px;
-  background:
-    radial-gradient(ellipse at 85% 15%, rgba(103, 212, 196, 0.12), transparent 55%),
-    linear-gradient(155deg, #15202b, #0e141c);
+  padding: 0;
+  border: 0;
+  background: none;
 }
 
-.gallery-placeholder-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--dim);
-}
-
-.gallery-wire {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  width: 100%;
-  margin: 8px 0;
-}
-
-.gallery-wire span {
-  height: 36px;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.03);
-}
-
-.gallery-placeholder-note {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--amber);
+.gallery-zoom:focus-visible {
+  outline-offset: -3px;
 }
 
 .gallery-caption {

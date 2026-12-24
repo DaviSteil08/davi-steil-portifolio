@@ -11,11 +11,15 @@ window.WindowManager = (function () {
     onChange: null
   };
 
+  // Telas estreitas e celulares deitados: um aplicativo por vez, em tela cheia.
+  // A mesma condição está em css/mobile.css.
+  const compactQuery = window.matchMedia('(max-width: 767px), (max-height: 480px)');
+
   let layerEl = null;
   let taskbarEl = null;
 
   function isMobile() {
-    return window.matchMedia('(max-width: 767px)').matches;
+    return compactQuery.matches;
   }
 
   function init({ layer, taskbar, onChange }) {
@@ -26,6 +30,7 @@ window.WindowManager = (function () {
     window.addEventListener('resize', () => {
       state.windows.forEach(entry => clampToViewport(entry.el));
     });
+    compactQuery.addEventListener('change', notify);
   }
 
   function clampToViewport(el) {
@@ -68,7 +73,7 @@ window.WindowManager = (function () {
   }
 
   function open(meta, options = {}) {
-    const { updateHash = true, silent = false } = options;
+    const { updateHash = true, moveFocus = true } = options;
 
     if (state.windows.has(meta.id)) {
       const existing = state.windows.get(meta.id);
@@ -77,16 +82,16 @@ window.WindowManager = (function () {
         existing.el.classList.remove('is-minimized');
       }
       focus(meta.id, { updateHash });
-      if (meta.onFocus) meta.onFocus(existing.el);
+      if (moveFocus) focusInside(existing);
       return existing.el;
     }
 
+    const opener = document.activeElement;
     const el = document.createElement('section');
     el.className = 'os-window';
     el.id = `win-${meta.id}`;
     el.dataset.appId = meta.id;
     el.setAttribute('role', 'dialog');
-    el.setAttribute('aria-modal', isMobile() ? 'true' : 'false');
     el.setAttribute('aria-labelledby', `win-title-${meta.id}`);
     el.tabIndex = -1;
 
@@ -117,6 +122,10 @@ window.WindowManager = (function () {
 
     // Foco ao clicar em qualquer ponto da janela
     el.addEventListener('pointerdown', () => focus(meta.id, { updateHash: false }));
+    // Tab para dentro de uma janela coberta também a traz para a frente
+    el.addEventListener('focusin', () => {
+      if (state.focusedId !== meta.id) focus(meta.id, { updateHash: false });
+    });
 
     // Botões minimizar / maximizar / fechar
     el.querySelector('[data-action="min"]').addEventListener('click', e => {
@@ -129,7 +138,7 @@ window.WindowManager = (function () {
     });
     el.querySelector('[data-action="close"]').addEventListener('click', e => {
       e.stopPropagation();
-      close(meta.id);
+      dismiss(meta.id);
     });
 
     // Duplo clique na barra de título maximiza/restaura
@@ -147,6 +156,8 @@ window.WindowManager = (function () {
     state.windows.set(meta.id, {
       el,
       meta,
+      opener,
+      taskButton: createTaskButton(meta),
       minimized: false,
       maximized: Boolean(meta.startMaximized),
       z: ++state.topZ
@@ -157,9 +168,32 @@ window.WindowManager = (function () {
     }
 
     focus(meta.id, { updateHash });
-    if (meta.onOpen) meta.onOpen(el);
-    if (!silent) renderTaskbar();
+    if (moveFocus) focusInside(state.windows.get(meta.id));
     return el;
+  }
+
+  /* Leva o foco do teclado para a janela (ou para o campo que ela preferir). */
+  function focusInside(entry) {
+    entry.el.focus({ preventScroll: true });
+    if (entry.meta.onFocus) entry.meta.onFocus(entry.el);
+  }
+
+  /* Devolve o foco a quem abriu a janela; se não der, à próxima janela ou ao ícone. */
+  function returnFocus({ opener, meta }) {
+    const canFocus = el => el && el !== document.body && el.isConnected && el.checkVisibility() && !el.closest('[inert]');
+    const next = state.windows.get(state.focusedId);
+    const target = [opener, next && next.el, document.querySelector(`[data-app-id="${meta.id}"].desktop-icon`)].find(canFocus);
+    if (target) target.focus({ preventScroll: true });
+  }
+
+  /* A barra, o conteúdo coberto e quem escuta onChange derivam todos deste estado. */
+  function notify() {
+    const compact = isMobile();
+    state.windows.forEach(entry => {
+      entry.el.setAttribute('aria-modal', String(compact));
+    });
+    renderTaskbar();
+    if (state.onChange) state.onChange({ compact, focusedId: state.focusedId });
   }
 
   function enableDrag(el, handle, id) {
@@ -216,20 +250,21 @@ window.WindowManager = (function () {
       history.pushState({ app: id }, '', `#${entry.meta.hash}`);
     }
 
-    renderTaskbar();
-    if (state.onChange) state.onChange();
+    notify();
   }
 
   function minimize(id) {
     const entry = state.windows.get(id);
     if (!entry) return;
+    const hadFocus = entry.el.contains(document.activeElement);
     entry.minimized = true;
     entry.el.classList.add('is-minimized');
     entry.el.classList.remove('is-focused');
     if (state.focusedId === id) {
       focusTopVisible();
     }
-    renderTaskbar();
+    notify();
+    if (hadFocus) entry.taskButton.focus();
   }
 
   function toggleMaximize(id) {
@@ -240,37 +275,49 @@ window.WindowManager = (function () {
     focus(id, { updateHash: false });
   }
 
+  /* Fechar pela interface. No celular, desfaz a entrada que a abertura criou no
+     histórico; o popstate resultante fecha a janela (veja main.js). */
+  function dismiss(id) {
+    if (isMobile() && history.state && history.state.app === id) {
+      history.back();
+    } else {
+      close(id);
+    }
+  }
+
   function close(id) {
     const entry = state.windows.get(id);
     if (!entry) return;
+    const hadFocus = entry.el.contains(document.activeElement);
     entry.el.remove();
+    entry.taskButton.remove();
     state.windows.delete(id);
 
     if (state.focusedId === id) {
       focusTopVisible();
     }
     if (entry.meta.hash && window.location.hash === `#${entry.meta.hash}`) {
-      history.pushState(null, '', window.location.pathname + window.location.search);
+      history.replaceState(null, '', window.location.pathname + window.location.search);
     }
-    renderTaskbar();
+    notify();
+    if (hadFocus) returnFocus(entry);
   }
 
-  function closeActive() {
-    if (!state.focusedId) return false;
-    const entry = state.windows.get(state.focusedId);
-    if (!entry || entry.minimized) return false;
-    close(state.focusedId);
-    return true;
+  function closeExcept(id) {
+    Array.from(state.windows.keys()).reverse().forEach(other => {
+      if (other !== id) close(other);
+    });
   }
 
   function closeAll() {
     Array.from(state.windows.keys()).forEach(id => {
       const entry = state.windows.get(id);
-      if (entry) entry.el.remove();
+      entry.el.remove();
+      entry.taskButton.remove();
     });
     state.windows.clear();
     state.focusedId = null;
-    renderTaskbar();
+    notify();
   }
 
   function focusTopVisible() {
@@ -298,35 +345,38 @@ window.WindowManager = (function () {
     }
   }
 
-  function renderTaskbar() {
-    if (!taskbarEl) return;
-    taskbarEl.innerHTML = '';
+  function createTaskButton(meta) {
     const icons = window.DAVI_DATA.icons;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'task-item';
+    btn.title = meta.title;
+    btn.innerHTML = `${icons[meta.icon] || icons.readme}<span>${meta.shortTitle || meta.title}</span>`;
+    btn.addEventListener('click', () => toggleFromTaskbar(meta.id));
+    return btn;
+  }
 
+  /* Atualiza os botões no lugar: recriá-los tiraria o foco do teclado da barra. */
+  function renderTaskbar() {
     state.windows.forEach((entry, id) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'task-item';
-      if (state.focusedId === id && !entry.minimized) btn.classList.add('is-active');
-      if (entry.minimized) btn.classList.add('is-minimized');
-      btn.title = entry.meta.title;
-      btn.setAttribute('aria-pressed', String(state.focusedId === id && !entry.minimized));
-      btn.innerHTML = `${icons[entry.meta.icon] || icons.readme}<span>${entry.meta.shortTitle || entry.meta.title}</span>`;
-      btn.addEventListener('click', () => toggleFromTaskbar(id));
-      taskbarEl.appendChild(btn);
+      const btn = entry.taskButton;
+      const active = state.focusedId === id && !entry.minimized;
+      btn.classList.toggle('is-active', active);
+      btn.classList.toggle('is-minimized', entry.minimized);
+      btn.setAttribute('aria-pressed', String(active));
+      if (!btn.isConnected) taskbarEl.appendChild(btn);
     });
   }
 
   return {
     init,
     open,
-    close,
-    closeActive,
+    close: dismiss,
+    closeExcept,
     closeAll,
     minimize,
     focus,
     toggleMaximize,
-    isMobile,
-    hasOpen: id => state.windows.has(id)
+    isMobile
   };
 })();

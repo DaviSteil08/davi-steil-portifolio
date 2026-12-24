@@ -39,7 +39,7 @@ Sou estudante de Ciência da Computação na UCB com foco em **Back-end** e busc
 │   └── Curriculo_Davi_Steil.html # Currículo A4/ATS (sem telefone)
 └── assets/
     ├── og-preview.png            # Preview 1200x630 para LinkedIn/Open Graph
-    └── riseup/                   # 5 capturas autorizadas da plataforma web
+    └── riseup/                   # Espaço para 5 capturas autorizadas (ainda não incluídas)
 ```
 
 ## Executar localmente
@@ -49,3 +49,13 @@ python3 -m http.server 8000
 ```
 
 Abra `http://localhost:8000`.
+
+## Testes
+
+```bash
+npm install
+npx playwright install chromium
+npm test
+```
+
+Os testes abrem o site em um Chromium real e conferem janelas, foco do teclado, histórico do celular, tamanho dos controles e a versão sem JavaScript. O registro de cada ciclo está em [`docs/validacao.md`](docs/validacao.md).

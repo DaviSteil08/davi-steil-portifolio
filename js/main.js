@@ -83,6 +83,27 @@
     }
   }
 
+  /* Diálogos modais: o restante da página fica inerte e o foco volta ao fechar. */
+  function createModal(el) {
+    const background = document.querySelectorAll('.os-shell, .case-shell-page, .skip-link');
+    let previous = null;
+    return {
+      open(focusTarget) {
+        previous = document.activeElement;
+        el.hidden = false;
+        background.forEach(node => { node.inert = true; });
+        focusTarget.focus();
+      },
+      close() {
+        if (el.hidden) return false;
+        el.hidden = true;
+        background.forEach(node => { node.inert = false; });
+        if (previous && previous.isConnected) previous.focus({ preventScroll: true });
+        return true;
+      }
+    };
+  }
+
   function setupLightbox() {
     const box = document.getElementById('lightbox');
     if (!box) return { openLightbox: () => {}, closeLightbox: () => false };
@@ -90,20 +111,19 @@
     const titleEl = box.querySelector('[data-lb-title]');
     const descEl = box.querySelector('[data-lb-desc]');
     const closeBtn = box.querySelector('[data-lb-close]');
+    const modal = createModal(box);
 
     function openLightbox(src, title, desc) {
       img.src = src;
       img.alt = title || 'Captura do RiseUp';
       titleEl.textContent = title || '';
       descEl.textContent = desc || '';
-      box.hidden = false;
-      closeBtn.focus();
+      modal.open(closeBtn);
     }
 
     function closeLightbox() {
-      if (box.hidden) return false;
-      box.hidden = true;
-      img.src = '';
+      if (!modal.close()) return false;
+      img.removeAttribute('src');
       return true;
     }
 
@@ -184,6 +204,7 @@
   const cmdInput = document.getElementById('cmdInput');
   const cmdList = document.getElementById('cmdList');
   const rebootOverlay = document.getElementById('rebootOverlay');
+  const cmdModal = createModal(cmdBackdrop);
 
   let registry = {};
 
@@ -199,7 +220,10 @@
       startMenu.hidden = true;
       startBtn.setAttribute('aria-expanded', 'false');
     }
-    if (trayPopover) trayPopover.hidden = true;
+    if (trayPopover) {
+      trayPopover.hidden = true;
+      clockBtn.setAttribute('aria-expanded', 'false');
+    }
   }
 
   /* Paleta Ctrl/Cmd + K */
@@ -253,16 +277,13 @@
 
   function openCmdPalette() {
     closeMenus();
-    cmdBackdrop.hidden = false;
     cmdInput.value = '';
     renderCmdList();
-    cmdInput.focus();
+    cmdModal.open(cmdInput);
   }
 
   function closeCmdPalette() {
-    if (cmdBackdrop.hidden) return false;
-    cmdBackdrop.hidden = true;
-    return true;
+    return cmdModal.close();
   }
 
   cmdInput.addEventListener('input', renderCmdList);
@@ -311,18 +332,20 @@
     setTimeout(() => {
       rebootOverlay.hidden = true;
       window.WindowManager.closeAll();
+      if (!window.WindowManager.isMobile()) openApp('terminal', { updateHash: false });
       openApp('readme', { updateHash: false });
-      if (!window.WindowManager.isMobile()) {
-        openApp('terminal', { updateHash: false });
-        window.WindowManager.focus('readme', { updateHash: false });
-      }
     }, 1350);
   }
 
   /* Monta registry de apps e gerenciador de janelas */
   window.WindowManager.init({
     layer,
-    taskbar: taskbarApps
+    taskbar: taskbarApps,
+    // No celular o aplicativo cobre a tela: o que está atrás sai da navegação por teclado.
+    onChange({ compact, focusedId }) {
+      document.querySelectorAll('.mobile-statusbar, .mobile-welcome, .desktop-icons, .mobile-dock, .skip-link')
+        .forEach(el => { el.inert = compact && focusedId !== null; });
+    }
   });
 
   registry = window.DaviApps.buildRegistry({
@@ -365,6 +388,7 @@
     closeMenus();
     startMenu.hidden = !willOpen;
     startBtn.setAttribute('aria-expanded', String(willOpen));
+    if (willOpen) startMenu.querySelector('button').focus();
   });
 
   startMenu.querySelectorAll('[data-open-app]').forEach(btn => {
@@ -380,6 +404,7 @@
     const willOpen = trayPopover.hidden;
     closeMenus();
     trayPopover.hidden = !willOpen;
+    clockBtn.setAttribute('aria-expanded', String(willOpen));
   });
 
   document.querySelectorAll('[data-theme-btn]').forEach(btn => {
@@ -422,7 +447,9 @@
         clockBtn.focus();
         return;
       }
-      window.WindowManager.closeActive();
+      // Fecha só a janela em que o foco está, e nunca durante a digitação.
+      const win = e.target.closest('.os-window');
+      if (win && !e.target.closest('input, textarea')) window.WindowManager.close(win.dataset.appId);
     }
   });
 
@@ -434,41 +461,26 @@
   });
 
   /* Navegação por hash (#riseup, #projetos, #lista etc.) */
-  const hashMap = {
-    inicio: 'readme',
-    projetos: 'projetos',
-    riseup: 'riseup',
-    sobre: 'sobre',
-    curriculo: 'curriculo',
-    terminal: 'terminal',
-    contato: 'contato',
-    lixeira: 'lixeira',
-    lista: 'recrutador'
-  };
-
-  function openFromHash() {
-    const h = window.location.hash.replace('#', '').toLowerCase();
-    if (h && hashMap[h]) {
-      openApp(hashMap[h], { updateHash: false });
-      return true;
-    }
-    return false;
+  function appFromHash() {
+    const hash = window.location.hash.slice(1).toLowerCase();
+    const meta = Object.values(registry).find(app => app.hash === hash);
+    return meta ? meta.id : null;
   }
 
   window.addEventListener('popstate', () => {
-    openFromHash();
+    const id = appFromHash();
+    // No celular, Voltar sai do aplicativo aberto.
+    if (window.WindowManager.isMobile()) window.WindowManager.closeExcept(id);
+    if (id) openApp(id, { updateHash: false });
   });
 
-  /* Estado inicial: no desktop abre LEIA-ME + Terminal (5s rule + PC vivo!);
-     no mobile fica no launcher limpo com cartão de boas-vindas em destaque. */
-  const openedHash = openFromHash();
+  /* Estado inicial: no desktop abre LEIA-ME + Terminal; no celular fica no launcher.
+     Um link direto abre por último, para ficar à frente. */
+  const linkedApp = appFromHash();
   if (!window.WindowManager.isMobile()) {
-    if (!window.WindowManager.hasOpen('readme')) {
-      openApp('readme', { updateHash: false });
-    }
-    if (!openedHash) {
-      openApp('terminal', { updateHash: false });
-      window.WindowManager.focus('readme', { updateHash: false });
-    }
+    const quietly = { updateHash: false, moveFocus: false };
+    if (!linkedApp) openApp('terminal', quietly);
+    openApp('readme', quietly);
   }
+  if (linkedApp) openApp(linkedApp, { updateHash: false });
 })();

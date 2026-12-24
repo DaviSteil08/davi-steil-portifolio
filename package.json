@@ -1,0 +1,10 @@
+{
+  "name": "davi-steil-portifolio",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}
