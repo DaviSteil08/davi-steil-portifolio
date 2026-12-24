@@ -1,61 +1,45 @@
-import { esc } from '../core/html.js';
+import { esc, externalLink } from '../core/html.js';
 import { profile } from '../data/profile.js';
+import { connectActions } from './actions.js';
 
+/** @type {import('../types').App} */
 export default {
   id: 'curriculo',
   hash: 'curriculo',
   icon: 'curriculo',
+  tone: 'cobalt',
   title: 'Curriculo_Davi_Steil.pdf',
   shortTitle: 'Currículo',
-  desktopIcon: { label: 'Curriculo.pdf', tone: 'tone-accent' },
-  width: 680,
+  description: 'PDF de uma página',
+  keywords: 'cv resume curriculum baixar download',
+  desktopIcon: 'Curriculo.pdf',
+  width: 640,
   height: 540,
-  flush: true,
-  render(container, { copyEmail }) {
+  render(container, system) {
     container.innerHTML = `
-      <div class="explorer-bar">
-        <div class="explorer-path">~/Documentos/<b>Curriculo_Davi_Steil.pdf</b></div>
-        <span>Versão pública (sem telefone)</span>
-      </div>
-      <div class="window-body">
-        <div class="about-stack">
-          <div class="contact-email-card">
-            <div>
-              <strong style="display:block;font-family:var(--font-display);font-size:1.1rem;">Currículo em uma página A4</strong>
-              <span style="font-size:0.84rem;color:var(--muted);">PDF com texto selecionável, pronto para enviar ou imprimir.</span>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <a class="btn btn-primary btn-sm" href="${esc(profile.resumePdfPath)}" target="_blank" rel="noreferrer">Abrir PDF ↗</a>
-              <a class="btn btn-sm" href="${esc(profile.resumePath)}" target="_blank" rel="noreferrer">Versão web ↗</a>
-              <button type="button" class="btn btn-sm" data-copy-email>Copiar e-mail</button>
-            </div>
-          </div>
-
-          <div class="privacy-note">
-            Por privacidade, o número de telefone não aparece na versão pública deste portfólio nem no currículo público online. Contato direto por e-mail ou LinkedIn.
-          </div>
-
-          <div class="timeline-list">
-            <div class="timeline-item">
-              <div class="timeline-item-head"><strong>Objetivo</strong><span>Estágio / Júnior</span></div>
-              <p>Desenvolvimento de Software com foco em Back-end (Python, FastAPI, MySQL e integração com IA).</p>
-            </div>
-            <div class="timeline-item">
-              <div class="timeline-item-head"><strong>Destaque</strong><span>2º / 10</span></div>
-              <p>${esc(profile.award)}.</p>
-            </div>
-            <div class="timeline-item">
-              <div class="timeline-item-head"><strong>Qualidade &amp; testes</strong><span>Pytest</span></div>
-              <p>RiseUp com 8 testes aprovados, checagem de tipos e build limpo em ambiente local.</p>
-            </div>
-            <div class="timeline-item">
-              <div class="timeline-item-head"><strong>Idiomas</strong><span>B2</span></div>
-              <p>${esc(profile.english)}.</p>
-            </div>
+      <div class="stack">
+        <div>
+          <h3 class="lead">Currículo em uma página A4</h3>
+          <p class="text">PDF com texto selecionável, pronto para enviar ou imprimir.</p>
+          <div class="actions">
+            ${externalLink(profile.resumePdfPath, 'Abrir PDF', 'btn btn-primary')}
+            ${externalLink(profile.resumePath, 'Versão web', 'btn')}
+            <button type="button" class="btn" data-copy-email>Copiar e-mail</button>
           </div>
         </div>
+        <section>
+          <h3 class="heading">O que está nele</h3>
+          <ul class="rows">
+            <li><strong>Objetivo</strong><span>Estágio ou vaga júnior, com foco em back-end (Python, FastAPI, MySQL e integração com IA).</span></li>
+            <li><strong>Destaque</strong><span>${esc(profile.award)}.</span></li>
+            <li><strong>Testes</strong><span>RiseUp com 8 testes aprovados, checagem de tipos e build limpo em ambiente local.</span></li>
+            <li><strong>Formação</strong><span>${esc(profile.education)}.</span></li>
+            <li><strong>Idiomas</strong><span>${esc(profile.english)}.</span></li>
+          </ul>
+        </section>
+        <p class="hint">O telefone não aparece na versão pública.</p>
       </div>
     `;
-    container.querySelector('[data-copy-email]').addEventListener('click', copyEmail);
+    connectActions(container, system);
   }
 };

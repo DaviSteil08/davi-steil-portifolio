@@ -1,6 +1,8 @@
 /* Avisos rápidos, cópia do e-mail e confete. */
+import { reducedMotion } from '../core/dom.js';
 import { profile } from '../data/profile.js';
 
+/** @type {(className: string, attributes: Record<string, string>) => Element} */
 function getLayer(className, attributes) {
   let layer = document.querySelector(`.${className}`);
   if (!layer) {
@@ -12,30 +14,30 @@ function getLayer(className, attributes) {
   return layer;
 }
 
+/** @param {string} message */
 export function showToast(message) {
   const toast = document.createElement('div');
   toast.className = 'toast';
   toast.textContent = message;
-  getLayer('toast-container', { 'aria-live': 'polite' }).append(toast);
+  getLayer('toast-container', { role: 'status' }).append(toast);
   setTimeout(() => {
-    toast.style.opacity = '0';
-    toast.style.transition = 'opacity 0.25s';
+    toast.classList.add('is-leaving');
     setTimeout(() => toast.remove(), 260);
   }, 2800);
 }
 
 /* Navegadores internos de aplicativos nem sempre oferecem a API de cópia. */
+/** @param {string} text */
 function legacyCopy(text) {
   const field = document.createElement('textarea');
   field.value = text;
-  field.style.position = 'fixed';
-  field.style.opacity = '0';
+  field.className = 'sr-only';
   const previous = document.activeElement;
   document.body.append(field);
   field.select();
   const copied = document.execCommand('copy');
   field.remove();
-  previous?.focus({ preventScroll: true });
+  if (previous instanceof HTMLElement) previous.focus({ preventScroll: true });
   return copied;
 }
 
@@ -50,14 +52,13 @@ export async function copyEmail() {
 }
 
 export function celebrate() {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (reducedMotion()) return;
   const layer = getLayer('confetti-layer', { 'aria-hidden': 'true' });
-  const colors = ['#67d4c4', '#e6b86e', '#8bb8e8', '#6fd3a3', '#eef2f6'];
   for (let i = 0; i < 42; i += 1) {
     const piece = document.createElement('span');
     piece.className = 'confetti-piece';
+    piece.dataset.tone = ['cobalt', 'ipe', 'terra', 'mata', 'ceu'][i % 5];
     piece.style.left = `${Math.random() * 100}%`;
-    piece.style.background = colors[i % colors.length];
     piece.style.setProperty('--drift', `${(Math.random() - 0.5) * 180}px`);
     piece.style.animationDuration = `${1.4 + Math.random() * 1.4}s`;
     piece.style.animationDelay = `${Math.random() * 0.25}s`;

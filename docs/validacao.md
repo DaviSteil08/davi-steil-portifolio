@@ -1,5 +1,37 @@
 # Registro de validação
 
+## Ciclo 6: revisão profunda (24/12/2026)
+
+### Problemas corrigidos
+
+- A busca não achava "python", "fastapi", "mysql", "vinil" nem "curriculo" sem acento. Agora procura em projetos, tecnologias, cursos e ações.
+- Se um módulo falhasse, a página ficava vazia. Agora aparece o resumo com projetos e contato.
+- Um aplicativo com erro não abria e não avisava. Agora o aviso aparece na janela dele.
+- Com as janelas fechadas, o nome sumia da tela. Agora faz parte da área de trabalho.
+- RetroSound e The Weather App só tinham um cartão. Agora têm estudo de caso e endereço próprio.
+- Competências não tinha aplicativo.
+- As fontes vinham do Google. Agora ficam no site, e a CSP bloqueia arquivos de outros endereços.
+- Um tema salvo inválido voltou a ser trocado pelo padrão (erro criado e corrigido neste ciclo).
+
+### Novidades
+
+- Papel de parede, ícones, temas e tipografia próprios, a partir dos azulejos com o monograma DS.
+- Encaixe de janelas nas bordas, F6 para alternar, Mostrar área de trabalho e fechar com o botão do meio.
+- Tipos conferidos em modo estrito, ESLint e testes de dados. O workflow roda os três.
+
+### Testes
+
+- `npm run check` em uma cópia limpa, com `npm ci`: lint e tipos sem avisos, 133 testes aprovados.
+- Testes novos: contrato dos projetos, resumo estático igual aos dados, tecnologias que não podem ser citadas, busca, encaixe, F6, endereços dos estudos de caso, falhas de módulo e de aplicativo, pedidos a outros sites e enquadramento em nove tamanhos de tela.
+- O contraste foi medido nos cinco temas, agora também sobre o papel de parede.
+- Revisão visual em computador (de 1024 a 1920 px de largura) e em celular, em pé e deitado.
+
+### Limitações
+
+- Só Chromium, com toque e celulares emulados. Faltam Safari, Firefox, aparelhos reais e leitores de tela.
+- A capa do Weather App usa dados de exemplo, porque a API do clima não era acessível durante a captura. A legenda diz isso.
+- O contraste não foi medido ao passar o mouse, na marca do papel de parede, no currículo nem na ampliação de imagens.
+
 ## Ciclo 5: currículo e publicação segura (24/12/2026)
 
 ### Feito

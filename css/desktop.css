@@ -1,5 +1,5 @@
-/* Área de trabalho, ícones, barra de tarefas, Menu Iniciar,
-   paleta de comandos Ctrl+K, toasts e confete. */
+/* Área de trabalho: papel de parede, identidade, ícones, barra de tarefas,
+   menus, busca e avisos. */
 
 body.os-mode {
   overflow: hidden;
@@ -7,179 +7,51 @@ body.os-mode {
 
 .os-shell {
   position: relative;
+  display: flex;
+  flex-direction: column;
   width: 100%;
   height: 100dvh;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
 }
 
-/* Papel de parede sutil com profundidade atmosférica (sem grid/mesh genérico) */
+/* ---- Papel de parede (js/shell/wallpaper.js) ---- */
+
 .wallpaper {
   position: fixed;
   inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 70% 55% at 78% 18%, var(--desktop-glow-1), transparent 62%),
-    radial-gradient(ellipse 55% 45% at 14% 82%, var(--desktop-glow-2), transparent 60%),
-    linear-gradient(160deg, rgb(var(--tint) / 0.025) 0%, transparent 45%),
-    var(--desktop-bg);
-}
-
-.wallpaper::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  opacity: var(--desktop-grain-opacity);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
   pointer-events: none;
 }
 
-.wallpaper-watermark {
-  position: fixed;
-  right: 28px;
-  bottom: calc(var(--taskbar-h) + 20px);
-  z-index: 0;
-  text-align: right;
-  pointer-events: none;
-  user-select: none;
-  opacity: 0.42;
+.wallpaper svg {
+  width: 100%;
+  height: 100%;
 }
 
-.wallpaper-watermark strong {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  color: var(--ink-secondary);
-}
+.tile-1 { fill: var(--tile-1); }
+.tile-2 { fill: var(--tile-2); }
+.tile-3 { fill: var(--tile-3); }
+.tile-base { fill: var(--mark-base); }
+.tiles--mark .tile-1 { fill: var(--mark-1); }
+.tiles--mark .tile-2 { fill: var(--mark-2); }
+.tiles--mark .tile-3 { fill: var(--mark-3); }
+.tile-dot { fill: var(--mark-dot); }
 
-.wallpaper-watermark span {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--dim);
-}
-
-/* Barra superior discreta apenas no mobile */
-.mobile-statusbar {
+/* No estudo de caso, a marca não disputa atenção com o texto */
+.case-shell-page .tiles--mark,
+.case-shell-page .tile-dot {
   display: none;
 }
 
-/* Área útil acima da barra de tarefas */
+/* ---- Área útil ---- */
+
 .desktop {
   position: relative;
-  z-index: var(--z-desktop);
   flex: 1 1 auto;
   min-height: 0;
-  padding: 20px 20px 14px;
+  padding: 20px;
   overflow: hidden;
 }
 
-/* Grade de ícones na área de trabalho */
-.desktop-icons {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  grid-auto-flow: column;
-  grid-template-rows: repeat(auto-fill, 92px);
-  grid-auto-columns: 94px;
-  gap: 8px 6px;
-  width: fit-content;
-  max-height: calc(100% - 12px);
-  align-content: start;
-}
-
-.desktop-icon {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 6px;
-  width: 92px;
-  padding: 8px 6px;
-  border: 1px solid transparent;
-  border-radius: var(--radius-sm);
-  background: transparent;
-  color: var(--ink);
-  cursor: pointer;
-  text-align: center;
-  user-select: none;
-  transition: background 0.16s var(--ease-out), border-color 0.16s var(--ease-out), transform 0.16s var(--ease-out);
-}
-
-.desktop-icon:hover {
-  background: rgb(var(--tint) / 0.06);
-  border-color: rgb(var(--tint) / 0.1);
-}
-
-.desktop-icon:active {
-  transform: scale(0.96);
-}
-
-.desktop-icon.is-selected {
-  background: var(--accent-soft);
-  border-color: color-mix(in srgb, var(--accent) 36%, transparent);
-}
-
-.desktop-icon-glyph {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 11px;
-  background: linear-gradient(155deg, rgb(var(--tint) / 0.09), rgb(var(--tint) / 0.025));
-  border: 1px solid rgb(var(--tint) / 0.12);
-  box-shadow: 0 6px 16px rgb(var(--shadow) / 0.28);
-  transition: transform 0.18s var(--ease-out);
-}
-
-.desktop-icon:hover .desktop-icon-glyph {
-  transform: translateY(-2px);
-}
-
-.desktop-icon-glyph svg {
-  width: 22px;
-  height: 22px;
-}
-
-.desktop-icon-glyph.tone-accent {
-  background: linear-gradient(155deg, color-mix(in srgb, var(--accent) 22%, transparent), color-mix(in srgb, var(--accent) 6%, transparent));
-  border-color: color-mix(in srgb, var(--accent) 32%, transparent);
-  color: var(--accent);
-}
-
-.desktop-icon-glyph.tone-amber {
-  background: linear-gradient(155deg, color-mix(in srgb, var(--amber) 22%, transparent), color-mix(in srgb, var(--amber) 6%, transparent));
-  border-color: color-mix(in srgb, var(--amber) 30%, transparent);
-  color: var(--amber);
-}
-
-.desktop-icon-glyph.tone-info {
-  background: linear-gradient(155deg, color-mix(in srgb, var(--info) 22%, transparent), color-mix(in srgb, var(--info) 6%, transparent));
-  border-color: color-mix(in srgb, var(--info) 30%, transparent);
-  color: var(--info);
-}
-
-.desktop-icon-glyph.tone-ok {
-  background: linear-gradient(155deg, color-mix(in srgb, var(--ok) 20%, transparent), color-mix(in srgb, var(--ok) 5%, transparent));
-  border-color: color-mix(in srgb, var(--ok) 30%, transparent);
-  color: var(--ok);
-}
-
-.desktop-icon-label {
-  font-size: 0.75rem;
-  font-weight: 500;
-  line-height: 1.25;
-  color: var(--ink);
-  text-shadow: var(--label-shadow);
-  max-width: 100%;
-  word-break: break-word;
-}
-
-/* Camada das janelas abertas */
 .window-layer {
   position: absolute;
   inset: 0;
@@ -191,249 +63,428 @@ body.os-mode {
   pointer-events: auto;
 }
 
-/* Hero mobile oculto no desktop */
-.mobile-welcome {
+/* ---- Identidade: fica atrás das janelas e nunca sai da área de trabalho ---- */
+
+.identity {
+  position: absolute;
+  right: 40px;
+  bottom: 36px;
+  width: min(430px, 40vw);
+}
+
+.identity h1 {
+  font-size: clamp(2.6rem, 4.6vw, 4.2rem);
+  font-weight: 800;
+  font-stretch: 118%;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+
+.identity-role {
+  margin-top: 10px;
+  font-size: 1.12rem;
+  font-weight: 600;
+}
+
+.identity-goal {
+  margin-top: 6px;
+  color: var(--ink-secondary);
+}
+
+.identity-goal strong {
+  color: var(--ink);
+}
+
+.identity-award {
   display: none;
 }
 
-/* Barra de tarefas fixa */
+.identity .actions {
+  margin-top: 18px;
+}
+
+/* Com pouca altura, a identidade fica mais baixa e não encosta na marca */
+@media (max-height: 680px) {
+  .identity {
+    bottom: 22px;
+  }
+
+  .identity h1 {
+    font-size: 2.5rem;
+  }
+
+  .identity-goal {
+    font-size: 0.92rem;
+  }
+
+  .identity .actions {
+    margin-top: 12px;
+  }
+}
+
+/* Tela larga e muito baixa: não há altura para as duas */
+@media (min-aspect-ratio: 23 / 10) {
+  .tiles--mark,
+  .tile-dot {
+    display: none;
+  }
+}
+
+/* ---- Ícones ---- */
+
+.app-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1em;
+  height: 1em;
+  border-radius: 24%;
+  background: var(--grafite);
+  color: #fff;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* O quarto de círculo dos azulejos, em cada ícone */
+.app-icon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 100% 0 0 0;
+  background: rgb(255 255 255 / 0.17);
+}
+
+.app-icon svg {
+  position: relative;
+  width: 56%;
+  height: 56%;
+}
+
+[data-tone="cobalt"] { background: var(--cobalt); }
+[data-tone="ipe"] { background: var(--ipe); color: #2a1d00; }
+[data-tone="ipe"]::before { background: rgb(255 255 255 / 0.4); }
+[data-tone="terra"] { background: var(--terra); }
+[data-tone="mata"] { background: var(--mata); }
+[data-tone="ceu"] { background: var(--ceu); }
+[data-tone="grafite"] { background: var(--grafite); }
+
+.desktop-icons {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(auto-fill, 96px);
+  grid-auto-columns: 96px;
+  gap: 4px;
+  width: fit-content;
+  height: 100%;
+  align-content: start;
+}
+
+.desktop-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 4px;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.15s;
+}
+
+.desktop-icon .app-icon {
+  font-size: 48px;
+  box-shadow: 0 6px 16px rgb(var(--shadow) / 0.35);
+  transition: transform 0.22s var(--ease-out);
+}
+
+.desktop-icon:hover {
+  background: rgb(var(--tint) / 0.08);
+}
+
+.desktop-icon:hover .app-icon {
+  transform: translateY(-3px);
+}
+
+.desktop-icon:active .app-icon {
+  transform: scale(0.94);
+}
+
+.desktop-icon-label {
+  max-width: 100%;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+/* Notebook com pouca altura útil: os dez ícones em duas colunas */
+@media (max-height: 680px) and (min-width: 768px) {
+  .desktop-icons {
+    grid-template-rows: repeat(auto-fill, 86px);
+  }
+
+  .desktop-icon {
+    gap: 5px;
+    padding: 6px 4px;
+  }
+
+  .desktop-icon .app-icon {
+    font-size: 42px;
+  }
+}
+
+/* ---- Barra de tarefas ---- */
+
 .taskbar {
   position: relative;
   z-index: var(--z-taskbar);
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 10px;
-  height: var(--taskbar-h);
-  padding: 0 10px;
-  background: var(--taskbar-bg);
-  border-top: 1px solid var(--taskbar-border);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   flex: 0 0 var(--taskbar-h);
-}
-
-.taskbar-left,
-.taskbar-center,
-.taskbar-right {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 0;
-}
-
-.taskbar-left {
-  flex: 1 1 auto;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.taskbar-left::-webkit-scrollbar {
-  display: none;
+  padding: 0 0 0 10px;
+  background: var(--taskbar-bg);
+  border-top: 1px solid var(--window-border);
 }
 
 .start-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  height: 34px;
-  padding: 0 12px;
-  border: 1px solid var(--window-border);
-  border-radius: var(--radius-xs);
-  background: var(--window-surface);
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.9rem;
-  letter-spacing: -0.04em;
+  display: grid;
+  place-items: center;
+  height: 38px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--cobalt);
+  color: #fff;
+  font-size: 17px;
   cursor: pointer;
-  white-space: nowrap;
-  flex-shrink: 0;
-  transition: background 0.16s, border-color 0.16s;
+  transition: background 0.15s;
+}
+
+.start-button .ds-dot {
+  fill: var(--ipe);
 }
 
 .start-button:hover,
 .start-button[aria-expanded="true"] {
-  background: var(--window-surface-hover);
+  background: #2d62ec;
+}
+
+.taskbar-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 38px;
+  padding: 0 8px 0 12px;
+  border: 1px solid var(--window-border);
+  border-radius: var(--radius);
+  background: var(--window-surface);
+  color: var(--muted);
+  font-size: 0.86rem;
+  white-space: nowrap;
+  cursor: text;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.taskbar-search:hover {
   border-color: var(--window-border-active);
+  color: var(--ink);
 }
 
-.start-button .brand-dot {
-  color: var(--accent);
+.taskbar-search svg {
+  width: 17px;
+  height: 17px;
 }
 
-.start-button .start-tag {
+kbd {
+  padding: 2px 6px;
+  border: 1px solid var(--window-border);
+  border-radius: 5px;
+  background: var(--window-titlebar);
+  color: var(--muted);
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--muted);
-  letter-spacing: 0;
-}
-
-.taskbar-divider {
-  width: 1px;
-  height: 20px;
-  background: var(--window-border);
-  margin: 0 2px;
-  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .taskbar-apps {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
+  flex: 1 1 auto;
   min-width: 0;
+  height: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
 .task-item {
   position: relative;
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 7px;
-  height: 34px;
-  max-width: 170px;
-  padding: 0 11px;
-  border: 1px solid transparent;
-  border-radius: var(--radius-xs);
+  gap: 8px;
+  height: 42px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--radius);
   background: transparent;
   color: var(--ink-secondary);
-  font-size: 0.8rem;
+  font-size: 0.84rem;
   font-weight: 500;
-  cursor: pointer;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+
+.task-item .app-icon {
+  font-size: 27px;
+  transition: transform 0.2s var(--ease-out);
 }
 
 .task-item:hover {
-  background: rgb(var(--tint) / 0.06);
-  color: var(--ink);
+  background: rgb(var(--tint) / 0.08);
+}
+
+.task-item:hover .app-icon {
+  transform: translateY(-2px);
+}
+
+.task-item:active .app-icon {
+  transform: scale(0.92);
+}
+
+/* Só o aplicativo em uso mostra o nome */
+.task-item span:not(.app-icon) {
+  display: none;
 }
 
 .task-item.is-active {
-  background: var(--window-surface);
-  border-color: var(--window-border-active);
+  padding-right: 12px;
+  background: var(--window-surface-hover);
   color: var(--ink);
 }
 
-/* Traço curto: aberto. Traço inteiro: em uso. */
+.task-item.is-active span:not(.app-icon) {
+  display: inline;
+}
+
+/* Ponto: aberto. Traço: em uso. */
 .task-item.is-open::after {
   content: "";
   position: absolute;
-  left: calc(50% - 6px);
-  right: calc(50% - 6px);
-  bottom: 2px;
-  height: 2px;
-  border-radius: 2px;
+  bottom: -4px;
+  left: 50%;
+  width: 6px;
+  height: 3px;
+  border-radius: 3px;
   background: var(--muted);
+  translate: -50%;
+  transition: width 0.2s var(--ease-out), background 0.2s;
 }
 
 .task-item.is-active::after {
-  left: 10px;
-  right: 10px;
+  width: 28px;
   background: var(--accent);
 }
 
-/* Com pouco espaço, só o aplicativo em uso mostra o nome */
-@media (max-width: 1100px) {
-  .task-item:not(.is-active) span {
-    display: none;
-  }
-}
-
-.task-item.is-minimized {
-  color: var(--muted);
-}
-
-.task-item svg {
-  width: 15px;
-  height: 15px;
-  flex-shrink: 0;
-}
-
-/* Bandeja do sistema */
 .taskbar-right {
-  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 100%;
 }
 
 .tray-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 34px;
-  padding: 0 10px;
-  border: 1px solid transparent;
-  border-radius: var(--radius-xs);
+  height: 38px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius);
   background: transparent;
   color: var(--ink-secondary);
-  font-size: 0.78rem;
-  font-weight: 500;
-  cursor: pointer;
-  white-space: nowrap;
+  font-size: 0.86rem;
+  font-weight: 600;
   text-decoration: none;
-  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  white-space: nowrap;
+  cursor: pointer;
 }
 
-.tray-btn:hover {
-  background: rgb(var(--tint) / 0.07);
+.tray-btn:hover,
+button.tray-clock:hover {
+  background: rgb(var(--tint) / 0.08);
   color: var(--ink);
-}
-
-.tray-btn--mode {
-  border-color: var(--window-border);
-  background: rgb(var(--tint) / 0.03);
-  color: var(--ink);
-}
-
-.tray-btn--mode:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.tray-btn kbd {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  padding: 1px 5px;
-  border-radius: 4px;
-  border: 1px solid var(--window-border);
-  background: var(--window-titlebar);
-  color: var(--muted);
 }
 
 .tray-clock {
-  display: inline-flex;
+  display: flex;
   flex-direction: column;
   align-items: flex-end;
   justify-content: center;
-  height: 36px;
-  padding: 0 9px;
-  border: 1px solid transparent;
-  border-radius: var(--radius-xs);
+  height: 42px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius);
   background: transparent;
-  cursor: pointer;
-  line-height: 1.15;
-}
-
-.tray-clock:hover {
-  background: rgb(var(--tint) / 0.07);
-}
-
-.tray-clock strong {
-  font-family: var(--font-mono);
   font-size: 0.78rem;
-  font-weight: 500;
-  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+
+button.tray-clock {
+  cursor: pointer;
 }
 
 .tray-clock span {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--dim);
+  color: var(--muted);
+}
+
+.show-desktop {
+  width: 14px;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--window-border);
+  background: transparent;
+  cursor: pointer;
+}
+
+.show-desktop:hover {
+  background: rgb(var(--tint) / 0.16);
+}
+
+.show-desktop:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (max-width: 1240px) {
+  .taskbar-search span {
+    display: none;
+  }
+}
+
+@media (max-width: 940px) {
+  .taskbar .tray-btn[data-quick-open],
+  .taskbar-search kbd {
+    display: none;
+  }
+
+  .taskbar-search {
+    padding: 0 11px;
+  }
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
 }
 
 .status-dot {
-  display: inline-block;
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -441,205 +492,181 @@ body.os-mode {
   flex-shrink: 0;
 }
 
-/* Menu Iniciar */
-.start-menu {
+/* ---- Menu DS e painel do relógio ---- */
+
+.start-menu,
+.tray-popover {
   position: fixed;
-  left: 10px;
-  bottom: calc(var(--taskbar-h) + 8px);
+  bottom: calc(var(--taskbar-h) + 10px);
   z-index: var(--z-menu);
-  width: min(330px, calc(100vw - 20px));
   border: 1px solid var(--window-border-active);
   border-radius: var(--radius-window);
-  background: var(--panel-bg);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: var(--window-bg);
   box-shadow: var(--shadow-window-active);
-  overflow: hidden;
-  transform-origin: bottom left;
-  animation: popUp 0.18s var(--ease-out) both;
+  animation: popUp 0.2s var(--ease-out) both;
 }
 
-.start-menu[hidden] {
-  display: none;
+.start-menu {
+  left: 10px;
+  display: flex;
+  flex-direction: column;
+  width: min(560px, calc(100vw - 20px));
+  max-height: calc(100dvh - var(--taskbar-h) - 24px);
+  overflow: hidden;
 }
 
 .start-menu-head {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 16px;
-  border-bottom: 1px solid var(--window-border);
-  background: rgb(var(--tint) / 0.02);
+  gap: 16px;
+  padding: 18px 20px;
+  background: var(--cobalt);
+  color: #fff;
+  font-size: 30px;
 }
 
-.start-avatar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  background: var(--accent-soft);
-  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.05rem;
-  letter-spacing: -0.04em;
-  white-space: nowrap;
-  flex-shrink: 0;
+.start-menu-head .ds-dot {
+  fill: var(--ipe);
 }
 
-.start-avatar span {
-  color: var(--accent);
+.start-menu-head div {
+  font-size: 1rem;
 }
 
 .start-menu-head strong {
   display: block;
-  font-family: var(--font-display);
-  font-size: 0.95rem;
+  font-size: 1.05rem;
+  line-height: 1.3;
 }
 
 .start-menu-head small {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.78rem;
-  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.start-menu-head .status-dot {
+  background: #8df0bf;
 }
 
 .start-menu-list {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2px;
-  padding: 8px;
+  padding: 10px;
+  overflow-y: auto;
 }
 
 .start-menu-item {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  width: 100%;
-  padding: 10px 12px;
+  gap: 12px;
+  padding: 9px 10px;
   border: 0;
-  border-radius: var(--radius-xs);
+  border-radius: var(--radius);
   background: transparent;
-  color: var(--ink);
-  font-size: 0.88rem;
   text-align: left;
   cursor: pointer;
-  text-decoration: none;
-  transition: background 0.14s;
 }
 
-.start-menu-item:hover {
+.start-menu-item:hover,
+.start-menu-item:focus-visible {
   background: var(--window-surface-hover);
 }
 
-.start-menu-item > span {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
+.start-menu-item .app-icon {
+  font-size: 34px;
+}
+
+.start-menu-item strong {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.3;
 }
 
 .start-menu-item small {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--dim);
+  display: block;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.3;
 }
 
 .start-menu-footer {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 10px 12px;
+  padding: 8px 12px;
   border-top: 1px solid var(--window-border);
   background: var(--window-titlebar);
 }
 
-.start-menu-footer button {
-  padding: 7px 10px;
-  border: 1px solid var(--window-border);
-  border-radius: var(--radius-xs);
-  background: var(--window-surface);
-  color: var(--ink-secondary);
-  font-size: 0.78rem;
-  cursor: pointer;
-}
-
-.start-menu-footer button:hover {
-  border-color: var(--window-border-active);
-  color: var(--ink);
-}
-
-/* Popover do relógio / status */
 .tray-popover {
-  position: fixed;
   right: 10px;
-  bottom: calc(var(--taskbar-h) + 8px);
-  z-index: var(--z-menu);
-  width: min(290px, calc(100vw - 20px));
-  padding: 16px;
-  border: 1px solid var(--window-border-active);
-  border-radius: var(--radius-window);
-  background: var(--panel-bg);
-  backdrop-filter: blur(18px);
-  box-shadow: var(--shadow-window-active);
-  animation: popUp 0.16s var(--ease-out) both;
+  display: grid;
+  gap: 12px;
+  width: min(330px, calc(100vw - 20px));
+  padding: 18px;
 }
 
-.tray-popover[hidden] {
-  display: none;
+.tray-popover h2 {
+  font-size: 1.25rem;
+  font-stretch: 112%;
+  line-height: 1.1;
 }
 
-.tray-popover h3 {
-  margin: 0 0 6px;
-  font-family: var(--font-display);
-  font-size: 0.95rem;
-}
-
-.tray-popover p {
-  margin: 0 0 12px;
-  font-size: 0.85rem;
+.tray-popover .status {
   color: var(--ink-secondary);
+  font-size: 0.88rem;
+}
+
+.tray-popover .heading {
+  margin-bottom: -4px;
 }
 
 .theme-swatches {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 6px;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px;
 }
 
 .theme-swatch {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
+  gap: 10px;
+  min-height: 44px;
+  padding: 5px 10px 5px 5px;
   border: 1px solid var(--window-border);
-  border-radius: var(--radius-xs);
+  border-radius: var(--radius);
   background: var(--window-surface);
   color: var(--ink-secondary);
-  font-size: 0.78rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-align: left;
   cursor: pointer;
 }
 
-.theme-swatch:hover,
-.theme-swatch.is-active {
+.theme-swatch:hover {
+  border-color: var(--window-border-active);
+}
+
+.theme-swatch[aria-pressed="true"] {
   border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
   color: var(--ink);
 }
 
-.theme-swatch i {
-  border: 1px solid rgb(var(--tint) / 0.45);
-  display: inline-block;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
+/* Miniatura com as cores do próprio tema */
+.theme-preview {
+  width: 34px;
+  height: 34px;
+  border-radius: 5px;
+  background:
+    radial-gradient(circle at 100% 100%, var(--mark-dot) 0 28%, transparent 29%),
+    radial-gradient(circle at 0 0, var(--mark-1) 0 66%, transparent 67%),
+    var(--desktop-bg);
   flex-shrink: 0;
 }
 
-/* Paleta de Comandos (Ctrl/Cmd + K) */
+/* ---- Busca ---- */
+
 .cmd-backdrop {
   position: fixed;
   inset: 0;
@@ -647,138 +674,172 @@ body.os-mode {
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding: 12vh 16px 24px;
-  background: rgba(5, 8, 12, 0.62);
-  backdrop-filter: blur(4px);
-}
-
-.cmd-backdrop[hidden] {
-  display: none;
+  padding: min(12vh, 96px) 16px 16px;
+  background: rgb(4 8 20 / 0.62);
 }
 
 .cmd-dialog {
-  width: min(540px, 100%);
+  display: flex;
+  flex-direction: column;
+  width: min(620px, 100%);
+  max-height: min(620px, 100%);
   border: 1px solid var(--window-border-active);
   border-radius: var(--radius-window);
   background: var(--window-bg);
   box-shadow: var(--shadow-window-active);
   overflow: hidden;
-  animation: popUp 0.16s var(--ease-out) both;
+  animation: popUp 0.18s var(--ease-out) both;
 }
 
 .cmd-input-wrap {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 14px 16px;
+  gap: 12px;
+  padding: 0 16px;
   border-bottom: 1px solid var(--window-border);
 }
 
-.cmd-input-wrap span {
-  font-family: var(--font-mono);
-  color: var(--accent);
-  font-size: 0.9rem;
+.cmd-input-wrap:focus-within {
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.cmd-input-wrap svg {
+  width: 20px;
+  height: 20px;
+  color: var(--muted);
+  flex-shrink: 0;
 }
 
 .cmd-input {
   flex: 1 1 auto;
+  min-width: 0;
+  height: 56px;
   border: 0;
   background: transparent;
-  color: var(--ink);
-  font-size: 0.95rem;
+  font-size: 1.08rem;
   outline: none;
 }
 
 .cmd-list {
-  max-height: 320px;
-  overflow-y: auto;
   padding: 6px;
+  overflow-y: auto;
+}
+
+.cmd-group {
+  padding: 10px 10px 4px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
 }
 
 .cmd-item {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  width: 100%;
-  padding: 10px 12px;
-  border: 0;
-  border-radius: var(--radius-xs);
-  background: transparent;
-  color: var(--ink);
-  font-size: 0.88rem;
-  text-align: left;
+  gap: 12px;
+  min-height: 48px;
+  padding: 7px 10px;
+  border-radius: var(--radius);
   cursor: pointer;
 }
 
-.cmd-item:hover,
-.cmd-item.is-active {
+.cmd-item:hover {
+  background: var(--window-surface);
+}
+
+.cmd-item[aria-selected="true"] {
   background: var(--window-surface-hover);
+  box-shadow: inset 3px 0 0 var(--accent);
 }
 
-.cmd-item small {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+.cmd-item .app-icon {
+  font-size: 32px;
+}
+
+.cmd-text {
+  min-width: 0;
+}
+
+.cmd-text strong,
+.cmd-text small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cmd-text strong {
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.cmd-text small {
   color: var(--muted);
+  font-size: 0.8rem;
 }
 
-.cmd-empty {
-  padding: 18px;
-  text-align: center;
+.cmd-status {
+  padding: 8px 16px;
+  border-top: 1px solid var(--window-border);
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 0.8rem;
 }
 
-/* Boot opcional (somente quando usuário clica "Reiniciar") */
+.cmd-status.is-empty {
+  padding: 26px 20px;
+  border-top: 0;
+  color: var(--ink-secondary);
+  font-size: 0.95rem;
+}
+
+/* ---- Reinício, avisos e confete ---- */
+
 .reboot-overlay {
   position: fixed;
   inset: 0;
   z-index: 1500;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
   padding: max(24px, 8vw);
-  background: var(--desktop-bg);
-  color: var(--accent);
-  font-family: var(--font-mono);
-  font-size: 0.88rem;
+  background: var(--cobalt);
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 600;
 }
 
-.reboot-overlay[hidden] {
-  display: none;
-}
-
-.reboot-overlay p {
-  margin: 0;
-}
-
-/* Toast de feedback */
 .toast-container {
   position: fixed;
-  top: 16px;
-  right: 16px;
+  top: 18px;
+  left: 50%;
   z-index: var(--z-toast);
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  justify-items: center;
   gap: 8px;
+  width: max-content;
+  max-width: calc(100vw - 28px);
+  translate: -50%;
   pointer-events: none;
 }
 
 .toast {
-  padding: 11px 15px;
-  border: 1px solid var(--window-border-active);
-  border-left: 3px solid var(--accent);
-  border-radius: var(--radius-sm);
-  background: var(--panel-bg);
-  color: var(--ink);
-  font-size: 0.85rem;
+  padding: 12px 18px;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--window-bg);
+  font-size: 0.9rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
   box-shadow: var(--shadow-window);
-  animation: slideIn 0.2s var(--ease-out) both;
+  animation: dropIn 0.24s var(--ease-out) both;
+  transition: opacity 0.25s;
 }
 
-/* Camada de confete discreto (easter egg sudo contratar) */
+.toast.is-leaving {
+  opacity: 0;
+}
+
 .confetti-layer {
   position: fixed;
   inset: 0;
@@ -789,83 +850,68 @@ body.os-mode {
 
 .confetti-piece {
   position: absolute;
-  top: -12px;
-  width: 8px;
-  height: 12px;
-  border-radius: 2px;
+  top: -16px;
+  width: 14px;
+  height: 14px;
+  border-radius: 100% 0 0 0;
   animation: confettiFall linear forwards;
 }
 
-/* Dock mobile oculto no desktop */
-.mobile-dock {
-  display: none;
-}
+/* ---- Ampliação das capturas ---- */
 
-/* Lightbox de capturas */
 .lightbox {
   position: fixed;
   inset: 0;
   z-index: 1300;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
+  display: grid;
+  place-items: center;
   padding: 20px;
-  background: color-mix(in srgb, var(--desktop-bg) 94%, transparent);
-  backdrop-filter: blur(8px);
-}
-
-.lightbox[hidden] {
-  display: none;
+  background: rgb(4 8 20 / 0.88);
 }
 
 .lightbox-inner {
+  display: grid;
+  gap: 12px;
   max-width: min(1080px, 100%);
-  max-height: calc(100dvh - 110px);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  align-items: center;
+  padding: 12px;
+  border-radius: var(--radius-window);
+  background: var(--window-bg);
 }
 
 .lightbox img {
-  max-width: 100%;
   max-height: calc(100dvh - 165px);
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--window-border-active);
-  box-shadow: var(--shadow-window-active);
+  border-radius: var(--radius);
 }
 
 .lightbox-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 100%;
   gap: 14px;
-  color: var(--ink-secondary);
-  font-size: 0.88rem;
+}
+
+.lightbox-bar p {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* Só no celular (css/mobile.css) */
+.mobile-statusbar,
+.mobile-dock {
+  display: none;
 }
 
 @keyframes popUp {
   from {
     opacity: 0;
-    transform: translateY(8px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(10px) scale(0.98);
   }
 }
 
-@keyframes slideIn {
+@keyframes dropIn {
   from {
     opacity: 0;
-    transform: translateX(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
+    transform: translateY(-12px);
   }
 }
 

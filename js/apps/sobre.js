@@ -1,75 +1,79 @@
 import { esc } from '../core/html.js';
-import { profile, skills, experiences, courses } from '../data/profile.js';
+import { monogram } from '../data/icons.js';
+import { courses, experiences, profile } from '../data/profile.js';
+import { connectActions } from './actions.js';
 
+/** @type {import('../types').App} */
 export default {
   id: 'sobre',
   hash: 'sobre',
   icon: 'sobre',
-  title: 'Sobre_Mim.md — Competências',
+  tone: 'terra',
+  title: 'Sobre mim',
   shortTitle: 'Sobre',
-  desktopIcon: { label: 'Sobre & Stack', tone: 'tone-info' },
+  description: 'Formação, experiências e cursos',
+  keywords: 'quem sou bio ucb faculdade universidade residencia access monitoria ingles',
+  desktopIcon: 'Sobre mim',
   pinned: true,
-  width: 680,
-  height: 540,
-  render(container) {
+  width: 760,
+  height: 560,
+  render(container, system) {
     container.innerHTML = `
-      <div class="about-stack">
-        <div>
-          <span class="section-label">Quem sou</span>
-          <h2>Gosto de entender como as coisas funcionam por trás da tela.</h2>
-          <p style="margin-top:8px;">
-            Sou ${esc(profile.fullName)}, estudante de Ciência da Computação em Brasília. Meu foco principal é <strong>back-end</strong> — APIs, banco de dados, integração com IA e segurança — mas também construo interfaces limpas para entregar o projeto completo.
-          </p>
-        </div>
+      <div class="about">
+        <aside class="badge">
+          <div class="badge-mark">${monogram}</div>
+          <h3>${esc(profile.fullName)}</h3>
+          <p>${esc(profile.role)}</p>
+          <dl>
+            <div><dt>Curso</dt><dd>Ciência da Computação, UCB</dd></div>
+            <div><dt>Cidade</dt><dd>${esc(profile.location)}</dd></div>
+            <div><dt>Idioma</dt><dd>${esc(profile.english)}</dd></div>
+            <div><dt>Busco</dt><dd>Estágio ou vaga júnior</dd></div>
+          </dl>
+        </aside>
 
-        <div>
-          <span class="section-label">Competências técnicas</span>
-          <div class="skills-columns">
-            ${skills.map(s => `
-              <div class="skill-group">
-                <h3>${esc(s.group)}</h3>
-                <div class="tag-row">${s.items.map(i => `<span class="tag">${esc(i)}</span>`).join('')}</div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-
-        <div>
-          <span class="section-label">Experiências &amp; formação</span>
-          <div class="timeline-list">
-            <div class="timeline-item">
-              <div class="timeline-item-head">
-                <strong>${esc(profile.education)}</strong>
-                <span>Em andamento</span>
-              </div>
-              <p>Base em lógica de programação (C), estruturação de software, projetos em equipe e inclusão digital.</p>
+        <div class="stack">
+          <section>
+            <h3 class="lead">Gosto de entender como as coisas funcionam por trás da tela.</h3>
+            <p class="text">
+              Meu foco é <strong>back-end</strong>: APIs, banco de dados, integração com IA e segurança.
+              Também construo interfaces, para entregar o projeto completo.
+            </p>
+            <div class="actions">
+              <button type="button" class="btn btn-sm" data-open="competencias">Ver competências</button>
+              <button type="button" class="btn btn-sm" data-open="curriculo">Currículo</button>
             </div>
-            ${experiences.map(exp => `
-              <div class="timeline-item">
-                <div class="timeline-item-head">
-                  <strong>${esc(exp.title)}</strong>
-                  <span>${esc(exp.period)}</span>
-                </div>
-                <p>${esc(exp.desc)}</p>
-              </div>
-            `).join('')}
-          </div>
-        </div>
+          </section>
 
-        <div>
-          <span class="section-label">Cursos &amp; idiomas</span>
-          <div class="timeline-list">
-            ${courses.map(c => `
-              <div class="timeline-item">
-                <div class="timeline-item-head">
-                  <strong>${esc(c.name)} — ${esc(c.org)}</strong>
-                  <span>${esc(c.status)}</span>
-                </div>
-              </div>
-            `).join('')}
-          </div>
+          <section>
+            <h3 class="heading">Formação e experiências</h3>
+            <ol class="timeline">
+              <li>
+                <p class="meta">Em andamento</p>
+                <h4>${esc(profile.education)}</h4>
+                <p class="text">Base em lógica de programação (C), estruturação de software, projetos em equipe e inclusão digital.</p>
+              </li>
+              ${experiences.map(({ title, period, desc }) => `
+                <li>
+                  <p class="meta">${esc(period)}</p>
+                  <h4>${esc(title)}</h4>
+                  <p class="text">${esc(desc)}</p>
+                </li>
+              `).join('')}
+            </ol>
+          </section>
+
+          <section>
+            <h3 class="heading">Cursos e idiomas</h3>
+            <ul class="rows">
+              ${courses.map(({ name, org, status }) => `
+                <li><strong>${esc(name)}</strong><span>${esc(org)}</span><em>${esc(status)}</em></li>
+              `).join('')}
+            </ul>
+          </section>
         </div>
       </div>
     `;
+    connectActions(container, system);
   }
 };

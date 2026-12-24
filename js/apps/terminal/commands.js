@@ -1,11 +1,26 @@
 /* Comandos do terminal. A ajuda é gerada desta lista.
    run recebe { print, clear, system, argument }. */
-import { profile } from '../../data/profile.js';
+/** @import { AppId, System } from '../../types' */
+import { OS_VERSION, profile } from '../../data/profile.js';
+import { findProject, projects } from '../../data/projects.js';
 import { themes } from '../../data/themes.js';
 
 const themeIds = themes.map(theme => theme.id);
 
+/**
+ * @typedef {(text: string, className?: string) => void} Print
+ * @typedef {{
+ *   names: string[],
+ *   usage?: string,
+ *   description: string,
+ *   argumentOptions?: string[],
+ *   freeArgument?: boolean,
+ *   run(context: { print: Print, clear(): void, system: System, argument: string }): void
+ * }} Command
+ */
+
 /* Comando que só abre um aplicativo. */
+/** @type {(names: string[], description: string, appId: AppId, message: string, tone?: string) => Command} */
 const opens = (names, description, appId, message, tone = 'term-ok') => ({
   names,
   description,
@@ -15,6 +30,7 @@ const opens = (names, description, appId, message, tone = 'term-ok') => ({
   }
 });
 
+/** @type {Command[]} */
 export const commands = [
   {
     names: ['help', 'ajuda'],
@@ -39,7 +55,7 @@ export const commands = [
     description: 'ficha técnica do DaviOS',
     run({ print }) {
       print([
-        '  ┌───────┐   DaviOS v2.0 (x86_64-web)',
+        `  ┌───────┐   DaviOS ${OS_VERSION} (web)`,
         '  │ DS.   │   ------------------------',
         '  └───────┘   Papel: Back-end (Estágio/Jr)',
         '              Stack: Python · FastAPI · MySQL',
@@ -54,11 +70,42 @@ export const commands = [
   {
     names: ['ls'],
     description: 'lista os arquivos',
-    run: ({ print }) => print('LEIA-ME.txt  Projetos/  RiseUp_Case/  Sobre_Mim.md  Curriculo.pdf  Contato  Lixeira', 'term-ok')
+    run: ({ print }) => print(`LEIA-ME  Projetos/{${projects.map(project => project.id).join(',')}}  Sobre  Competencias  Curriculo.pdf  Contato  Lixeira`, 'term-ok')
   },
   opens(['projetos', 'projects', 'cd projetos'], 'abre a pasta ~/Projetos/', 'projetos', 'Abrindo ~/Projetos/...'),
-  opens(['riseup'], 'abre o estudo de caso RiseUp', 'riseup', 'Abrindo estudo de caso RiseUp (dados fictícios)...'),
-  opens(['sobre', 'skills', 'cat sobre_mim.md'], 'formação, stack e cursos', 'sobre', 'Abrindo Sobre_Mim.md...'),
+  {
+    names: ['abrir', 'open'],
+    usage: 'abrir [projeto]',
+    description: projects.map(project => project.id).join(' | '),
+    argumentOptions: projects.map(project => project.id),
+    run({ print, system, argument }) {
+      const project = findProject(argument);
+      if (project) {
+        system.openProject(project.id);
+        print(`Abrindo ${project.shortTitle}...`, 'term-ok');
+      } else {
+        print(`Use: abrir ${projects.map(item => item.id).join(' | ')}`, 'term-amber');
+      }
+    }
+  },
+  {
+    names: ['buscar', 'grep'],
+    usage: 'buscar [texto]',
+    description: 'procura em projetos, tecnologias e cursos',
+    freeArgument: true,
+    run({ print, system, argument }) {
+      if (!argument) {
+        print('Use: buscar python', 'term-amber');
+        return;
+      }
+      const found = system.search(argument).slice(0, 6);
+      if (!found.length) print(`Nada encontrado para "${argument}".`, 'term-muted');
+      for (const { group, label } of found) print(`${group}: ${label}`, 'term-ok');
+    }
+  },
+  opens(['riseup'], 'abre o estudo de caso RiseUp', 'riseup', 'Abrindo o estudo de caso RiseUp...'),
+  opens(['sobre', 'about'], 'formação, experiências e cursos', 'sobre', 'Abrindo Sobre...'),
+  opens(['competencias', 'competências', 'skills'], 'tecnologias e onde usei cada uma', 'competencias', 'Abrindo Competências...'),
   opens(['cv', 'curriculo', 'currículo', 'resume'], 'abre o currículo (A4/PDF)', 'curriculo', 'Abrindo Curriculo_Davi_Steil.pdf...'),
   opens(['contato', 'contact'], 'abre os canais de contato', 'contato', `Abrindo Contato (${profile.email})...`),
   {
@@ -98,34 +145,38 @@ export const commands = [
   { names: ['clear', 'cls'], description: 'limpa a tela', run: ({ clear }) => clear() }
 ];
 
-/* Devolve { command, argument } ou null. */
+/** @type {(text: string) => { command: Command, argument: string } | null} */
 export function findCommand(text) {
   const input = text.trim().toLowerCase();
   for (const command of commands) {
     for (const name of command.names) {
       if (input === name) return { command, argument: '' };
-      if (command.argumentOptions && input.startsWith(`${name} `)) return { command, argument: input.slice(name.length).trim() };
+      if ((command.argumentOptions || command.freeArgument) && input.startsWith(`${name} `)) return { command, argument: input.slice(name.length).trim() };
     }
   }
   return null;
 }
 
+/** @param {string[]} words */
 function commonPrefix(words) {
   let prefix = words[0];
   while (!words.every(word => word.startsWith(prefix))) prefix = prefix.slice(0, -1);
   return prefix;
 }
 
-/* Autocomplete: devolve { text, options }, ou null se não há o que completar.
-   options traz as alternativas quando ainda há mais de uma. */
+/**
+ * Autocomplete: null se não há o que completar. options traz as alternativas
+ * quando ainda há mais de uma.
+ * @type {(text: string) => { text: string, options: string[] } | null}
+ */
 export function completeCommand(text) {
   const input = text.trimStart().toLowerCase();
   if (!input) return null;
 
-  let options = commands.flatMap(({ names, argumentOptions = [] }) => {
+  let options = commands.flatMap(({ names, argumentOptions = [], freeArgument }) => {
     const command = names.find(name => name.startsWith(input));
     // Um nome por comando basta: "pro" sugere projetos, não projetos e projects.
-    if (command) return argumentOptions.length ? `${command} ` : command;
+    if (command) return argumentOptions.length || freeArgument ? `${command} ` : command;
     return argumentOptions.map(option => `${names[0]} ${option}`).filter(option => option.startsWith(input));
   });
   // Texto igual a um comando inteiro: nada a completar.

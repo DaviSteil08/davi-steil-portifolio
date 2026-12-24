@@ -7,7 +7,7 @@ const path = require('node:path');
 const { chromium } = require('playwright');
 
 const ROOT = path.resolve(__dirname, '..');
-const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.pdf': 'application/pdf' };
+const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.pdf': 'application/pdf', '.woff2': 'font/woff2', '.webp': 'image/webp' };
 const DESKTOP = { viewport: { width: 1366, height: 768 } };
 const PHONE = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true };
 const PHONE_LANDSCAPE = { ...PHONE, viewport: { width: 844, height: 390 } };
@@ -34,15 +34,20 @@ after(async () => {
   server.close();
 });
 
-/* Abre a página, bloqueia a rede externa e falha se houver erro de script ou arquivo ausente. */
+/* Abre a página e falha se houver erro de script, arquivo ausente, pedido a
+   outro site ou violação da política de segurança (CSP). */
 const scenarios = [];
 function scenario(name, options, url, run) {
   scenarios.push([name, async () => {
     const context = await browser.newContext(options);
     const problems = [];
-    await context.route(u => !u.href.startsWith(base), route => route.abort());
+    await context.route(u => !u.href.startsWith(base), route => {
+      problems.push(`pedido externo: ${route.request().url()}`);
+      return route.abort();
+    });
     const page = await context.newPage();
     page.on('pageerror', error => problems.push(error.message));
+    page.on('console', message => { if (/Content Security Policy/.test(message.text())) problems.push(message.text()); });
     page.on('response', response => { if (response.status() >= 400) problems.push(response.url()); });
     try {
       await page.goto(base + url);

@@ -7,7 +7,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { ROOT, DESKTOP, PHONE, PHONE_LANDSCAPE, scenario, runScenarios, settled, pageUrl } = require('./helpers.cjs');
 
-const openWindows = page => page.$$eval('.os-window:not(.is-minimized)', els => els.map(el => el.dataset.appId).sort());
+const openWindows = page => page.$$eval('.os-window:not(.is-minimized, .is-leaving)', els => els.map(el => el.dataset.appId).sort());
 const front = page => page.$eval('.os-window.is-focused', el => el.dataset.appId);
 const focusOwner = page => page.evaluate(() => {
   const el = document.activeElement;
@@ -19,15 +19,16 @@ const focusOwner = page => page.evaluate(() => {
 });
 const icon = id => `.desktop-icon[data-app-id="${id}"]`;
 const task = id => `.task-item[data-task-id="${id}"]`;
+const PINNED = ['projetos', 'sobre', 'competencias', 'contato', 'terminal'];
 const control = (id, action) => `#win-${id} [data-action="${action}"]`;
 
-scenario('desktop: a tela inicial mostra LEIA-ME à frente do terminal', DESKTOP, '', async page => {
-  assert.deepEqual(await openWindows(page), ['readme', 'terminal']);
+scenario('desktop: a tela inicial mostra só o LEIA-ME', DESKTOP, '', async page => {
+  assert.deepEqual(await openWindows(page), ['readme']);
   assert.equal(await front(page), 'readme');
 });
 
 for (const [hash, id] of [['projetos', 'projetos'], ['riseup', 'riseup'], ['sobre', 'sobre'], ['curriculo', 'curriculo'],
-  ['terminal', 'terminal'], ['contato', 'contato'], ['lixeira', 'lixeira'], ['lista', 'recrutador'], ['sistema', 'sistema'], ['inicio', 'readme']]) {
+  ['terminal', 'terminal'], ['contato', 'contato'], ['competencias', 'competencias'], ['lixeira', 'lixeira'], ['lista', 'recrutador'], ['sistema', 'sistema'], ['inicio', 'readme']]) {
   scenario(`desktop: link direto #${hash} abre à frente`, DESKTOP, `#${hash}`, async page => {
     assert.equal(await front(page), id);
     assert.equal(await focusOwner(page), `janela:${id}`);
@@ -73,18 +74,18 @@ scenario('desktop: maximizar, restaurar e arrastar', DESKTOP, '#contato', async 
   assert.equal(Math.round(moved.y - initial.y), 40);
 });
 
-scenario('barra: Projetos, Sobre e Contato ficam fixos; os demais só enquanto abertos', DESKTOP, '', async page => {
+scenario('barra: aplicativos profissionais e terminal ficam fixos; os demais só enquanto abertos', DESKTOP, '', async page => {
   const listed = () => page.$$eval('.task-item', els => els.map(el => el.dataset.taskId));
-  assert.deepEqual(await listed(), ['projetos', 'sobre', 'contato', 'terminal', 'readme']);
+  assert.deepEqual(await listed(), [...PINNED, 'readme']);
   await page.click(control('readme', 'close'));
-  assert.deepEqual(await listed(), ['projetos', 'sobre', 'contato', 'terminal']);
-  for (const id of ['projetos', 'sobre', 'contato']) {
+  assert.deepEqual(await listed(), PINNED);
+  for (const id of PINNED) {
     await page.click(task(id));
     assert.equal(await front(page), id);
     assert.equal(await focusOwner(page), `janela:${id}`);
     await page.click(control(id, 'close'));
   }
-  assert.deepEqual(await listed(), ['projetos', 'sobre', 'contato', 'terminal']);
+  assert.deepEqual(await listed(), PINNED);
   assert.equal(await page.getAttribute(task('contato'), 'aria-label'), 'Contato');
 });
 
@@ -156,14 +157,14 @@ scenario('desktop: a janela respeita o tamanho mínimo e nunca sai do alcance', 
   assert.ok(box.x <= 1366 - 140 && box.y + 40 <= bar.y);
 });
 
-for (const hash of ['inicio', 'projetos', 'riseup', 'sobre', 'curriculo', 'terminal', 'contato', 'lixeira', 'sistema']) {
+for (const hash of ['inicio', 'projetos', 'projetos/weather', 'riseup', 'sobre', 'competencias', 'curriculo', 'terminal', 'contato', 'lixeira', 'sistema']) {
   scenario(`desktop: #${hash} não corta conteúdo na largura mínima`, DESKTOP, `#${hash}`, async page => {
     await page.focus('.os-window.is-focused .win-grip');
     for (let i = 0; i < 25; i += 1) await page.keyboard.press('Shift+ArrowLeft');
     const cut = await page.$eval('.os-window.is-focused', win => {
       const { left, right } = win.getBoundingClientRect();
       return [...win.querySelectorAll('.window-body, .window-body *')]
-        .filter(el => el.checkVisibility() && !el.closest('[aria-hidden], .terminal-chips, .explorer-path, .explorer-bar span'))
+        .filter(el => el.checkVisibility() && !el.closest('[aria-hidden], .terminal-chips'))
         .filter(el => el.getBoundingClientRect().right > right + 1 || el.getBoundingClientRect().left < left - 1)
         .map(el => el.className || el.tagName);
     });
@@ -207,14 +208,14 @@ scenario('desktop: janela maximizada não é arrastada e tira do teclado o que c
 scenario('desktop: Reiniciar fecha tudo e volta à tela inicial', DESKTOP, '#contato', async page => {
   await page.click('#startBtn');
   await page.click('#rebootBtn');
-  await page.waitForFunction(() => document.getElementById('rebootOverlay').hidden && document.querySelector('#win-terminal'));
-  assert.deepEqual(await openWindows(page), ['readme', 'terminal']);
+  await page.waitForFunction(() => document.getElementById('rebootOverlay').hidden && !document.querySelector('#win-contato'));
+  assert.deepEqual(await openWindows(page), ['readme']);
   assert.equal(await front(page), 'readme');
 });
 
-scenario('desktop: Tab dentro de janela coberta a traz para a frente', DESKTOP, '', async page => {
-  await page.focus(control('terminal', 'max'));
-  assert.equal(await front(page), 'terminal');
+scenario('desktop: Tab dentro de janela coberta a traz para a frente', DESKTOP, '#contato', async page => {
+  await page.focus(control('readme', 'max'));
+  assert.equal(await front(page), 'readme');
 });
 
 scenario('desktop: Esc não fecha durante a digitação, só com o foco na janela', DESKTOP, '#terminal', async page => {
@@ -228,14 +229,14 @@ scenario('desktop: Esc não fecha durante a digitação, só com o foco na janel
 });
 
 scenario('desktop: Ctrl+K prende o foco, devolve ao sair e abre aplicativos', DESKTOP, '', async page => {
-  await page.focus('#cmdTrigger');
+  await page.focus('.taskbar-search');
   await page.keyboard.press('Control+k');
   for (let i = 0; i < 30; i += 1) {
     await page.keyboard.press('Tab');
     assert.ok(await page.evaluate(() => document.activeElement === document.body || Boolean(document.activeElement.closest('.cmd-dialog'))));
   }
   await page.keyboard.press('Escape');
-  assert.equal(await focusOwner(page), 'cmdTrigger');
+  assert.ok(await page.evaluate(() => document.activeElement.matches('.taskbar-search')));
   await page.keyboard.press('Control+k');
   await page.keyboard.type('contato');
   await page.keyboard.press('Enter');
@@ -266,7 +267,7 @@ for (const [label, options] of [['celular', PHONE], ['celular deitado', PHONE_LA
     const box = await page.locator('#win-projetos').boundingBox();
     assert.deepEqual([box.x, box.y, box.width, box.height], [0, 0, options.viewport.width, options.viewport.height]);
     assert.equal(await page.$eval('.mobile-dock', el => el.inert), true);
-    await page.tap('#win-projetos button[data-open-riseup]');
+    await page.tap('#win-projetos button[data-project="riseup"]');
     assert.equal(await front(page), 'riseup');
     await page.goBack();
     assert.deepEqual(await openWindows(page), ['projetos']);
@@ -290,11 +291,11 @@ scenario('celular: link direto fecha para a tela inicial', PHONE, '#contato', as
   assert.equal(new URL(page.url()).hash, '');
 });
 
-for (const hash of ['', '#inicio', '#projetos', '#riseup', '#sobre', '#curriculo', '#terminal', '#contato', '#lixeira', '#lista', '#sistema']) {
+for (const hash of ['', '#inicio', '#projetos', '#projetos/weather', '#projetos/retrosound', '#riseup', '#sobre', '#competencias', '#curriculo', '#terminal', '#contato', '#lixeira', '#lista', '#sistema']) {
   scenario(`celular ${hash || 'início'}: toque de 44 px, texto de 12 px e sem rolagem lateral`, { ...PHONE, viewport: { width: 360, height: 740 } }, hash, async page => {
     const found = await page.evaluate(() => {
       const visible = el => el.checkVisibility() && !el.closest('[inert]') && !el.matches('.skip-link, :disabled');
-      const controls = [...document.querySelectorAll('a, button, input')].filter(visible)
+      const controls = [...document.querySelectorAll('a, button, input, select')].filter(visible)
         .filter(el => el.offsetHeight < 44).map(el => el.textContent.trim() || el.className);
       const small = [...document.querySelectorAll('body *')].filter(visible)
         .filter(el => [...el.childNodes].some(n => n.nodeType === 3 && n.data.trim()) && parseFloat(getComputedStyle(el).fontSize) < 12)
@@ -307,9 +308,9 @@ for (const hash of ['', '#inicio', '#projetos', '#riseup', '#sobre', '#curriculo
 }
 
 /* A fonte de reserva muda com o sistema; letras mais largas não podem cortar o conteúdo. */
-scenario('celular: letras mais largas não criam rolagem lateral', { ...PHONE, viewport: { width: 360, height: 740 } }, '', async page => {
+scenario('celular: letras mais largas não criam rolagem lateral', { ...PHONE, bypassCSP: true, viewport: { width: 360, height: 740 } }, '', async page => {
   const problems = [];
-  for (const hash of ['', '#inicio', '#projetos', '#riseup', '#sobre', '#curriculo', '#terminal', '#contato', '#lixeira', '#lista', '#sistema']) {
+  for (const hash of ['', '#inicio', '#projetos', '#projetos/weather', '#projetos/retrosound', '#riseup', '#sobre', '#competencias', '#curriculo', '#terminal', '#contato', '#lixeira', '#lista', '#sistema']) {
     await page.goto('about:blank');
     await page.goto(pageUrl(hash));
     await page.addStyleTag({ content: '* { letter-spacing: 0.08em !important; }' });
@@ -329,15 +330,15 @@ for (const url of ['#riseup', 'riseup.html']) {
 
 for (const [url, expected] of [['', ['RiseUp', 'Weather App', 'RetroSound', 'currículo', 'LinkedIn']], ['riseup.html', ['RiseUp', 'Minha atuação']]]) {
   scenario(`sem JavaScript: ${url || 'index.html'} continua legível`, { ...DESKTOP, javaScriptEnabled: false }, url, async page => {
-    const box = await page.locator('.noscript-fallback').boundingBox();
+    const box = await page.locator('#staticProfile').boundingBox();
     assert.ok(box.y < 100 && box.height > 200);
     // O texto precisa estar pintado, não coberto pelo papel de parede.
-    assert.ok(await page.locator('.noscript-fallback h1').evaluate(el => {
+    assert.ok(await page.locator('#staticProfile h1').evaluate(el => {
       const { x, y } = el.getBoundingClientRect();
       return document.elementsFromPoint(x + 5, y + 5)[0] === el
-        && [...document.querySelectorAll('.wallpaper, .wallpaper-watermark')].every(cover => !cover.checkVisibility());
+        && [...document.querySelectorAll('.wallpaper')].every(cover => !cover.checkVisibility());
     }));
-    const text = await page.locator('.noscript-fallback').innerText();
+    const text = await page.locator('#staticProfile').innerText();
     for (const word of expected) assert.ok(text.includes(word), word);
   });
 }
@@ -398,7 +399,7 @@ scenario('terminal: todo comando da ajuda é reconhecido', DESKTOP, '#terminal',
   };
   await run('help');
   const listed = (await page.locator('.term-line').allTextContents())
-    .filter(line => line.startsWith('  ')).map(line => line.split('—')[0].replace('[nome]', 'crt').trim());
+    .filter(line => line.startsWith('  ')).map(line => line.split('—')[0].replace('[nome]', 'crt').replace('[projeto]', 'weather').replace('[texto]', 'python').trim());
   assert.ok(listed.length >= 14, String(listed.length));
   for (const name of listed.filter(item => item !== 'clear')) await run(name);
   assert.doesNotMatch(await page.innerText('.terminal-output'), /não encontrado/);
@@ -440,13 +441,13 @@ test('publicação: todo arquivo da raiz está no site ou fora dele de propósit
   const folder = path.join(ROOT, '.github/workflows');
   const workflow = fs.readdirSync(folder).map(name => fs.readFileSync(path.join(folder, name), 'utf8')).join('\n');
   const published = workflow.match(/cp -r (.+) _site\//)[1].split(' ');
-  const internal = ['README.md', 'docs', 'node_modules', 'package-lock.json', 'package.json', 'scripts', 'tests'];
+  const internal = ['README.md', 'docs', 'eslint.config.mjs', 'node_modules', 'package-lock.json', 'package.json', 'scripts', 'tests', 'tsconfig.json'];
   const root = fs.readdirSync(ROOT).filter(name => !name.startsWith('.') && !internal.includes(name));
   assert.deepEqual(root.sort(), published.sort());
 });
 
 scenario('o 2º lugar aparece ligado ao Access, nunca ao RiseUp', DESKTOP, '#inicio', async page => {
-  assert.match(await page.locator('.highlight-cell').first().innerText(), /access[\s\S]*2º lugar/i);
+  assert.match(await page.locator('.fact').first().innerText(), /access[\s\S]*2º lugar/i);
   await page.goto(new URL('riseup.html', page.url()).href);
   assert.doesNotMatch(await page.innerText('body'), /2º lugar|finalistas/i);
 });

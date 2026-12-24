@@ -1,66 +1,62 @@
 import { esc } from '../core/html.js';
-import { profile } from '../data/profile.js';
+import { projects } from '../data/projects.js';
+import { connectActions } from './actions.js';
+import { renderCover } from './project-cover.js';
 
+/** @type {import('../types').App} */
 export default {
   id: 'readme',
   hash: 'inicio',
   icon: 'readme',
-  title: 'LEIA-ME.txt — Davi Steil',
+  tone: 'cobalt',
+  title: 'LEIA-ME',
   shortTitle: 'LEIA-ME',
-  desktopIcon: { label: 'LEIA-ME.txt', tone: 'tone-accent' },
-  width: 610,
-  height: 510,
+  description: 'Resumo em 30 segundos',
+  keywords: 'inicio apresentacao resumo comece',
+  desktopIcon: 'LEIA-ME',
+  width: 584,
+  height: 560,
   position: (w, h, width, height) => ({
-    left: Math.max(132, Math.round((w - width - 340) * 0.42) + 100),
-    top: Math.max(28, Math.round((h - height) * 0.42))
+    left: Math.min(Math.max(216, Math.round((w - width) * 0.3)), Math.max(216, w - 480 - width)),
+    top: Math.round((h - height) * 0.42)
   }),
-  render(container, { openApp, copyEmail }) {
+  render(container, system) {
     container.innerHTML = `
-      <div class="readme-hero">
-        <div class="readme-top">
-          <div class="ds-monogram" aria-hidden="true">DS<span>.</span></div>
-          <div class="readme-identity">
-            <h1>Davi Steil</h1>
-            <p class="readme-role">${esc(profile.role)}</p>
-          </div>
+      <div class="stack readme">
+        <div>
+          <h3 class="lead">Construo o que roda por trás da tela.</h3>
+          <p class="text">
+            Sou <strong>Davi Steil</strong>, estudante de Ciência da Computação na UCB, com foco em back-end.
+            No RiseUp, projeto em equipe, integrei o Google Gemini com FastAPI e MySQL e apoiei a segurança do back-end.
+          </p>
         </div>
 
-        <p class="readme-pitch">
-          Estudante de Ciência da Computação na UCB. <strong>${esc(profile.goal)}</strong>
-          No meu projeto em equipe (RiseUp), integrei Google Gemini com FastAPI e MySQL e apoiei a segurança do back-end.
-        </p>
+        <dl class="facts">
+          <div class="fact"><dt>Projeto Access</dt><dd>2º lugar / 10 finalistas</dd></div>
+          <div class="fact"><dt>Residência</dt><dd>UCB + Porto Digital</dd></div>
+          <div class="fact"><dt>Idioma</dt><dd>Inglês B2 (Cambridge)</dd></div>
+        </dl>
 
-        <div class="readme-highlights">
-          <div class="highlight-cell">
-            <small>Projeto Access</small>
-            <strong>2º lugar / 10 finalistas</strong>
+        <section>
+          <h3 class="heading">Três projetos para ver agora</h3>
+          <div class="shelf">
+            ${projects.map(project => `
+              <button type="button" class="shelf-item" data-project="${esc(project.id)}">
+                ${renderCover(project)}
+                <strong>${esc(project.shortTitle)}</strong>
+                <small>${esc(project.tags.slice(0, 2).join(' · '))}</small>
+              </button>
+            `).join('')}
           </div>
-          <div class="highlight-cell">
-            <small>Residência</small>
-            <strong>UCB + Porto Digital</strong>
-          </div>
-          <div class="highlight-cell">
-            <small>Idioma</small>
-            <strong>Inglês B2 (Cambridge)</strong>
-          </div>
-        </div>
+        </section>
 
-        <div class="readme-actions">
-          <button type="button" class="btn btn-primary" data-go="projetos">Ver Projetos</button>
-          <button type="button" class="btn" data-go="riseup">Caso RiseUp</button>
-          <button type="button" class="btn" data-go="curriculo">Currículo</button>
-          <button type="button" class="btn" data-copy-email>Copiar e-mail</button>
-        </div>
-
-        <div class="readme-footer">
-          <span><i class="status-dot" aria-hidden="true"></i> Disponível para estágio e júnior</span>
-          <span>${esc(profile.location)} · arraste as janelas ou abra o Terminal</span>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" data-open="projetos">Ver projetos</button>
+          <button type="button" class="btn" data-open="curriculo">Currículo</button>
+          <button type="button" class="btn" data-open="contato">Falar comigo</button>
         </div>
       </div>
     `;
-    container.querySelectorAll('[data-go]').forEach(btn => {
-      btn.addEventListener('click', () => openApp(btn.dataset.go));
-    });
-    container.querySelector('[data-copy-email]').addEventListener('click', copyEmail);
+    connectActions(container, system);
   }
 };

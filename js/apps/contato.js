@@ -1,54 +1,60 @@
-import { esc } from '../core/html.js';
+import { esc, externalLink } from '../core/html.js';
+import { monogram } from '../data/icons.js';
 import { profile } from '../data/profile.js';
+import { connectActions } from './actions.js';
 
+/* Assuntos prontos: abrem o e-mail de quem visita com a mensagem iniciada. */
+const SUBJECTS = [
+  { label: 'Vaga de estágio', subject: 'Vaga de estágio', body: 'Olá, Davi! Vi seu portfólio e gostaria de falar sobre uma vaga de estágio em ' },
+  { label: 'Vaga júnior', subject: 'Vaga júnior', body: 'Olá, Davi! Vi seu portfólio e gostaria de falar sobre uma vaga júnior em ' },
+  { label: 'Conversar sobre um projeto', subject: 'Seu portfólio', body: 'Olá, Davi! Vi seu portfólio e gostaria de saber mais sobre o projeto ' }
+];
+
+/** @type {(subject: string, body: string) => string} */
+const mailto = (subject, body) => `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+/** @type {import('../types').App} */
 export default {
   id: 'contato',
   hash: 'contato',
   icon: 'contato',
-  title: 'Contato — Vamos conversar',
+  tone: 'ceu',
+  title: 'Contato',
   shortTitle: 'Contato',
-  desktopIcon: { label: 'Contato', tone: 'tone-amber' },
+  description: 'E-mail, LinkedIn e GitHub',
+  keywords: 'falar mensagem recrutador vaga estagio junior email mail',
+  desktopIcon: 'Contato',
   pinned: true,
-  width: 540,
-  height: 410,
-  render(container, { copyEmail }) {
+  width: 580,
+  height: 500,
+  render(container, system) {
     container.innerHTML = `
-      <div class="contact-box">
-        <div>
-          <span class="section-label">Canais diretos</span>
-          <h2 style="margin:0;font-family:var(--font-display);font-size:1.45rem;letter-spacing:-0.03em;">Vamos construir algo bem feito?</h2>
-          <p style="margin:6px 0 0;font-size:0.9rem;color:var(--ink-secondary);">
-            Aberto a conversas sobre oportunidades de <strong>estágio</strong> ou <strong>vaga júnior</strong> em desenvolvimento de software, especialmente back-end.
-          </p>
-        </div>
-
-        <div class="contact-email-card">
+      <div class="stack">
+        <div class="business-card">
+          <div class="business-card-mark">${monogram}</div>
           <div>
-            <small class="section-label" style="margin-bottom:2px;">E-mail</small>
-            <code>${esc(profile.email)}</code>
+            <h3>${esc(profile.name)}</h3>
+            <p>${esc(profile.role)}</p>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary btn-sm" data-copy-email>Copiar</button>
-            <a class="btn btn-sm" href="mailto:${esc(profile.email)}">Enviar ↗</a>
-          </div>
+          <p class="business-card-email">${esc(profile.email)}</p>
         </div>
 
-        <div class="contact-links-grid">
-          <a class="contact-tile" href="${esc(profile.linkedin)}" target="_blank" rel="noreferrer">
-            <strong>LinkedIn ↗</strong>
-            <span>/in/davi-steil</span>
-          </a>
-          <a class="contact-tile" href="${esc(profile.github)}" target="_blank" rel="noreferrer">
-            <strong>GitHub ↗</strong>
-            <span>@DaviSteil08</span>
-          </a>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" data-copy-email>Copiar e-mail</button>
+          ${externalLink(profile.linkedin, 'LinkedIn', 'btn')}
+          ${externalLink(profile.github, 'GitHub', 'btn')}
         </div>
 
-        <div class="privacy-note">
-          Sem telefone exposto publicamente para evitar spam. Se quiser marcar uma conversa rápida, me chame por e-mail ou LinkedIn!
-        </div>
+        <section>
+          <h3 class="heading">Começar um e-mail sobre</h3>
+          <div class="actions">
+            ${SUBJECTS.map(({ label, subject, body }) => `<a class="btn btn-sm" href="${esc(mailto(subject, body))}">${esc(label)}</a>`).join('')}
+          </div>
+        </section>
+
+        <p class="hint">Por privacidade, meu telefone não fica público. Posso informar por e-mail ou LinkedIn.</p>
       </div>
     `;
-    container.querySelector('[data-copy-email]').addEventListener('click', copyEmail);
+    connectActions(container, system);
   }
 };

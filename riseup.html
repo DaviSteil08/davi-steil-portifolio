@@ -2,8 +2,9 @@
 <html lang="pt-BR" data-theme="obsidian">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0c1016">
+  <meta name="theme-color" content="#0b1530">
   <title>RiseUp — Estudo de Caso | Davi Steil</title>
   <meta name="description" content="Estudo de caso do RiseUp (Padaria Dona Cuca) — projeto em equipe da Residência Tecnológica UCB + Porto Digital com Python, FastAPI, MySQL, React/TypeScript e Google Gemini.">
   <link rel="canonical" href="https://davisteil08.github.io/davi-steil-portifolio/riseup.html">
@@ -16,96 +17,69 @@
   <meta property="og:url" content="https://davisteil08.github.io/davi-steil-portifolio/riseup.html">
   <meta property="og:image" content="https://davisteil08.github.io/davi-steil-portifolio/assets/og-preview.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Aplica o tema antes da primeira pintura -->
+  <!-- Aplica o tema antes da primeira pintura e prepara o resumo estático -->
   <script src="js/theme-boot.js"></script>
+  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/desktop.css">
   <link rel="stylesheet" href="css/windows.css">
+  <link rel="stylesheet" href="css/apps.css">
   <link rel="stylesheet" href="css/case-study.css">
   <link rel="stylesheet" href="css/mobile.css">
-  <noscript><style>
-    .os-mode { height: auto; overflow: auto; }
-    .os-shell, .case-shell-page, .skip-link, .wallpaper, .wallpaper-watermark { display: none; }
-  </style></noscript>
 </head>
 <body data-page="riseup">
   <a class="skip-link" href="#riseupStandalone">Pular para o estudo de caso</a>
-  <div class="wallpaper" aria-hidden="true"></div>
 
   <div class="case-shell-page">
+    <div class="wallpaper" aria-hidden="true"></div>
     <main class="case-page-main">
       <article class="case-page-window">
-        <header class="window-titlebar" style="cursor:default;">
+        <header class="window-titlebar">
           <div class="window-title-group">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L3 7v10l9 5 9-5V7z"/><path d="M12 22V12"/><path d="M21 7l-9 5-9-5"/></svg>
-            <span class="window-title">~/Projetos/RiseUp_Estudo_de_Caso</span>
+            <span class="app-icon" data-tone="mata" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12v9"/><path d="M20 7.5L12 12 4 7.5"/></svg></span>
+            <span class="window-title">RiseUp — Estudo de caso</span>
           </div>
-          <div class="window-controls">
-            <a class="btn btn-sm" href="index.html">← Área de Trabalho</a>
-          </div>
+          <a class="btn btn-sm" href="index.html">Ir para o portfólio</a>
         </header>
         <div class="case-page-body" id="riseupStandalone"></div>
       </article>
     </main>
-
-    <!-- Mesma barra de tarefas para manter imersão total do DaviOS -->
-    <footer class="taskbar" style="position:sticky;bottom:0;display:flex;" aria-label="Barra de navegação">
-      <div class="taskbar-left">
-        <a class="start-button" href="index.html" style="text-decoration:none;">
-          <span>DS<span class="brand-dot">.</span></span>
-          <span class="start-tag">Voltar ao PC</span>
-        </a>
-        <span class="taskbar-divider" aria-hidden="true"></span>
-        <a class="task-item is-active" href="riseup.html" style="text-decoration:none;">
-          <span>RiseUp Case</span>
-        </a>
-        <a class="task-item" href="curriculo/Curriculo_Davi_Steil.html" style="text-decoration:none;">
-          <span>Currículo (PDF)</span>
-        </a>
-      </div>
-      <div class="taskbar-right">
-        <span class="tray-clock" style="cursor:default;">
-          <strong data-clock-time>--:--</strong>
-          <span data-clock-date>--/--/----</span>
-        </span>
-      </div>
+    <footer class="taskbar" aria-label="Navegação">
+      <a class="start-button" href="index.html" aria-label="Portfólio de Davi Steil"><svg class="ds-mark" viewBox="0 0 640 300" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="60"><path d="M30 30H110A120 120 0 0 1 110 270H30Z"/><path d="M500 30H380A60 60 0 0 0 380 150H440A60 60 0 0 1 440 270H320"/></g><circle class="ds-dot" cx="590" cy="268" r="32"/></svg></a>
+      <a class="tray-btn" href="index.html#projetos">Projetos</a>
+      <a class="tray-btn" href="index.html#contato">Contato</a>
+      <a class="tray-btn" href="curriculo/Curriculo_Davi_Steil.pdf">Currículo (PDF)</a>
+      <span class="tray-clock"><strong data-clock-time>--:--</strong><span data-clock-date>--/--/----</span></span>
     </footer>
   </div>
 
-  <!-- Lightbox de capturas -->
+  <!-- Ampliação das capturas -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualização ampliada" hidden>
     <div class="lightbox-inner">
-      <img src="" alt="">
+      <img alt="">
       <div class="lightbox-bar">
-        <div>
-          <strong data-lb-title></strong>
-          <div data-lb-desc style="color:var(--muted);font-size:0.8rem;"></div>
-        </div>
+        <div><strong data-lb-title></strong><p data-lb-desc></p></div>
         <button type="button" class="btn btn-sm" data-lb-close>Fechar (Esc)</button>
       </div>
     </div>
   </div>
 
-  <noscript>
-    <div class="noscript-fallback">
-      <h1>RiseUp — Padaria Dona Cuca</h1>
-      <p>Sistema web de gestão para apoiar a rotina da padaria conectando operação, estoque, financeiro e relatórios assistidos por IA. Desenvolvido em equipe com foco em organização e confiabilidade no dia a dia.</p>
-      <h2>Problema</h2>
-      <p>Centralizar controles de operação da padaria em uma única aplicação web, reduzindo dependência de processos dispersos e facilitando a leitura de dados com relatórios apoiados por IA.</p>
-      <h2>Minha atuação</h2>
-      <ul>
-        <li>Integração de Inteligência Artificial com Google Gemini ao back-end em Python e FastAPI.</li>
-        <li>Implementação do back-end em equipe, conectando rotas, regras de negócio, banco MySQL e interface em React/TypeScript.</li>
-        <li>Apoio na revisão e segurança do back-end: conferência dos fluxos existentes, identificação de erros e implementação de melhorias importantes.</li>
-        <li>Participação nos testes de integração e correções até o ambiente local compilar e validar sem erros.</li>
-      </ul>
-      <p>Código privado. <a href="index.html">Voltar ao portfólio</a> · <a href="mailto:davipsteil@gmail.com">davipsteil@gmail.com</a></p>
-    </div>
-  </noscript>
+  <!-- Resumo estático: aparece sem JavaScript ou se a página não puder iniciar. -->
+  <div class="static-profile" id="staticProfile">
+    <h1>RiseUp — Padaria Dona Cuca</h1>
+    <p>Sistema web de gestão para apoiar a rotina da padaria conectando operação, estoque, financeiro e relatórios assistidos por IA. Desenvolvido em equipe com foco em organização e confiabilidade no dia a dia.</p>
+    <h2>Problema</h2>
+    <p>Centralizar controles de operação da padaria em uma única aplicação web, reduzindo dependência de processos dispersos e facilitando a leitura de dados com relatórios apoiados por IA.</p>
+    <h2>Minha atuação</h2>
+    <ul>
+      <li>Integração de Inteligência Artificial com Google Gemini ao back-end em Python e FastAPI.</li>
+      <li>Implementação do back-end em equipe, conectando rotas, regras de negócio, banco MySQL e interface em React/TypeScript.</li>
+      <li>Apoio na revisão e segurança do back-end: conferência dos fluxos existentes, identificação de erros e implementação de melhorias importantes.</li>
+      <li>Participação nos testes de integração e correções até o ambiente local compilar e validar sem erros.</li>
+    </ul>
+    <p>Código privado. <a href="index.html">Voltar ao portfólio</a> · <a href="mailto:davipsteil@gmail.com">davipsteil@gmail.com</a></p>
+  </div>
 
   <script type="module" src="js/riseup-page.js"></script>
 </body>

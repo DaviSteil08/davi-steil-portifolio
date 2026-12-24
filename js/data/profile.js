@@ -1,4 +1,7 @@
-/* Perfil público. Não inclua telefone, tokens nem credenciais. */
+/* Perfil público. Não inclua telefone, tokens nem credenciais, nem tecnologia
+   que não tenha sido usada: tests/dados.test.cjs confere. */
+
+export const OS_VERSION = '3.0';
 
 export const profile = {
   name: 'Davi Steil',
@@ -17,22 +20,29 @@ export const profile = {
   english: 'Inglês B2 · Cambridge English'
 };
 
+/** @type {import('../types').SkillGroup[]} */
 export const skills = [
   {
     group: 'Linguagens',
-    items: ['Python', 'JavaScript', 'SQL', 'C', 'TypeScript (projeto)']
+    items: [{ name: 'Python' }, { name: 'JavaScript' }, { name: 'SQL' }, { name: 'C', note: 'Lógica de programação na graduação' }, { name: 'TypeScript' }]
   },
   {
     group: 'Back-end & IA',
-    items: ['FastAPI', 'APIs REST', 'Google Gemini', 'Pytest', 'MySQL']
+    items: [{ name: 'FastAPI' }, { name: 'APIs REST' }, { name: 'Google Gemini' }, { name: 'MySQL' }]
   },
   {
     group: 'Front-end',
-    items: ['React', 'HTML5', 'CSS3', 'Bootstrap 5', 'Canvas']
+    items: [{ name: 'React' }, { name: 'HTML5' }, { name: 'CSS3' }, { name: 'Bootstrap 5' }, { name: 'Canvas' }]
   },
   {
-    group: 'Qualidade & Fluxo',
-    items: ['Git', 'GitHub', 'Testes de integração', 'Revisão de segurança']
+    group: 'Qualidade & fluxo',
+    items: [
+      { name: 'Pytest' },
+      { name: 'Testes de integração' },
+      { name: 'Revisão de segurança' },
+      { name: 'Git', note: 'Versionamento deste portfólio' },
+      { name: 'GitHub', note: 'Curso do TIC em Trilhas / UCB e repositórios públicos' }
+    ]
   }
 ];
 

@@ -6,7 +6,6 @@ export const riseup = {
   period: 'ago – dez 2026',
   program: 'Residência Tecnológica · UCB + Porto Digital',
   database: 'MySQL',
-  status: 'Código privado · estudo de caso com capturas autorizadas',
   overview: 'Sistema web de gestão para apoiar a rotina da padaria conectando operação, estoque, financeiro e relatórios assistidos por IA. Desenvolvido em equipe com foco em organização e confiabilidade no dia a dia.',
   problem: 'Centralizar controles de operação da padaria em uma única aplicação web, reduzindo dependência de processos dispersos e facilitando a leitura de dados com relatórios apoiados por IA.',
   contributions: [

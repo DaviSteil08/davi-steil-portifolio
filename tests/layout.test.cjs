@@ -14,9 +14,10 @@ const nudge = async (page, id, ...keys) => {
 };
 
 scenario('layout: posição, tamanho, ordem e minimizadas voltam ao recarregar', DESKTOP, '', async page => {
+  await page.click('.task-item[data-task-id="terminal"]');
+  await page.click('#win-terminal [data-action="min"]');
   await page.click('.task-item[data-task-id="contato"]');
   await nudge(page, 'contato', 'ArrowRight', 'ArrowDown', 'Shift+ArrowRight');
-  await page.click('#win-terminal [data-action="min"]');
   await page.focus('#win-readme .win-grip');
   const before = await box(page, 'contato');
   await page.reload(); // o endereço ainda é #contato
@@ -43,7 +44,6 @@ scenario('layout: maximizada volta maximizada', DESKTOP, '#sobre', async page =>
 
 scenario('layout: se tudo foi fechado, a apresentação volta na próxima visita', DESKTOP, '', async page => {
   await page.click('#win-readme [data-action="close"]');
-  await page.click('#win-terminal [data-action="close"]');
   await page.reload();
   assert.equal(await front(page), 'readme');
 });

@@ -2,8 +2,9 @@
 <html lang="pt-BR" data-theme="obsidian">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0c1016">
+  <meta name="theme-color" content="#0b1530">
   <title>Davi Steil — Back-end (Python, FastAPI &amp; IA) | Portfólio Interativo</title>
   <meta name="description" content="Portfólio interativo de Davi Steil em formato de computador pessoal. Estudante de Ciência da Computação (UCB) com foco em back-end — busco estágio ou vaga júnior.">
   <link rel="canonical" href="https://davisteil08.github.io/davi-steil-portifolio/">
@@ -23,188 +24,140 @@
   <meta name="twitter:description" content="Portfólio interativo em formato de PC. Aberto a estágio ou vaga júnior.">
   <meta name="twitter:image" content="https://davisteil08.github.io/davi-steil-portifolio/assets/og-preview.png">
 
-  <!-- Google Fonts (carregado uma única vez, sem @import duplicado) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Aplica o tema antes da primeira pintura -->
+  <!-- Aplica o tema antes da primeira pintura e prepara o resumo estático -->
   <script src="js/theme-boot.js"></script>
+  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/desktop.css">
   <link rel="stylesheet" href="css/windows.css">
+  <link rel="stylesheet" href="css/apps.css">
   <link rel="stylesheet" href="css/case-study.css">
   <link rel="stylesheet" href="css/mobile.css">
-  <noscript><style>
-    .os-mode { height: auto; overflow: auto; }
-    .os-shell, .case-shell-page, .skip-link, .wallpaper, .wallpaper-watermark { display: none; }
-  </style></noscript>
 </head>
 <body class="os-mode">
   <a class="skip-link" href="#desktopIcons">Pular para os aplicativos</a>
 
-  <div class="wallpaper" aria-hidden="true"></div>
-  <div class="wallpaper-watermark" aria-hidden="true">
-    <strong>DaviOS v2.0</strong>
-    <span>Python · FastAPI · MySQL · IA</span>
-  </div>
-
   <div class="os-shell">
-    <!-- Barra de status compacta exibida apenas no mobile (< 768px) -->
+    <div class="wallpaper" aria-hidden="true"></div>
+
+    <!-- Barra de status, só no celular -->
     <header class="mobile-statusbar" aria-label="Barra de status">
-      <span class="mobile-statusbar-brand">DS<span>.</span> OS</span>
-      <span class="mobile-statusbar-status"><i class="status-dot" aria-hidden="true"></i> Estágio / Jr</span>
+      <span class="mobile-statusbar-brand"><svg class="ds-mark" viewBox="0 0 640 300" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="60"><path d="M30 30H110A120 120 0 0 1 110 270H30Z"/><path d="M500 30H380A60 60 0 0 0 380 150H440A60 60 0 0 1 440 270H320"/></g><circle class="ds-dot" cx="590" cy="268" r="32"/></svg></span>
+      <span class="status"><i class="status-dot" aria-hidden="true"></i> Disponível para estágio e júnior</span>
       <span data-clock-time>--:--</span>
     </header>
 
-    <!-- Área de Trabalho -->
     <main class="desktop" id="desktop" aria-label="Área de trabalho de Davi Steil">
-      <!-- Cartão de 5 segundos exibido apenas no mobile (< 768px) -->
-      <section class="mobile-welcome" aria-label="Apresentação rápida">
-        <div class="mobile-welcome-top">
-          <div class="ds-monogram" aria-hidden="true">DS<span>.</span></div>
-          <div>
-            <h1>Davi Steil</h1>
-            <p class="mobile-welcome-role">Back-end · Python, FastAPI &amp; IA</p>
-          </div>
-        </div>
-        <p>Ciência da Computação (UCB). <strong>Busco estágio ou vaga júnior.</strong> 2º lugar / 10 finalistas com o projeto Access, na Residência UCB + Porto Digital.</p>
-        <div class="mobile-welcome-actions">
-          <button type="button" class="btn btn-primary" data-quick-open="riseup">Caso RiseUp</button>
+      <!-- Quem sou, sempre na área de trabalho: ao fundo no computador, no topo no celular -->
+      <section class="identity" aria-label="Apresentação">
+        <h1>Davi Steil</h1>
+        <p class="identity-role">Back-end com Python, FastAPI &amp; IA</p>
+        <p class="identity-goal">Estudante de Ciência da Computação na UCB. <strong>Busco estágio ou vaga júnior.</strong></p>
+        <p class="identity-award">2º lugar / 10 finalistas com o projeto Access, na Residência UCB + Porto Digital.</p>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" data-quick-open="projetos">Ver projetos</button>
           <button type="button" class="btn" data-quick-copy>Copiar e-mail</button>
         </div>
       </section>
 
-      <!-- Ícones clicáveis (preenchidos via JS com fallback semântico abaixo) -->
       <nav class="desktop-icons" id="desktopIcons" aria-label="Aplicativos da área de trabalho"></nav>
-
-      <!-- Camada das janelas operáveis -->
       <div class="window-layer" id="windowLayer"></div>
     </main>
 
-    <!-- Barra de tarefas fixa (Desktop >= 768px) -->
     <footer class="taskbar" aria-label="Barra de tarefas">
-      <div class="taskbar-left">
-        <button type="button" class="start-button" id="startBtn" aria-expanded="false" aria-controls="startMenu">
-          <span>DS<span class="brand-dot">.</span></span>
-          <span class="start-tag">Menu</span>
-        </button>
-        <span class="taskbar-divider" aria-hidden="true"></span>
-        <div class="taskbar-apps" id="taskbarApps" role="group" aria-label="Janelas abertas"></div>
-      </div>
-
+      <button type="button" class="start-button" id="startBtn" aria-expanded="false" aria-controls="startMenu" aria-label="Menu DS" title="Menu"><svg class="ds-mark" viewBox="0 0 640 300" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="60"><path d="M30 30H110A120 120 0 0 1 110 270H30Z"/><path d="M500 30H380A60 60 0 0 0 380 150H440A60 60 0 0 1 440 270H320"/></g><circle class="ds-dot" cx="590" cy="268" r="32"/></svg></button>
+      <button type="button" class="taskbar-search" data-open-search aria-label="Buscar projetos, tecnologias e ações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Buscar projeto ou tecnologia</span><kbd>Ctrl K</kbd></button>
+      <div class="taskbar-apps" id="taskbarApps" role="group" aria-label="Aplicativos e janelas"></div>
       <div class="taskbar-right">
-        <button type="button" class="tray-btn tray-btn--mode" data-quick-open="recrutador" title="Abrir resumo em lista para leitura rápida">
-          <span>Modo Recrutador</span>
-        </button>
-        <button type="button" class="tray-btn" id="cmdTrigger" title="Abrir busca rápida de comandos (Ctrl+K)" aria-label="Buscar comandos">
-          <kbd>Ctrl K</kbd>
-        </button>
-        <button type="button" class="tray-clock" id="clockBtn" aria-expanded="false" aria-controls="trayPopover" title="Status e temas do desktop">
+        <button type="button" class="tray-btn" data-quick-open="recrutador" title="Tudo em uma página, para leitura rápida">Modo Recrutador</button>
+        <button type="button" class="tray-clock" id="clockBtn" aria-expanded="false" aria-controls="trayPopover" title="Hora de Brasília e temas">
           <strong data-clock-time>--:--</strong>
           <span data-clock-date>--/--/----</span>
         </button>
+        <button type="button" class="show-desktop" id="showDesktop" aria-label="Mostrar área de trabalho" title="Mostrar área de trabalho"></button>
       </div>
     </footer>
 
-    <!-- Dock fixo no celular (< 768px) -->
+    <!-- Atalhos fixos, só no celular -->
     <nav class="mobile-dock" aria-label="Atalhos principais">
       <button type="button" class="dock-btn" data-quick-open="projetos">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span class="app-icon" data-tone="ipe" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 11h18"/></svg></span>
         <span>Projetos</span>
       </button>
-      <button type="button" class="dock-btn" data-quick-open="riseup">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L3 7v10l9 5 9-5V7z"/><path d="M12 22V12"/><path d="M21 7l-9 5-9-5"/></svg>
-        <span>RiseUp</span>
+      <button type="button" class="dock-btn" data-open-search>
+        <span class="app-icon" data-tone="grafite" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span>
+        <span>Buscar</span>
       </button>
       <button type="button" class="dock-btn" data-quick-open="curriculo">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/></svg>
+        <span class="app-icon" data-tone="cobalt" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="9" r="1.8"/><path d="M14 8h3M14 11h3M7 15h10M7 18h6"/></svg></span>
         <span>Currículo</span>
       </button>
       <button type="button" class="dock-btn" data-quick-open="contato">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        <span class="app-icon" data-tone="ceu" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7.5L12 13l8.5-5.5"/></svg></span>
         <span>Contato</span>
       </button>
     </nav>
   </div>
 
-  <!-- Menu Iniciar -->
-  <div class="start-menu" id="startMenu" aria-label="Menu Iniciar" hidden>
+  <div class="start-menu" id="startMenu" aria-label="Menu DS" hidden>
     <div class="start-menu-head">
-      <div class="start-avatar" aria-hidden="true">DS<span>.</span></div>
-      <div>
-        <strong>Davi Steil</strong>
-        <small><i class="status-dot" aria-hidden="true"></i> Estágio / Júnior · Brasília</small>
-      </div>
+      <svg class="ds-mark" viewBox="0 0 640 300" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="60"><path d="M30 30H110A120 120 0 0 1 110 270H30Z"/><path d="M500 30H380A60 60 0 0 0 380 150H440A60 60 0 0 1 440 270H320"/></g><circle class="ds-dot" cx="590" cy="268" r="32"/></svg>
+      <div><strong>Davi Steil</strong><small class="status"><i class="status-dot" aria-hidden="true"></i> Disponível para estágio e júnior</small></div>
     </div>
-    <div class="start-menu-list">
-      <button type="button" class="start-menu-item" data-open-app="readme"><span>LEIA-ME.txt</span><small>início</small></button>
-      <button type="button" class="start-menu-item" data-open-app="projetos"><span>Projetos/</span><small>3 itens</small></button>
-      <button type="button" class="start-menu-item" data-open-app="riseup"><span>RiseUp — Estudo de Caso</span><small>privado</small></button>
-      <button type="button" class="start-menu-item" data-open-app="sobre"><span>Sobre &amp; Competências</span><small>.md</small></button>
-      <button type="button" class="start-menu-item" data-open-app="curriculo"><span>Currículo</span><small>PDF</small></button>
-      <button type="button" class="start-menu-item" data-open-app="terminal"><span>Terminal interativo</span><small>Ctrl+K</small></button>
-      <button type="button" class="start-menu-item" data-open-app="contato"><span>Contato direto</span><small>e-mail</small></button>
-      <button type="button" class="start-menu-item" data-open-app="sistema"><span>Sobre este computador</span><small>temas</small></button>
-    </div>
+    <div class="start-menu-list" id="startMenuList"></div>
     <div class="start-menu-footer">
-      <button type="button" id="rebootBtn">Reiniciar DaviOS</button>
-      <a href="riseup.html" class="btn btn-sm btn-ghost">riseup.html ↗</a>
+      <button type="button" class="btn btn-sm btn-ghost" data-open-search>Buscar</button>
+      <button type="button" class="btn btn-sm btn-ghost" id="rebootBtn">Reiniciar DaviOS</button>
     </div>
   </div>
 
-  <!-- Popover de Status e Temas -->
   <aside class="tray-popover" id="trayPopover" aria-label="Status e temas" hidden>
-    <h3>Brasília (UTC-3)</h3>
-    <p><i class="status-dot" aria-hidden="true"></i> Disponível para vagas de estágio ou júnior em back-end.</p>
-    <span class="section-label">Papel de parede / Tema</span>
+    <h2>Brasília, <span data-clock-time>--:--</span></h2>
+    <p class="status"><i class="status-dot" aria-hidden="true"></i> Disponível para estágio e júnior</p>
+    <h3 class="heading">Tema</h3>
     <div class="theme-swatches" data-theme-picker></div>
   </aside>
 
-  <!-- Paleta de comandos (Ctrl+K) -->
+  <!-- Busca (Ctrl+K) -->
   <div class="cmd-backdrop" id="cmdBackdrop" hidden>
-    <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="Buscar comandos e aplicativos">
+    <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="Busca">
       <div class="cmd-input-wrap">
-        <span aria-hidden="true">&gt;</span>
-        <input id="cmdInput" class="cmd-input" type="text" placeholder="Abrir app, projeto, currículo ou tema..." autocomplete="off">
-        <kbd style="font-family:var(--font-mono);font-size:0.75rem;color:var(--dim);">Esc</kbd>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        <input id="cmdInput" class="cmd-input" type="text" placeholder="Projeto, tecnologia, curso ou ação" autocomplete="off" spellcheck="false" autocapitalize="none" enterkeyhint="go" role="combobox" aria-label="Buscar" aria-expanded="true" aria-autocomplete="list" aria-controls="cmdList">
+        <kbd>Esc</kbd>
       </div>
-      <div class="cmd-list" id="cmdList"></div>
+      <div class="cmd-list" id="cmdList" role="listbox" aria-label="Resultados"></div>
+      <p class="cmd-status" id="cmdStatus" role="status"></p>
     </div>
   </div>
 
-  <!-- Lightbox de imagens do RiseUp -->
+  <!-- Ampliação das capturas -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualização ampliada" hidden>
     <div class="lightbox-inner">
-      <img src="" alt="">
+      <img alt="">
       <div class="lightbox-bar">
-        <div>
-          <strong data-lb-title></strong>
-          <div data-lb-desc style="color:var(--muted);font-size:0.8rem;"></div>
-        </div>
+        <div><strong data-lb-title></strong><p data-lb-desc></p></div>
         <button type="button" class="btn btn-sm" data-lb-close>Fechar (Esc)</button>
       </div>
     </div>
   </div>
 
-  <!-- Tela de reinício opcional (nunca aparece automaticamente ao carregar) -->
   <div class="reboot-overlay" id="rebootOverlay" aria-live="polite" hidden></div>
 
-  <!-- Fallback legível caso JavaScript esteja desativado -->
-  <noscript>
-    <div class="noscript-fallback">
-      <h1>Davi Steil — Back-end (Python, FastAPI &amp; IA)</h1>
-      <p>Estudante de Ciência da Computação (UCB) · Busco estágio ou vaga júnior em Desenvolvimento de Software.</p>
-      <p>E-mail: <a href="mailto:davipsteil@gmail.com">davipsteil@gmail.com</a> · <a href="https://www.linkedin.com/in/davi-steil">LinkedIn</a> · <a href="https://github.com/DaviSteil08">GitHub</a></p>
-      <p><a href="curriculo/Curriculo_Davi_Steil.pdf">Ver currículo (PDF)</a></p>
-      <h2>RiseUp — Padaria Dona Cuca</h2>
-      <p>Plataforma de gestão feita em equipe na Residência Tecnológica UCB + Porto Digital, com Python, FastAPI, MySQL, Google Gemini, React e TypeScript. <a href="riseup.html">Ver estudo de caso</a></p>
-      <h2>The Weather App</h2>
-      <p>Clima por cidade e localização, com previsão horária, favoritos e animações em Canvas. <a href="https://davisteil08.github.io/The-Weather-App/">Demo</a> · <a href="https://github.com/DaviSteil08/The-Weather-App">Código</a></p>
-      <h2>RetroSound</h2>
-      <p>Vitrine conceitual de discos de vinil e vitrolas, em HTML, CSS, Bootstrap e JavaScript. <a href="https://davisteil08.github.io/RetroSound/">Demo</a> · <a href="https://github.com/DaviSteil08/RetroSound">Código</a></p>
-    </div>
-  </noscript>
+  <!-- Resumo estático: aparece sem JavaScript ou se a interface não puder iniciar.
+       tests/dados.test.cjs confere se ele acompanha os dados em js/data. -->
+  <div class="static-profile" id="staticProfile">
+    <h1>Davi Steil — Back-end (Python, FastAPI &amp; IA)</h1>
+    <p>Estudante de Ciência da Computação (UCB) · Busco estágio ou vaga júnior em Desenvolvimento de Software.</p>
+    <p>E-mail: <a href="mailto:davipsteil@gmail.com">davipsteil@gmail.com</a> · <a href="https://www.linkedin.com/in/davi-steil">LinkedIn</a> · <a href="https://github.com/DaviSteil08">GitHub</a></p>
+    <p><a href="curriculo/Curriculo_Davi_Steil.pdf">Ver currículo (PDF)</a></p>
+    <h2>RiseUp — Padaria Dona Cuca</h2>
+    <p>Plataforma de gestão feita em equipe na Residência Tecnológica UCB + Porto Digital, com Python, FastAPI, MySQL, Google Gemini, React e TypeScript. <a href="riseup.html">Ver estudo de caso</a></p>
+    <h2>The Weather App</h2>
+    <p>Clima por cidade e localização, com previsão horária, favoritos e animações em Canvas. <a href="https://davisteil08.github.io/The-Weather-App/">Demo</a> · <a href="https://github.com/DaviSteil08/The-Weather-App">Código</a></p>
+    <h2>RetroSound</h2>
+    <p>Vitrine conceitual de discos de vinil e vitrolas, em HTML, CSS, Bootstrap e JavaScript. <a href="https://davisteil08.github.io/RetroSound/">Demo</a> · <a href="https://github.com/DaviSteil08/RetroSound">Código</a></p>
+  </div>
 
   <script type="module" src="js/main.js"></script>
 </body>

@@ -1,81 +1,79 @@
-import { esc } from '../core/html.js';
-import { profile, skills, experiences } from '../data/profile.js';
+import { closest } from '../core/dom.js';
+import { esc, externalLink } from '../core/html.js';
+import { experiences, profile, skills } from '../data/profile.js';
 import { projects } from '../data/projects.js';
+import { connectActions } from './actions.js';
 
+/** @type {import('../types').App} */
 export default {
   id: 'recrutador',
   hash: 'lista',
   icon: 'lista',
-  title: 'Modo Recrutador — Resumo em 30s',
-  shortTitle: 'Resumo',
+  tone: 'ipe',
+  title: 'Modo Recrutador',
+  shortTitle: 'Modo Recrutador',
+  description: 'Tudo em uma página, para leitura rápida',
+  keywords: 'resumo lista rh recrutamento',
   width: 820,
   height: 580,
   startMaximized: true,
-  render(container, { openApp, closeApp, copyEmail }) {
+  render(container, system) {
     container.innerHTML = `
-      <div class="recruiter-view">
-        <div class="recruiter-header">
+      <div class="recruiter">
+        <header>
           <div>
-            <h2>${esc(profile.fullName)} — Back-end (Estágio / Júnior)</h2>
-            <p style="margin:4px 0 0;font-size:0.9rem;color:var(--muted);">${esc(profile.education)} · ${esc(profile.location)} · ${esc(profile.english)}</p>
+            <h3 class="lead">${esc(profile.fullName)}</h3>
+            <p class="text"><strong>${esc(profile.role)}</strong> · Estágio ou vaga júnior</p>
+            <p class="text">${esc(profile.education)} · ${esc(profile.location)} · ${esc(profile.english)}</p>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary btn-sm" data-copy-email>Copiar e-mail</button>
-            <a class="btn btn-sm" href="${esc(profile.resumePdfPath)}" target="_blank" rel="noreferrer">Currículo (PDF) ↗</a>
-            <a class="btn btn-sm" href="${esc(profile.linkedin)}" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          <div class="actions">
+            <button type="button" class="btn btn-primary" data-copy-email>Copiar e-mail</button>
+            ${externalLink(profile.resumePdfPath, 'Currículo (PDF)', 'btn')}
+            ${externalLink(profile.linkedin, 'LinkedIn', 'btn')}
           </div>
+        </header>
+
+        <section>
+          <h3 class="heading">Projetos</h3>
+          <div class="recruiter-projects">
+            ${projects.map(project => `
+              <article>
+                <h4>${esc(project.title)}</h4>
+                <p class="meta">${project.kind === 'equipe' ? 'Em equipe' : 'Individual'} · ${esc(project.status)}</p>
+                <p class="text">${esc(project.summary)}</p>
+                <div class="actions">
+                  <button type="button" class="btn btn-sm" data-project="${esc(project.id)}">Estudo de caso</button>
+                  ${project.links.demo ? externalLink(project.links.demo, 'Demo') : ''}
+                  ${project.links.repo ? externalLink(project.links.repo, 'Código') : ''}
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        </section>
+
+        <div class="recruiter-columns">
+          <section>
+            <h3 class="heading">Experiências</h3>
+            <ol class="timeline">
+              ${experiences.map(({ title, period, desc }) => `
+                <li><p class="meta">${esc(period)}</p><h4>${esc(title)}</h4><p class="text">${esc(desc)}</p></li>
+              `).join('')}
+            </ol>
+          </section>
+          <section>
+            <h3 class="heading">Tecnologias</h3>
+            <dl class="stack-list">
+              ${skills.map(({ group, items }) => `<div><dt>${esc(group)}</dt><dd>${esc(items.map(item => item.name).join(', '))}</dd></div>`).join('')}
+            </dl>
+          </section>
         </div>
 
-        <section class="recruiter-section">
-          <h3>Projetos principais</h3>
-          ${projects.map(proj => `
-            <div class="recruiter-row">
-              <div class="project-info-head">
-                <strong>${esc(proj.title)}</strong>
-                <span class="tag">${esc(proj.badge)}</span>
-              </div>
-              <p style="margin:6px 0;font-size:0.88rem;color:var(--ink-secondary);">${esc(proj.summary)}</p>
-              <div class="project-actions">
-                ${proj.type === 'case-study'
-                  ? `<button type="button" class="btn btn-sm btn-primary" data-go="riseup">Abrir estudo de caso</button>`
-                  : `<a class="btn btn-sm btn-primary" href="${esc(proj.demoUrl)}" target="_blank" rel="noreferrer">Demo ↗</a>
-                     <a class="btn btn-sm" href="${esc(proj.repoUrl)}" target="_blank" rel="noreferrer">GitHub ↗</a>`}
-              </div>
-            </div>
-          `).join('')}
-        </section>
-
-        <section class="recruiter-section">
-          <h3>Destaques &amp; experiência</h3>
-          ${experiences.map(exp => `
-            <div class="recruiter-row">
-              <div class="timeline-item-head">
-                <strong>${esc(exp.title)}</strong>
-                <span>${esc(exp.period)}</span>
-              </div>
-              <p style="margin:0;font-size:0.86rem;color:var(--ink-secondary);">${esc(exp.desc)}</p>
-            </div>
-          `).join('')}
-        </section>
-
-        <section class="recruiter-section">
-          <h3>Stack</h3>
-          <div class="tag-row">
-            ${skills.flatMap(s => s.items).map(i => `<span class="tag">${esc(i)}</span>`).join('')}
-          </div>
-        </section>
-
-        <div class="project-actions">
-          <button type="button" class="btn btn-sm" data-back-desktop>← Voltar para a experiência de PC interativo</button>
-        </div>
+        <button type="button" class="btn btn-sm" data-leave>Ir para a área de trabalho</button>
       </div>
     `;
-    container.querySelector('[data-copy-email]').addEventListener('click', copyEmail);
-    container.querySelectorAll('[data-go]').forEach(btn => {
-      btn.addEventListener('click', () => openApp(btn.dataset.go));
-    });
-    container.querySelector('[data-back-desktop]').addEventListener('click', () => {
-      closeApp('recrutador');
+    connectActions(container, system);
+    container.addEventListener('click', event => {
+      if (closest(event, '[data-leave]')) system.closeApp('recrutador');
     });
   }
 };
